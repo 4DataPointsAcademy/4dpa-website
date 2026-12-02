@@ -89,6 +89,12 @@ h1,h2,h3{margin:0}
 .day h3{font-size:28px}
 .day ul,.seat ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
 .day ul{color:var(--cream2)}
+.day.spk{padding:0 0 28px;overflow:hidden;gap:12px}.day.spk>*:not(.spk-photo){margin-left:28px;margin-right:28px}
+.spk-photo{aspect-ratio:1/1;background:#1f1d1a;position:relative;overflow:hidden}.spk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.spk-short{margin:0;color:var(--cream2);line-height:1.6}
+.spk-more summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px;display:flex;align-items:center}
+.spk-more p{margin:0 0 10px;color:var(--cream2);font-size:15px;line-height:1.6}
+
 .seat{background:#fff;border:1px solid #DDD3C2;border-radius:12px;padding:36px;display:flex;flex-direction:column;gap:18px;color:#141414}
 .seat.best{background:var(--ink);color:var(--cream);border:2px solid var(--gold)}
 .seat h3{font-size:22px}
@@ -203,6 +209,20 @@ footer a{color:#CFC6B5}
   </div>
 </section>
 
+<section class="sec" id="speakers">
+  <div class="wrap" style="padding:0;display:flex;flex-direction:column;gap:48px">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+      <p class="eyebrow">Your speakers</p>
+      <h2 class="serif">Who you'll learn from.</h2>
+    </div>
+    <div class="grid3">
+      <div class="day spk reveal"><div class="spk-photo"><img src="/assets/img/odis.jpg" alt="Odis D. James III" loading="lazy" style="object-position:35% 25%"></div><p class="when">Host · Both days</p><h3 class="serif">Odis D. James III</h3><p class="spk-short">Founder and CEO of 4 Data Points Academy. Real estate investor, licensed broker (CA, GA) and 7-time published author.</p></div>
+      <div class="day spk reveal"><div class="spk-photo"><img src="/assets/img/dewayne-williams.jpg" alt="Dewayne Williams" loading="lazy" style="object-position:50% 15%"></div><p class="when">Legal structure · Both days</p><h3 class="serif">Dewayne Williams</h3><p class="spk-short">Business owner, Forbes Books author and contributor to Forbes.com and Entrepreneur.com. Founder and CEO of MAC Enterprise Consulting, which helps entrepreneurs structure their businesses, protect their assets and access capital.</p><details class="spk-more"><summary>Read full bio</summary><p>Dewayne Williams is a business owner, Forbes Books author and contributor to Forbes.com and Entrepreneur.com. He doesn't just teach business structure. He built it, and he runs his own companies on it.</p><p>He founded MAC Enterprise Consulting Inc. in 2017 and serves as its CEO. The firm helps entrepreneurs across the United States structure their businesses, protect their assets and access capital. He also owns MAC Enterprise Tax Services Inc. and MAC Enterprise Registered Agent Services Inc. in Cheyenne, Wyoming.</p><p>In 2022, Williams converted his own company from an LLC to a corporation and built the structure he now teaches. Through Magnolia Springs Property Group Inc., he acquired a commercial building in Louisiana without a personal guarantee. That building is home to Magnolia Springs Wedding &amp; Event Center, which has won Acadiana's Choice awards three years in a row. Since restructuring, his company has secured $1.4 million in business funding through Stripe Capital, also without a personal guarantee.</p><p>Out of that experience came the Journey to Success framework and the Legacy Builder program. Members of his business community have reported more than $2 million in funding approvals.</p><p>Williams holds an MBA and a bachelor's degree in business, but he credits what he teaches to building, owning and operating his own companies. His forthcoming book, <em>Prove It!</em>, will be published by Forbes Books in March 2027. It reflects his belief that credibility is earned through execution and measurable results.</p></details></div>
+      <div class="day spk reveal"><div class="spk-photo"><img src="/assets/img/alfred.jpg" alt="Dr. Alfred E. Smith" loading="lazy" style="object-position:50% 30%"></div><p class="when">Personal development</p><h3 class="serif">Dr. Alfred E. Smith</h3><p class="spk-short">Creator of The Self-Image Method and head of AscendU.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="light sec" id="seats">
   <div class="wrap" style="padding:0;display:flex;flex-direction:column;gap:48px">
     <div class="reveal" style="display:flex;flex-direction:column;gap:14px;max-width:760px">
@@ -242,9 +262,9 @@ footer a{color:#CFC6B5}
   <div class="shade"></div>
   <div class="wrap reveal" style="position:relative;padding:0;display:flex;flex-direction:column;gap:16px">
     <p class="eyebrow">The venue</p>
-    <h2 class="serif" style="font-size:clamp(34px,4.5vw,54px);line-height:1.08">Midtown Atlanta</h2>
-    <p style="margin:0;font-size:18px;line-height:1.6;max-width:56ch;color:var(--cream2)">A hotel in the heart of Midtown, easy to reach from anywhere in metro Atlanta. The exact hotel will be announced soon.</p>
-    <p style="margin:0;font-size:15px;color:#CFC6B5">Hotel to be confirmed. Registered guests get the details first.</p>
+    <h2 class="serif" style="font-size:clamp(34px,4.5vw,54px);line-height:1.08">Renaissance Atlanta Midtown Hotel</h2>
+    <p style="margin:0;font-size:18px;line-height:1.6;max-width:56ch;color:var(--cream2)">In the heart of Midtown, two blocks from the Midtown MARTA station and easy to reach from anywhere in metro Atlanta.</p>
+    <p style="margin:0;font-size:15px;color:#CFC6B5">866 West Peachtree Street NW, Atlanta, GA 30308</p>
   </div>
 </section>
 

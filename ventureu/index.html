@@ -260,6 +260,13 @@ body.ready .ds-loader { opacity: 0; pointer-events: none; }
   @media (max-width: 600px) { .pk { grid-template-columns: 1fr; } }
   .fine { margin-top: 22px; font-size: .92rem; color: var(--muted-lt); max-width: 80ch; }
   .speakers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card.spk { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .spk-photo { aspect-ratio: 1 / 1; background: var(--obsidian-2); position: relative; overflow: hidden; }
+  .spk-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .spk-body { padding: 20px 22px 24px; display: grid; gap: 8px; }
+  .spk-body h3, .spk-body p { margin: 0; }
+  .spk-more summary { cursor: pointer; color: var(--gold); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .spk-more p { margin: 0 0 10px; color: var(--muted-dk); font-size: .95rem; line-height: 1.6; }
   @media (max-width: 860px) { .speakers { grid-template-columns: 1fr; } }
   .faq { display: grid; gap: 10px; max-width: 820px; }
   .faq details { border: 1px solid var(--line-lt); border-radius: var(--radius); background: #fff; padding: 16px 20px; }
@@ -405,9 +412,9 @@ body.ready .ds-loader { opacity: 0; pointer-events: none; }
       <h2>Led by Odis D. James III, with guest experts.</h2>
     </div>
     <div class="speakers">
-      <article class="card"><span class="tag">Personal development</span><h3>Dr. Alfred E. Smith</h3><p>Creator of The Self-Image Method and head of AscendU.</p></article>
-      <article class="card"><span class="tag">Legal structure</span><h3>Dewane Williams</h3><p>Legal structure and the legal side of entrepreneurship. Runs a full-service tax firm.</p></article>
-      <article class="card"><span class="tag">Entrepreneurship</span><h3>Dimitri Mills</h3><p>Entrepreneurship and investing with life insurance.</p></article>
+      <article class="card spk"><div class="spk-photo"><img src="/assets/img/odis.jpg" alt="Odis D. James III" loading="lazy" style="object-position:35% 25%"></div><div class="spk-body"><span class="tag">Host · Business &amp; real estate</span><h3>Odis D. James III</h3><p>Founder and CEO of 4 Data Points Academy. Real estate investor, licensed broker (CA, GA) and 7-time published author.</p></div></article>
+      <article class="card spk"><div class="spk-photo"><img src="/assets/img/dewayne-williams.jpg" alt="Dewayne Williams" loading="lazy" style="object-position:50% 15%"></div><div class="spk-body"><span class="tag">Legal structure</span><h3>Dewayne Williams</h3><p>Business owner, Forbes Books author and contributor to Forbes.com and Entrepreneur.com. Founder and CEO of MAC Enterprise Consulting, which helps entrepreneurs structure their businesses, protect their assets and access capital.</p><details class="spk-more"><summary>Read full bio</summary><p>Dewayne Williams is a business owner, Forbes Books author and contributor to Forbes.com and Entrepreneur.com. He doesn't just teach business structure. He built it, and he runs his own companies on it.</p><p>He founded MAC Enterprise Consulting Inc. in 2017 and serves as its CEO. The firm helps entrepreneurs across the United States structure their businesses, protect their assets and access capital. He also owns MAC Enterprise Tax Services Inc. and MAC Enterprise Registered Agent Services Inc. in Cheyenne, Wyoming.</p><p>In 2022, Williams converted his own company from an LLC to a corporation and built the structure he now teaches. Through Magnolia Springs Property Group Inc., he acquired a commercial building in Louisiana without a personal guarantee. That building is home to Magnolia Springs Wedding &amp; Event Center, which has won Acadiana's Choice awards three years in a row. Since restructuring, his company has secured $1.4 million in business funding through Stripe Capital, also without a personal guarantee.</p><p>Out of that experience came the Journey to Success framework and the Legacy Builder program. Members of his business community have reported more than $2 million in funding approvals.</p><p>Williams holds an MBA and a bachelor's degree in business, but he credits what he teaches to building, owning and operating his own companies. His forthcoming book, <em>Prove It!</em>, will be published by Forbes Books in March 2027. It reflects his belief that credibility is earned through execution and measurable results.</p></details></div></article>
+      <article class="card spk"><div class="spk-photo"><img src="/assets/img/alfred.jpg" alt="Dr. Alfred E. Smith" loading="lazy" style="object-position:50% 30%"></div><div class="spk-body"><span class="tag">Personal development</span><h3>Dr. Alfred E. Smith</h3><p>Creator of The Self-Image Method and head of AscendU.</p></div></article>
     </div>
   </div>
 </section>

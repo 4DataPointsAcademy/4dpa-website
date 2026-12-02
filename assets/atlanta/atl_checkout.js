@@ -15,7 +15,7 @@ var css="<link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;
 ".atlc .promise{margin-top:14px;background:#16130b;border-left:4px solid #D6AD48;padding:12px 14px;border-radius:8px;color:#e8e2cf;font-size:13.5px}"+
 ".atlc .switch{margin-top:12px;font-size:13.5px;color:#bdbdbd;line-height:1.7}.atlc .switch a{color:#D6AD48;font-weight:700}"+
 "</style>";
-var META="<div class=\"meta\">Fri–Sun, February 19–21, 2027 · Atlanta<br>Sat 10:00–4:00 · Sun 10:00–3:30<br>Midtown Atlanta (hotel to be confirmed with registered guests)</div>";
+var META="<div class=\"meta\">Fri–Sun, February 19–21, 2027 · Atlanta<br>Sat 10:00–4:00 · Sun 10:00–3:30<br>Renaissance Atlanta Midtown Hotel, 866 West Peachtree St NW</div>";
 var DAY="https://go.4datapoints.com/atlanta-preregister", WKND="https://go.4datapoints.com/atlanta-weekend", VIP="https://go.4datapoints.com/atlanta-vip";
 function card(eyebrow,title,price,was,items,promise,sw){
  return "<div class=\"atlc\"><img class=\"hero\" src=\""+HERO+"\" alt=\"We're coming back to Atlanta\">"+

@@ -109,7 +109,7 @@ p{margin:0}
 @media (max-width:900px){.days{grid-template-columns:1fr}}
 
 /* Speakers */
-.spk-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;align-items:start}
+.spk-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 .spk{background:#fff;border:1px solid var(--lined);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .spk .ph{position:relative;aspect-ratio:4/5;background:var(--iv2);overflow:hidden}
 .spk .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -124,8 +124,7 @@ details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"+";margin-left:8px;font-size:18px;transition:transform .2s var(--ease)}
 details.more[open] summary::after{transform:rotate(45deg)}
 details.more p{margin-bottom:10px;font-size:15px}
-@media (max-width:980px){.spk-grid{grid-template-columns:1fr 1fr}.spk.host{grid-column:span 2;display:grid;grid-template-columns:1fr 1.2fr}.spk.host .ph{aspect-ratio:auto;min-height:100%}}
-@media (max-width:640px){.spk-grid{grid-template-columns:1fr}.spk.host{grid-column:auto;display:flex}.spk.host .ph{aspect-ratio:4/5}}
+@media (max-width:640px){.spk-grid{grid-template-columns:1fr}}
 
 /* Outcomes */
 .outs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--lined);border:1px solid var(--lined);border-radius:var(--r);overflow:hidden}
@@ -208,6 +207,51 @@ footer a{color:#D5D3CE}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.hero video{display:none}.hero{background:url(/assets/atlanta/hero-poster.jpg) center/cover}}
+:root{--hc-bg:#101112;--hc-fg:#fff;--hc-fg2:#E4E1DA;--hc-mut:#B3B5BA;--hc-gold:#C6A66B;--hc-line:rgba(255,255,255,.14);--hc-hf:var(--hf)}
+
+/* Odis host profile + full-bio dialog */
+.host-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.4fr;background:var(--hc-bg);color:var(--hc-fg);border:1px solid var(--hc-gold);border-radius:14px;overflow:hidden;text-align:left}
+.host-card .hc-ph{position:relative;min-height:420px;background:#1b1c1f;overflow:hidden}
+.host-card .hc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.host-card .hc-bd{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px}
+.hc-role{font:600 12px/1.3 var(--hc-hf);letter-spacing:.14em;text-transform:uppercase;color:var(--hc-gold)}
+.host-card h3{margin:0;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--hc-fg)}
+.hc-title{margin:0;font-size:15px;color:var(--hc-mut)}
+.hc-short{margin:0;font-size:16px;line-height:1.65;color:var(--hc-fg2)}
+.hc-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 4px;padding:0;list-style:none}
+.hc-chips li{border:1px solid var(--hc-line);border-radius:10px;padding:12px}
+.hc-chips b{display:block;font:700 1.2rem/1.1 var(--hc-hf);color:var(--hc-gold)}
+.hc-chips span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--hc-mut)}
+.hc-btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--hc-gold);background:transparent;color:var(--hc-gold);font:600 15px/1 var(--hc-hf);cursor:pointer;transition:background .2s,color .2s}
+.hc-btn:hover{background:var(--hc-gold);color:#101112}
+@media (max-width:900px){.hc-chips{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.host-card{grid-template-columns:1fr}.host-card .hc-ph{min-height:0;aspect-ratio:4/5}}
+dialog.bio{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--hc-gold);border-radius:16px;background:#101112;color:#F5F2EB;overflow:hidden}
+dialog.bio[open]{display:block;grid-template-columns:none}
+dialog.bio::backdrop{background:rgba(8,8,9,.78);backdrop-filter:blur(3px)}
+dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
+@keyframes bioin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.bio-in{display:grid;width:100%;grid-template-columns:320px minmax(0,1fr);max-height:calc(100dvh - 26px)}
+.bio-side{background:#16171A;padding:24px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.bio-side img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.bio-side h4{margin:0;font:600 12px/1.3 var(--hc-hf);letter-spacing:.14em;text-transform:uppercase;color:#C6A66B}
+.bio-side ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14px;line-height:1.4}
+.bio-side li{padding-left:18px;position:relative}.bio-side li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:#C6A66B}
+.bio-main{padding:clamp(22px,3vw,40px);overflow:auto;position:relative}
+.bio-main .hc-role{color:#C6A66B}
+.bio-main h2{margin:6px 0 4px;font-family:var(--hc-hf);font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);line-height:1.1;color:#fff}
+.bio-main .bio-title{margin:0 0 18px;font-size:14.5px;line-height:1.5;color:#B3B5BA}
+.bio-main .bio-stmt{margin:0 0 20px;padding:14px 18px;border-left:2px solid #C6A66B;font:600 1.05rem/1.45 var(--hc-hf);color:#F5F2EB;background:rgba(198,166,107,.08)}
+.bio-main p,.bio-main li{font-size:16px;line-height:1.7;color:#E4E1DA}
+.bio-main p{margin:0 0 14px}
+.bio-main h4{margin:24px 0 10px;font:700 1.1rem/1.3 var(--hc-hf);color:#fff}
+.bio-main ul,.bio-main ol{margin:0 0 14px;padding-left:22px}
+.bio-cta{position:sticky;bottom:0;margin:20px calc(-1 * clamp(22px,3vw,40px)) calc(-1 * clamp(22px,3vw,40px));padding:16px clamp(22px,3vw,40px);background:linear-gradient(180deg,rgba(16,17,18,0),#101112 30%);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bio-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#C6A66B;color:#101112;font:600 15px/1 var(--hc-hf);text-decoration:none}
+.bio-cta button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:600 15px/1 var(--hc-hf);cursor:pointer}
+.bio-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#16171A;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+@media (max-width:760px){.bio-in{grid-template-columns:1fr;overflow:auto}.bio-side{order:2}.bio-side img{max-width:260px}.bio-main{overflow:visible}}
+@media (prefers-reduced-motion:reduce){dialog.bio[open]{animation:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -322,19 +366,7 @@ footer a{color:#D5D3CE}
       <h2 class="h2" id="spk-h">Learn from people who build, invest and operate.</h2>
     </div>
     <div class="spk-grid">
-      <article class="spk host rv">
-        <div class="ph"><img src="/assets/mentorship/odis-4x5.jpg" alt="Odis D. James III" loading="lazy" style="object-position:50% 20%"></div>
-        <div class="bd">
-          <span class="tag">Founder &amp; host · Both days</span>
-          <h3>Odis D. James III</h3>
-          <p>Founder and CEO of 4 Data Points Academy and VentureU International Business Retreats. Real estate investor, entrepreneur, licensed broker (CA, GA) and author of seven books.</p>
-          <details class="more"><summary>Read full bio</summary>
-            <p>Odis D. James III grew up going to real estate investment meetings with his father, who has been licensed since 1971. He has been licensed in real estate since 2002 and is a broker in California and Georgia.</p>
-            <p>After serving in the U.S. Navy, he started in multifamily as a leasing consultant in 2001 and rose to the corporate level, where he oversaw 2,860 apartment units and more than $650 million in multifamily commercial assets. As a mortgage broker, he funded more than $1 billion in loans.</p>
-            <p>He has consulted on development projects in the U.S. and abroad, built a seven-figure company that started with $585, and written seven books. He founded 4 Data Points Academy and VentureU International Business Retreats to teach investors and entrepreneurs the same systems he uses.</p>
-          </details>
-        </div>
-      </article>
+      <article class="host-card rv"><div class="hc-ph"><img src="/assets/mentorship/odis-4x5.jpg" alt="Odis D. James III, Founder and CEO of 4 Data Points Academy" loading="lazy" style="object-position:50% 20%"></div><div class="hc-bd"><span class="hc-role">Host &amp; Lead Instructor</span><h3>Odis D. James III</h3><p class="hc-title">Founder &amp; CEO, 4 Data Points Academy</p><p class="hc-short">Odis D. James III is the Founder and CEO of 4 Data Points Academy, a second-generation real estate broker licensed in California and Georgia, and an accomplished real estate investor, entrepreneur and mentor. With more than two decades of experience, $650 million in multifamily commercial real estate experience and a corporate background overseeing more than 2,700 residential units, Odis brings institutional-level expertise to practical real estate education. A seven-time published author and U.S. Navy veteran, he developed the Four Data Points Framework to help investors evaluate opportunities, make informed decisions and build wealth through real estate and entrepreneurship.</p><ul class="hc-chips" aria-label="Featured credentials"><li><b>$650M</b><span>Multifamily commercial real estate experience</span></li><li><b>20+ yrs</b><span>Real estate experience</span></li><li><b>2,700+</b><span>Multifamily units overseen</span></li><li><b>CA &amp; GA</b><span>Licensed real estate broker</span></li></ul><button type="button" class="hc-btn" data-open-bio aria-haspopup="dialog" aria-controls="odis-bio">Read Full Biography</button></div></article>
       <article class="spk rv">
         <div class="ph"><img src="/assets/atlanta/spk-dewayne.jpg" alt="Dewayne Williams" loading="lazy" style="object-position:50% 20%"></div>
         <div class="bd">
@@ -505,6 +537,19 @@ footer a{color:#D5D3CE}
     bar.classList.toggle('on',past&&!inSeats);
   }
   window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
+})();
+</script>
+<dialog class="bio" id="odis-bio" aria-labelledby="odis-bio-h"><div class="bio-in"><aside class="bio-side"><img src="/assets/mentorship/odis-4x5.jpg" alt="Odis D. James III, Founder and CEO of 4 Data Points Academy" loading="lazy" style="object-position:50% 20%"><h4>Featured credentials</h4><ul><li>$650M in Multifamily Commercial Real Estate Experience</li><li>More Than Two Decades of Real Estate Experience</li><li>2,700+ Multifamily Units Overseen</li><li>Approximately 13 Years of Mortgage Brokerage Experience</li><li>California &amp; Georgia Licensed Real Estate Broker</li><li>Seven Original Published Books</li><li>United States Navy Veteran</li></ul></aside><div class="bio-main"><button type="button" class="bio-x" data-close-bio aria-label="Close biography">&times;</button><span class="hc-role">Host &amp; Lead Instructor</span><h2 id="odis-bio-h">Odis D. James III</h2><p class="bio-title">Founder &amp; CEO, 4 Data Points Academy | Real Estate Investor | Licensed Real Estate Broker | Entrepreneur | Published Author &amp; Mentor</p><p class="bio-stmt">Learn the numbers. Understand the strategy. Build the business. Create the wealth.</p><p>Odis D. James III is the Founder and Chief Executive Officer of 4 Data Points Academy, a real estate investing, entrepreneurship, personal development and leadership education organization dedicated to equipping individuals with the knowledge, strategies and resources necessary to build wealth and sustainable businesses.</p><p>With more than two decades of real estate experience and $650 million in multifamily commercial real estate experience, Odis brings institutional-level real estate expertise, practical investing experience, executive leadership and entrepreneurial strategy to his students and mentorship clients.</p><p>A second-generation real estate broker, Odis comes from a family whose involvement in real estate dates back to 1971. He is a licensed real estate broker in California and Georgia and previously spent approximately 13 years in mortgage brokerage, developing extensive knowledge of real estate financing, lending strategies, acquisitions and creative deal structuring.</p><p>His professional career includes leadership roles with some of the nation's most recognized real estate organizations, including Greystar, Alliance Residential and Lennar.</p><p>Throughout his corporate multifamily career, Odis has:</p><ul><li>Overseen more than 2,700 residential units.</li><li>Supervised approximately 75 employees.</li><li>Managed approximately $80 million in annual revenues.</li><li>Overseen annual capital improvement programs ranging from $15 million to $18 million.</li><li>Developed extensive experience in maximizing net operating income, controlling operating expenses, improving asset performance and managing large-scale rehabilitation projects.</li></ul><p>His professional expertise spans residential and multifamily investing, acquisition analysis, financing, asset operations, property rehabilitation, income optimization and operational management.</p><h4>Real Estate Investing Through the Numbers</h4><p>As an investor, Odis has applied the same principles he teaches to build his own investment portfolio. His entrepreneurial journey includes generating his first million dollars from an initial expenditure of just $585.</p><p>That experience helped shape his belief that successful real estate investing begins with education, strategic thinking and an understanding of the numbers — not necessarily substantial starting capital.</p><p>He developed the proprietary Four Data Points Framework, a practical methodology for evaluating investment opportunities based on four fundamental criteria:</p><ol><li>Cost to Buy</li><li>Cost to Rehab</li><li>After-Repair Value (ARV)</li><li>Income Potential</li></ol><p>Through this framework, Odis teaches aspiring and experienced investors how to evaluate opportunities, identify potential risks, structure transactions and make informed investment decisions.</p><p>His teaching approach emphasizes practical application, financial analysis and developing the confidence to evaluate deals independently.</p><h4>Beyond Real Estate Investing</h4><p>Odis understands that building wealth requires more than acquiring real estate. It also requires business acumen, effective leadership, operational infrastructure and disciplined execution.</p><p>Under his leadership, 4 Data Points Academy has expanded into three core areas:</p><p><strong>Real Estate Investing &amp; Mentorship:</strong> Comprehensive education covering residential and multifamily investing, financing, deal analysis, investment strategies and ongoing mentorship.</p><p><strong>Entrepreneurship &amp; Business Development:</strong> Helping entrepreneurs develop business strategies, establish operational infrastructure and implement systems and processes that support sustainable growth.</p><p><strong>Personal Development &amp; Leadership:</strong> Helping individuals develop the mindset, discipline, self-awareness and leadership capabilities necessary for long-term personal and professional success.</p><p>Through the Academy's Empire initiative, Odis and his team work directly with entrepreneurs to strategize, develop and build the operational infrastructure behind their businesses.</p><p>He also leads VentureU, the Academy's international business retreat initiative, providing immersive business education and networking experiences for entrepreneurs and investors.</p><h4>Published Author, Educator &amp; Mentor</h4><p>Odis is the author of seven original published books, with nine published editions, including two Spanish-language editions.</p><p>As a speaker and educator, he hosts in-person workshops throughout the United States, providing individuals with practical education in real estate investing, entrepreneurship and wealth-building strategies.</p><p>A United States Navy veteran who served as a Radioman, Odis incorporates discipline, accountability, strategic thinking and leadership into his approach to education and mentorship.</p><p>His mission is to bridge the gap between education and execution by helping individuals become informed investors, capable entrepreneurs and effective leaders.</p><p>Through 4 Data Points Academy, Odis is committed to helping individuals move beyond simply learning about real estate and entrepreneurship and begin applying the knowledge necessary to build businesses, acquire assets and establish generational wealth.</p><p style="font-size:13px;color:#8E9096;margin-top:8px">The $650 million figure reflects multifamily commercial real estate Odis managed during his corporate career. It does not represent his personal net worth, personal real estate holdings, or assets owned or managed by 4 Data Points Academy.</p><div class="bio-cta"><a href="#seats">Reserve your seat</a><button type="button" data-close-bio>Close</button></div></div></div></dialog>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Odis D. James III", "jobTitle": "Founder & CEO, 4 Data Points Academy", "worksFor": {"@type": "Organization", "name": "4 Data Points Academy", "url": "https://4datapoints.com/"}, "image": "https://4datapoints.com/assets/mentorship/odis-4x5.jpg", "description": "Founder and CEO of 4 Data Points Academy; second-generation real estate broker licensed in California and Georgia; $650 million in multifamily commercial real estate experience; seven-time published author; U.S. Navy veteran.", "url": "https://4datapoints.com/about/"}</script>
+<script>
+(function(){
+  var d=document.getElementById('odis-bio'); if(!d) return; var opener=null;
+  document.querySelectorAll('[data-open-bio]').forEach(function(b){b.addEventListener('click',function(){opener=b; if(d.showModal){d.showModal();}else{d.setAttribute('open','');} var m=d.querySelector('.bio-main'); if(m) m.scrollTop=0;});});
+  function close(){ if(d.close){d.close();}else{d.removeAttribute('open');} }
+  d.querySelectorAll('[data-close-bio]').forEach(function(b){b.addEventListener('click',close)});
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+  d.addEventListener('close',function(){ if(opener) opener.focus(); });
+  d.querySelectorAll('.bio-cta a').forEach(function(a){a.addEventListener('click',function(){close();});});
 })();
 </script>
 </body>

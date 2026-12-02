@@ -38,7 +38,7 @@ var html = '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@40
 + '<h2>Your next steps</h2>'
 + '<div class="step"><div class="num">1</div><div><b>Check your email and texts</b><p>Your receipt and registration confirmation are on the way. Add us to your contacts so nothing lands in spam.</p></div></div>'
 + '<div class="step"><div class="num">2</div><div><b>Save the dates: Fri–Sun, February 19–21, 2027</b><p>'+DATES+'</p></div></div>'
-+ '<div class="step"><div class="num">3</div><div><b>Plan your trip to Atlanta</b><p>Friday night is the Investor Meet &amp; Greet. Saturday 10:00–4:00 is Day 1: Real Estate. Sunday 10:00–3:30 is Day 2: Entrepreneurship. The workshop will be at a hotel in Midtown Atlanta. We’ll send you the exact hotel as soon as it’s confirmed.</p></div></div>'
++ '<div class="step"><div class="num">3</div><div><b>Plan your trip to Atlanta</b><p>Friday night is the Investor Meet &amp; Greet. Saturday, registration opens at 9:00 and Day 1: Real Estate runs 10:00–4:00. Sunday 10:00–3:30 is Day 2: Entrepreneurship. The workshop will be at a hotel in Midtown Atlanta. We’ll send you the exact hotel as soon as it’s confirmed.</p></div></div>'
 + '<div class="step"><div class="num">4</div><div><b>Bring a friend</b><p>Know an investor who should be in the room? Send them to 4datapoints.com/atlanta before seats run out.</p></div></div>'
 + NOTE
 + '<div class="venue"><b>Atlanta · February 19–21, 2027</b><br>If you can’t make it, your payment rolls over to the next 4 Data Points Academy workshop or is refunded on request.</div>'

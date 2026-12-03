@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASD Turns | Apartment Unit Turns &amp; Make-Ready Services, Pittsburgh</title>
+<meta name="description" content="BASD Turns is the unit-turn and make-ready service of BASD Enterprises for apartment communities and property managers in the Pittsburgh area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--ink:#0a1628;--lime:#a8d61f;--cream:#f6f4ee;--muted:#5b6b82;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+h1,h2,h3{font-weight:900;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+h2 .serif{color:var(--lime);font-size:1.1em}
+.dark h2 .serif{color:var(--lime)}
+.light h2 .serif{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn-navy{background:var(--navy);color:#fff}
+section{padding:clamp(4rem,9vw,7rem) 0}
+.dark{background:var(--navy);color:#fff}
+.ph{background:repeating-linear-gradient(45deg,#e6e3d9 0 12px,#ece9e0 12px 24px);border:2px dashed #c9c4b4;border-radius:var(--r);display:grid;place-items:center;color:#8a8472;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-align:center;padding:1rem;min-height:220px}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+header.solid{background:rgba(11,31,58,.96);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff}
+.brand img{height:34px;width:auto}
+.brand b{font-weight:900;font-size:1.15rem;letter-spacing:.04em;border-left:1px solid rgba(255,255,255,.3);padding-left:.8rem}
+.brand b span{color:var(--lime)}
+.nav ul{display:flex;gap:1.5rem;list-style:none}
+.nav ul a{color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.nav ul a:hover{color:var(--lime)}
+.nav .btn{padding:.7rem 1.1rem;font-size:.82rem}
+@media(max-width:900px){.nav ul,.nav .btn{display:none}}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--navy) url(unit.jpg) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.55),rgba(11,31,58,.35) 40%,rgba(11,31,58,.95))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:9vh}
+.hero h1{font-size:clamp(2.6rem,8vw,6.6rem);max-width:13ch}
+.hero h1 .serif{display:block;color:var(--lime);font-size:.62em;margin-top:.15em}
+.hero p{max-width:50ch;font-size:clamp(1rem,1.6vw,1.2rem);opacity:.92;margin:1.4rem 0 2rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .note{position:absolute;right:4vw;bottom:2vh;z-index:2;font-size:.7rem;opacity:.5}
+
+.strip{background:var(--lime);color:var(--navy)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;padding:1.3rem 0}
+.strip div{font-weight:900;text-transform:uppercase;font-size:.85rem;letter-spacing:.05em}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
+
+/* calculator */
+.calc .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center}
+.calc p.lead{color:var(--muted);margin-top:1.2rem;max-width:44ch}
+.calc-box{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:0 30px 60px -30px rgba(11,31,58,.6)}
+.field{margin-bottom:1.2rem}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:.5rem}
+.field label output{color:var(--lime);font-variant-numeric:tabular-nums}
+.field input[type=range]{width:100%;accent-color:var(--lime);height:28px}
+.field input[type=number]{width:100%;font:700 16px Archivo;padding:.8rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff}
+.result{border-top:1px solid rgba(255,255,255,.15);margin-top:1.4rem;padding-top:1.4rem}
+.result small{display:block;opacity:.7;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.result .big{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:900;color:var(--lime);line-height:1;margin:.3rem 0;font-variant-numeric:tabular-nums}
+.result p{font-size:.78rem;opacity:.65}
+@media(max-width:860px){.calc .wrap{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.6rem}
+.svc div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:1.6rem}
+.svc h3{font-size:1.15rem;margin-bottom:.5rem;color:var(--lime)}
+.svc p{opacity:.8;font-size:.95rem}
+@media(max-width:860px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* timeline */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;margin-top:2.6rem;counter-reset:f}
+.flow div{border-top:4px solid var(--navy);padding-top:1rem}
+.flow div::before{counter-increment:f;content:counter(f);font-family:"Instrument Serif";font-style:italic;font-size:2.4rem;color:var(--navy);display:block;line-height:1}
+.flow h3{font-size:1.05rem;margin:.5rem 0 .3rem}
+.flow p{color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+
+/* why + onboarding */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.list{list-style:none;display:grid;gap:.8rem;margin-top:1.6rem}
+.list li{padding:1rem 1.2rem;background:#fff;border:1px solid #e3dfd3;border-radius:10px}
+.list li b{display:block}
+.list li span{color:var(--muted);font-size:.92rem}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.4rem}
+
+/* form */
+.formwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start}
+.formwrap p{opacity:.85;margin-top:1.2rem;max-width:44ch}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1rem}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+form label{display:grid;gap:.35rem;font-weight:700;font-size:.85rem}
+form input,form select,form textarea{font:16px Archivo;padding:.8rem 1rem;border:1px solid #cfd6e2;border-radius:10px;width:100%}
+form input:focus,form select:focus,form textarea:focus{outline:3px solid var(--lime);border-color:var(--navy)}
+form .consent{font-weight:500;font-size:.75rem;color:var(--muted);display:flex;gap:.6rem;align-items:flex-start}
+form .consent input{width:auto;margin-top:.2rem}
+.chips-f{border:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips-f legend{font-weight:700;font-size:.85rem;margin-bottom:.45rem;width:100%}
+.chips-f label{display:block;font-weight:700}
+.chips-f input{position:absolute;opacity:0;width:1px;height:1px}
+.chips-f span{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.6rem 1rem;border:2px solid #cfd6e2;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}
+.chips-f span::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #9aa6b8;flex:none;transition:all .15s}
+.chips-f input:checked+span{border-color:var(--navy);background:#eef5d6}
+.chips-f input:checked+span::before{border-color:var(--navy);background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23a8d61f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.chips-f input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+.err{color:#b42318;font-size:.8rem;font-weight:700;display:none}
+.bad .err{display:block}
+.bad input{border-color:#b42318}
+.thanks{display:none;background:var(--lime);color:var(--navy);padding:1rem;border-radius:10px;font-weight:700}
+@media(max-width:860px){.formwrap{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#c4cddb;padding:3rem 0 7rem;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--lime)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:1fr 1.6fr;gap:.5rem;padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(10,22,40,.96)}
+.mbar a{text-align:center;text-decoration:none;font-weight:700;font-size:.85rem;padding:.85rem .4rem;border-radius:10px;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.mbar a.q{background:var(--lime);color:var(--navy);border:none}
+@media(max-width:760px){.mbar{display:grid}}
+
+/* scroll effects */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-r{transform:translateX(28px)}.rv-zoom{transform:scale(.95)}
+h2.rv .serif{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path .7s .25s cubic-bezier(.65,0,.35,1)}
+h2.rv.in .serif{clip-path:inset(0 0 0 0)}
+.wipe{position:relative;overflow:hidden}
+.wipe::after{content:"";position:absolute;inset:0;background:var(--lime);transition:transform .7s cubic-bezier(.65,0,.35,1);transition-delay:var(--d,0s)}
+.wipe.in::after{transform:translateX(101%)}
+.flow div.rv{border-top-color:transparent;background:linear-gradient(var(--navy),var(--navy)) top left/0% 4px no-repeat;transition:opacity .8s,transform .8s,background-size 1s .2s}
+.flow div.rv.in{background-size:100% 4px}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:70}
+@media(prefers-reduced-motion:reduce){.rv,.rv-r,.rv-zoom{opacity:1;transform:none;transition:none}h2.rv .serif{clip-path:none}.wipe::after{display:none}.flow div.rv{background-size:100% 4px}}
+.consent-note{font-size:.78rem;opacity:.75;line-height:1.45}.consent-note a{color:var(--lime);font-weight:700}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="../assets/logo-white.png" alt="BASD Enterprises"><b>BASD <span>TURNS</span></b></a>
+    <ul>
+      <li><a href="#cost">Vacancy Cost</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#vendor">Vendor Setup</a></li>
+    </ul>
+    <a class="btn btn-lime" href="#proposal">Request a Turn Proposal</a>
+  </div>
+</header>
+
+<section class="hero" aria-label="BASD Turns">
+  <div class="wrap">
+    <span class="eyebrow">Unit Turns &amp; Make-Ready · Pittsburgh Area</span>
+    <h1>Vacant units cost you money. <span class="serif">Get them rent-ready.</span></h1>
+    <p>A construction and make-ready partner for apartment communities and property managers: consistent scopes, firm schedules and status reporting on every turn.</p>
+    <div class="ctas">
+      <a class="btn btn-lime" href="#proposal">Request a Turn Proposal →</a>
+      <a class="btn btn-ghost" href="#cost">See What Vacancy Costs You</a>
+    </div>
+  </div>
+  <span class="note">Illustration</span>
+</section>
+
+<div class="strip"><div class="wrap">
+  <div>Make-Ready Turns</div><div>Standard Scopes</div><div>Turn Status Reports</div><div>A BASD Enterprises Company</div>
+</div></div>
+
+<section class="calc light" id="cost">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--navy)">The cost of a slow turn</span>
+      <h2>Every extra day <span class="serif">is lost rent.</span></h2>
+      <p class="lead">Move the sliders to match your portfolio. This is the gross rent a slow turn can cost you before the unit is back on the market.</p>
+    </div>
+    <div class="calc-box">
+      <div class="field"><label for="rent">Average monthly rent <output id="rentOut">$1,500</output></label><input id="rent" type="range" min="500" max="4000" step="50" value="1500"></div>
+      <div class="field"><label for="units">Units turned per month <output id="unitsOut">10</output></label><input id="units" type="range" min="1" max="100" step="1" value="10"></div>
+      <div class="field"><label for="days">Extra vacant days per unit <output id="daysOut">5 days</output></label><input id="days" type="range" min="1" max="30" step="1" value="5"></div>
+      <div class="result">
+        <small>Rent lost each month</small>
+        <div class="big" id="lost">$2,500</div>
+        <small>Over a year: <span id="year">$30,000</span></small>
+        <p style="margin-top:.8rem">Estimate only. Uses a 30-day month and assumes the units would otherwise be occupied at the rent shown. Not a guarantee of savings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="services">
+  <div class="wrap">
+    <span class="eyebrow">Turn Services</span>
+    <h2>Everything a unit needs <span class="serif">to lease again.</span></h2>
+    <div class="svc">
+      <div><h3>Paint &amp; Drywall</h3><p>Patch, repair and full repaints to your standard colors and finishes.</p></div>
+      <div><h3>Flooring</h3><p>Repair or replacement of LVP, carpet and tile.</p></div>
+      <div><h3>Kitchens &amp; Baths</h3><p>Fixtures, hardware, counters, cabinet repairs and updates.</p></div>
+      <div><h3>Repairs &amp; Punch Lists</h3><p>Doors, trim, outlets, blinds and every item on the list.</p></div>
+      <div><h3>Renovation Turns</h3><p>Value-add upgrades when a unit needs more than a standard turn.</p></div>
+      <div><h3>Final QC &amp; Reporting</h3><p>Walk-through, photos and a status report when the unit is ready.</p></div>
+    </div>
+    <p style="margin-top:1.6rem;opacity:.55;font-size:.8rem">Services to be confirmed with BASD.</p>
+  </div>
+</section>
+
+<section class="light" id="process">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--navy)">How a turn works</span>
+    <h2>One process. <span class="serif">Every unit.</span></h2>
+    <div class="flow">
+      <div><h3>Walk</h3><p>We walk the vacant unit with your team or on our own.</p></div>
+      <div><h3>Scope</h3><p>A standard scope and price, written before work starts.</p></div>
+      <div><h3>Schedule</h3><p>A target ready date, set to your move-in calendar.</p></div>
+      <div><h3>Turn</h3><p>Our crew and vetted trades complete the work.</p></div>
+      <div><h3>QC</h3><p>A final inspection against the scope and punch list.</p></div>
+      <div><h3>Report</h3><p>Photos and a status report so the unit can be listed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" style="background:#fff">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--navy)">Recent turns</span>
+    <h2>Before <span class="serif">and after.</span></h2>
+    <div class="gallery">
+      <div class="ph">Unit-turn before photo</div>
+      <div class="ph">Unit-turn after photo</div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="vendor">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow" style="color:var(--navy)">Why property managers call BASD</span>
+      <h2>A vendor you <span class="serif">don't chase.</span></h2>
+      <ul class="list">
+        <li><b>Consistent scopes</b><span>Standard scopes and pricing so every unit is quoted the same way.</span></li>
+        <li><b>Clear communication</b><span>You know the ready date and get an update when it changes.</span></li>
+        <li><b>One coordinated team</b><span>BASD crews plus vetted specialty trades, managed by one point of contact.</span></li>
+        <li><b>Full construction company behind it</b><span>When a turn becomes a renovation, BASD Enterprises handles it.</span></li>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow" style="color:var(--navy)">Vendor setup</span>
+      <h2>Ready to <span class="serif">onboard.</span></h2>
+      <ul class="list">
+        <li><b>W-9</b><span>Available on request.</span></li>
+        <li><b>Certificate of insurance</b><span>General liability and workers' comp, naming your company as needed.</span></li>
+        <li><b>Vendor portals</b><span>We'll register in your vendor management system.</span></li>
+        <li><b>Portfolio pricing</b><span>Volume pricing for multiple properties or recurring turns.</span></li>
+      </ul>
+      <p style="margin-top:1rem;font-size:.8rem;color:var(--muted)">Document list to be confirmed with BASD.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="proposal">
+  <div class="wrap formwrap">
+    <div>
+      <span class="eyebrow">Request a Turn Proposal</span>
+      <h2>Let's get your units <span class="serif">rent-ready.</span></h2>
+      <p>Tell us about your property and turn volume. We'll set up a property walk and send a proposal with standard scopes and pricing.</p>
+      <p style="margin-top:1.4rem"><b>Call:</b> 724-269-2342<br><b>Email:</b> info@basd-inc.com</p>
+    </div>
+    <form id="turnForm" novalidate>
+      <div class="row">
+        <label>Full name<input name="name" autocomplete="name" required><span class="err">Enter your first and last name.</span></label>
+        <label>Company<input name="company" autocomplete="organization" required><span class="err">Enter your management company or property name.</span></label>
+      </div>
+      <div class="row">
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required><span class="err">Enter a 10-digit phone number, like 412-555-0123.</span></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required><span class="err">Enter a valid email, like name@company.com.</span></label>
+      </div>
+      <label>Property name or ZIP<input name="property" autocomplete="postal-code"></label>
+      <fieldset class="chips-f"><legend>Total units managed</legend>
+        <label><input type="radio" name="units" value="Under 50"><span>Under 50</span></label>
+        <label><input type="radio" name="units" value="50–199"><span>50–199</span></label>
+        <label><input type="radio" name="units" value="200–499"><span>200–499</span></label>
+        <label><input type="radio" name="units" value="500+"><span>500+</span></label>
+      </fieldset>
+      <fieldset class="chips-f"><legend>Turns per month</legend>
+        <label><input type="radio" name="turns" value="1–3"><span>1–3</span></label>
+        <label><input type="radio" name="turns" value="4–10"><span>4–10</span></label>
+        <label><input type="radio" name="turns" value="11–25"><span>11–25</span></label>
+        <label><input type="radio" name="turns" value="25+"><span>25+</span></label>
+      </fieldset>
+      <label>Anything we should know?<textarea name="notes" rows="3"></textarea></label>
+      <label class="consent"><input type="checkbox" name="sms_transactional" value="yes"> I agree to receive customer care text messages from BASD Enterprises Inc. (BASD Turns) at the phone number provided, such as proposal updates, walk scheduling and turn status. Message frequency varies. Message &amp; data rates may apply. Reply HELP for help or STOP to opt out at any time.</label>
+      <label class="consent"><input type="checkbox" name="sms_marketing" value="yes"> I agree to receive marketing text messages from BASD Enterprises Inc. (BASD Turns) at the phone number provided, such as service offers and portfolio pricing. Message frequency varies. Message &amp; data rates may apply. Reply HELP for help or STOP to opt out at any time.</label>
+      <p class="consent-note">Consent to receive text messages is not a condition of purchase. Your mobile number and text-messaging consent will not be shared with third parties or affiliates for marketing purposes. See our <a href="../privacy-policy/">Privacy Policy</a> and <a href="../terms/">Terms &amp; Conditions</a>.</p>
+      <button class="btn btn-lime" type="submit">Request a Turn Proposal →</button>
+      <div class="thanks" id="thanks" role="status">Thanks! This is a preview form. On the live site, your request goes straight to the BASD team.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img src="../assets/logo-white.png" alt="BASD Enterprises" style="height:40px;width:auto;margin-bottom:.8rem">BASD Turns is a service of BASD Enterprises Inc.<br>4034 Greenwood Rd, Suite C, New Kensington, PA 15068</div>
+    <div><a href="tel:+17242692342">724-269-2342</a><br><a href="mailto:info@basd-inc.com">info@basd-inc.com</a><br><a href="../">← BASD Enterprises</a><br><br><a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms/">Terms &amp; Conditions</a> · <a href="../terms/#sms">SMS Terms</a><br><span style="opacity:.6">© 2026 BASD Enterprises Inc.</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a href="tel:+17242692342">Call</a>
+  <a class="q" href="#proposal">Request a Proposal</a>
+</nav>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hdr=document.getElementById('top'),bar=document.getElementById('progress');
+  const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const rent=document.getElementById('rent'),units=document.getElementById('units'),days=document.getElementById('days');
+  const calc=()=>{
+    const r=+rent.value,u=+units.value,d=+days.value,lost=r/30*d*u;
+    document.getElementById('rentOut').textContent=money(r);
+    document.getElementById('unitsOut').textContent=u;
+    document.getElementById('daysOut').textContent=d+(d===1?' day':' days');
+    document.getElementById('lost').textContent=money(lost);
+    document.getElementById('year').textContent=money(lost*12);
+  };
+  [rent,units,days].forEach(el=>el.addEventListener('input',calc));calc();
+
+  const form=document.getElementById('turnForm');
+  const checks={name:v=>v.trim().split(/\s+/).length>1,company:v=>v.trim().length>1,phone:v=>v.replace(/\D/g,'').length>=10,email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())};
+  const validate=el=>{const ok=checks[el.name](el.value);el.closest('label').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',!ok);return ok};
+  Object.keys(checks).forEach(n=>form.elements[n].addEventListener('blur',e=>{if(e.target.value)validate(e.target)}));
+  form.addEventListener('submit',e=>{e.preventDefault();
+    const bad=Object.keys(checks).map(n=>form.elements[n]).filter(el=>!validate(el));
+    if(bad.length){bad[0].focus();return}
+    document.getElementById('thanks').style.display='block'});
+
+  const tag=(sel,cls,step)=>document.querySelectorAll(sel).forEach((el,i)=>{
+    if(el.closest('.hero')||el.closest('header')||el.closest('.mbar'))return;
+    el.classList.add('rv');if(cls)cls.split(' ').forEach(c=>el.classList.add(c));
+    if(step)el.style.setProperty('--d',((i%6)*step).toFixed(2)+'s');
+  });
+  tag('.eyebrow');tag('h2');tag('p.lead, .formwrap p');tag('.calc-box','rv-r');
+  tag('.svc div',null,.05);tag('.flow div',null,.05);tag('.list li',null,.05);
+  tag('.gallery .ph','rv-zoom wipe',.05);tag('form');tag('footer .wrap > div',null,.05);
+  const items=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window))items.forEach(el=>el.classList.add('in'));
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});items.forEach(el=>io.observe(el))}
+  let tick=false;
+  const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{
+    hdr.classList.toggle('solid',scrollY>40);
+    const h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?(scrollY/h).toFixed(4):0);tick=false})};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

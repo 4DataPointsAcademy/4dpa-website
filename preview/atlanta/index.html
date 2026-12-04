@@ -96,9 +96,19 @@ p{margin:0}
 .gal .a{grid-column:span 2;grid-row:span 2}.gal .b{grid-column:span 2}.gal .e,.gal .f{grid-column:span 2}
 @media (max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal .a{grid-column:span 2;grid-row:span 2}.gal .b,.gal .e,.gal .f{grid-column:span 2}}
 
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quotes figure{margin:0;background:var(--ob2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:16px}
+.quotes blockquote{margin:0;font-size:16px;line-height:1.65;color:#E4E1DA}
+.quotes figcaption{margin-top:auto;font:700 15px/1.3 var(--hf);color:var(--ch)}
+.quotes figcaption span{display:block;font:400 13px/1.4 var(--bf);color:var(--mut);margin-top:2px}
+.qnote{margin-top:18px;font-size:13px;color:var(--mut)}
+@media (max-width:960px){.quotes{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.quotes{grid-template-columns:1fr}}
+
 /* Audience */
 .aud{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.aud article{background:var(--ob2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.4vw,30px);display:grid;gap:10px;align-content:start}
+.aud article{background:var(--ob2);border:1px solid var(--line);color:#fff;border-radius:var(--r);padding:clamp(22px,2.4vw,30px);display:grid;gap:10px;align-content:start}
 .aud span{font:700 13px/1 var(--hf);letter-spacing:.12em;color:var(--ch)}
 .aud h3{font-size:1.18rem;line-height:1.3}
 .aud p{color:#D5D3CE;font-size:15.5px;line-height:1.6}
@@ -323,7 +333,26 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 </section>
 
 
-<section class="sec" id="for-you" aria-labelledby="fy-h">
+<section class="sec" id="voices" aria-labelledby="vo-h">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">In their words</span>
+      <h2 class="h2" id="vo-h">What past Atlanta attendees said.</h2>
+      <p class="lede">From video testimonials recorded at our previous Atlanta workshops.</p>
+    </div>
+    <div class="quotes">
+      <figure class="rv"><blockquote>“There's a lot of misinformation out there about LLCs, about investing, about proper setup and business structure. Today, these guys really clarified it in just a one-day session.”</blockquote><figcaption>Tracy W.<span>Real estate agent, Tennessee &amp; Georgia</span></figcaption></figure>
+      <figure class="rv"><blockquote>“This is the first time I've ever been to a business seminar. I learned so much about the structuring of business, how to scale and having the right people around you.”</blockquote><figcaption>Ray<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><blockquote>“I came because I've been stuck in analysis paralysis. After meeting everybody here, I'm definitely ready to take some action.”</blockquote><figcaption>Zach<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><blockquote>“A great seminar from beginning to end. We touched on real estate, business structuring and multifamily. There's a lot of value in these seminars.”</blockquote><figcaption>D'Angelo S.<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><blockquote>“I had a wonderful time learning more about financing, creative financing, business structure and being a business leader in real estate.”</blockquote><figcaption>Lisa T.<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><blockquote>“I'm a real estate agent trying to become a real estate investor, to build financial stability and generational wealth. I had an awesome experience.”</blockquote><figcaption>Marquia<span>Past Atlanta attendee</span></figcaption></figure>
+    </div>
+    <p class="qnote rv">Individual experiences. Results vary and are not guaranteed.</p>
+  </div>
+</section>
+
+<section class="sec light" id="for-you" aria-labelledby="fy-h">
   <div class="wrap">
     <div class="head rv">
       <span class="kick">Who it's for</span>
@@ -345,7 +374,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
     <div class="head rv">
       <span class="kick">The weekend</span>
       <h2 class="h2" id="wk-h">Friday night, then two full days of training.</h2>
-      <p class="lede">Come for one day or both. Every seat includes the Friday night Meet &amp; Greet.</p>
+      <p class="lede">Come for one day or both. Every seat includes the Friday night Meet &amp; Greet. Dewayne Williams (business structure, asset protection and capital) and Dr. Alfred E. Smith (personal development and leadership) teach alongside Odis on both days.</p>
     </div>
     <div class="days">
       <article class="day rv">
@@ -381,8 +410,8 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
           <li>Score your business on each area and find your biggest gap</li>
           <li>The systems, processes and technology that let a business run without you</li>
           <li>Where automation fits and where it doesn't</li>
-          <li>Business structure and asset protection, with Dewayne Williams</li>
-          <li>Personal development and leadership, with Dr. Alfred E. Smith</li>
+          <li>Business structure and asset protection</li>
+          <li>Personal development and leadership</li>
         </ul>
         <p class="out"><b>You leave with</b>Your next 90 days mapped out in a business action plan.</p>
       </article>
@@ -401,7 +430,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
       <article class="spk rv">
         <div class="ph"><img src="/assets/atlanta/spk-dewayne.jpg" alt="Dewayne Williams" loading="lazy" style="object-position:50% 20%"></div>
         <div class="bd">
-          <span class="tag">Business Structure, Asset Protection &amp; Capital</span>
+          <span class="tag">Business Structure, Asset Protection &amp; Capital · Both days</span>
           <h3>Dewayne Williams</h3>
           <p>Business owner, Forbes Books author and contributor to Forbes.com and Entrepreneur.com. Founder and CEO of MAC Enterprise Consulting.</p>
           <details class="more"><summary>Read full bio</summary>
@@ -416,7 +445,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
       <article class="spk rv">
         <div class="ph"><img src="/assets/img/alfred-smith.jpg" alt="Dr. Alfred E. Smith" loading="lazy" style="object-position:50% 20%"></div>
         <div class="bd">
-          <span class="tag">Personal Development, Leadership &amp; Self-Image</span>
+          <span class="tag">Personal Development, Leadership &amp; Self-Image · Both days</span>
           <h3>Dr. Alfred E. Smith</h3>
           <p>Speaker, author and consultant with 35 years of leadership in ministry and a PhD in Organizational Leadership and Management. Creator of The Self-Image Method and head of AscendU.</p>
           <details class="more"><summary>Read full bio</summary>
@@ -453,7 +482,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
     <div class="head rv">
       <span class="kick">Choose your seat</span>
       <h2 class="h2" id="seat-h">Pre-registration pricing. Pick your seat.</h2>
-      <p class="lede">Every seat includes the Friday Meet &amp; Greet. Payment is completed on our secure checkout.</p>
+      <p class="lede">Pre-registration pricing ends <b>February 1, 2027</b>. Every seat includes the Friday Meet &amp; Greet. Payment is completed on our secure checkout.</p>
     </div>
     <div class="seats">
       <article class="seat rv">
@@ -515,6 +544,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
       <details><summary>What time does each day start and end?</summary><p>On Saturday, registration opens at 9:00 a.m. and the workshop runs 10:00 a.m.–4:00 p.m. Sunday runs 10:00 a.m.–3:30 p.m. The Meet &amp; Greet is Friday evening; registered guests get the details by email.</p></details>
       <details><summary>Are meals included?</summary><p>Lunch isn't provided during the training days, and there are plenty of restaurants within walking distance in Midtown. VIP guests get food and cocktails at the Private VIP Networking Reception on Saturday night.</p></details>
       <details><summary>Where should I stay, and is there parking?</summary><p>The workshop is at the Renaissance Atlanta Midtown Hotel, 866 West Peachtree Street NW, two blocks from the Midtown MARTA station. Rooms are booked separately with the hotel. Parking is available at the hotel for a fee set by the hotel.</p></details>
+      <details><summary>When does pre-registration pricing end?</summary><p>February 1, 2027. After that, tickets go to the regular prices: Day Pass $149, Weekend Pass $249 and VIP $399.</p></details>
       <details><summary>How does the VIP $249 credit work?</summary><p>If you enroll in Mentorship or Empire within 30 days after the event, the $249 you paid for VIP is applied as a credit. We send it as a coupon code.</p></details>
       <details><summary>What if I can't make it?</summary><p>Your payment becomes a credit toward a future 4DPA event. All sales are final, so there are no refunds. See our <a href="/refund-policy/">refund policy</a> for details.</p></details>
       <details><summary>Who do I contact with questions?</summary><p>Call or text <a href="tel:+17027108030">702-710-8030</a> or email <a href="mailto:info@4datapoints.com">info@4datapoints.com</a>.</p></details>
@@ -542,7 +572,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
   <div class="wrap rv">
     <span class="kick">Atlanta · February 19–21, 2027</span>
     <h2 id="fin-h">Your seat for the 5th Atlanta workshop is waiting.</h2>
-    <p style="color:#E4E1DA">Day Pass $99 · Weekend $149 · VIP $249</p>
+    <p style="color:#E4E1DA">Day Pass $99 · Weekend $149 · VIP $249 · Pre-registration pricing ends February 1, 2027</p>
     <div class="row" style="justify-content:center"><a class="btn btn-gold btn-xl" href="#seats">Reserve Your Seat — From $99</a></div>
     <p class="contact">Questions? Call or text <a href="tel:+17027108030">702-710-8030</a>.</p>
   </div>

@@ -43,3 +43,15 @@ var cur=document.currentScript, host=document.createElement('div');
 host.innerHTML=css+v[k];
 if(cur&&cur.parentNode){cur.parentNode.insertBefore(host,cur);}else{document.body.prepend(host);}
 })();
+
+/* One public number everywhere: swap the office line for 702-710-8030 on the GoHighLevel checkout page */
+(function(){
+ function swap(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){ if(/833[\s.\-)]*367[\s.\-]*6347/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/\(?833\)?[\s.\-]*367[\s.\-]*6347/g,'702-710-8030'); }
+  document.querySelectorAll('a[href^="tel:"],a[href^="sms:"]').forEach(function(a){ if(/8333676347|833-367-6347/.test(a.getAttribute('href'))) a.setAttribute('href',a.getAttribute('href').replace(/\+?1?8333676347|833-367-6347/,'+17027108030')); });
+ }
+ function run(){ swap(document.body); }
+ if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+ try{ new MutationObserver(function(){ run(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();

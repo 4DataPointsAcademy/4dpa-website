@@ -190,7 +190,7 @@ details.more p{margin-bottom:10px;font-size:15px}
 
 
 /* Waitlist */
-.wl{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.wl-form{min-width:0}.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
 @media (max-width:860px){.wl{grid-template-columns:1fr}}
 
 /* Final */
@@ -532,7 +532,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
       <p class="lede" style="font-size:15px">Ready now? <a href="#seats" style="color:var(--chd);font-weight:600">Reserve your seat from $99</a>.</p>
     </div>
     <div class="wl-form rv">
-      <iframe src="https://link.4datapoints.com/widget/form/xOZinOZ7VtTjEPCgEp83" title="Atlanta Workshop Feb 2027 Waitlist" loading="lazy" style="width:100%;height:520px;border:none;border-radius:12px;background:#fff" id="inline-xOZinOZ7VtTjEPCgEp83" data-layout="{'id':'INLINE'}" data-form-id="xOZinOZ7VtTjEPCgEp83"></iframe>
+      <iframe src="https://link.4datapoints.com/widget/form/xOZinOZ7VtTjEPCgEp83" title="Atlanta Workshop Feb 2027 Waitlist" loading="lazy" style="width:100%;height:660px;border:none;border-radius:12px;background:#fff;display:block"></iframe>
     </div>
   </div>
 </section>
@@ -563,7 +563,6 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 </nav>
 
 <script src="/assets/track.js?v=2" async></script>
-<script src="https://link.4datapoints.com/js/form_embed.js" async></script>
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');

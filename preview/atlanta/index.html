@@ -102,6 +102,19 @@ p{margin:0}
 .quotes blockquote{margin:0;font-size:16px;line-height:1.65;color:#E4E1DA}
 .quotes figcaption{margin-top:auto;font:700 15px/1.3 var(--hf);color:var(--ch)}
 .quotes figcaption span{display:block;font:400 13px/1.4 var(--bf);color:var(--mut);margin-top:2px}
+.quotes figure.feat{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(20px,3vw,40px)}
+.quotes figure.feat blockquote{font-size:clamp(18px,1.8vw,22px)}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:calc(var(--r) - 4px);overflow:hidden;background:#000;cursor:pointer}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid img{transition:transform .5s ease,opacity .3s}
+.vid:hover img{transform:scale(1.03)}
+.vid .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ch);box-shadow:0 8px 28px rgba(0,0,0,.45);display:grid;place-items:center;transition:transform .2s}
+.vid:hover .pl{transform:scale(1.08)}
+.vid .pl:after{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #101112}
+.vid .len{position:absolute;right:10px;bottom:10px;font:700 12px/1 var(--hf);letter-spacing:.04em;color:#fff;background:rgba(16,17,18,.72);padding:6px 8px;border-radius:999px}
+.vid.on .pl,.vid.on .len{display:none}
+.vid:focus-visible{outline:3px solid var(--ch);outline-offset:3px}
+@media (max-width:960px){.quotes figure.feat{grid-template-columns:1fr}}
 .qnote{margin-top:18px;font-size:13px;color:var(--mut)}
 @media (max-width:960px){.quotes{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.quotes{grid-template-columns:1fr}}
@@ -338,15 +351,16 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
     <div class="head rv">
       <span class="kick">In their words</span>
       <h2 class="h2" id="vo-h">What past Atlanta attendees said.</h2>
-      <p class="lede">From video testimonials recorded at our previous Atlanta workshops.</p>
+      <p class="lede">Tap any video to hear it straight from past attendees, recorded at our previous Atlanta workshops.</p>
     </div>
     <div class="quotes">
-      <figure class="rv"><blockquote>“There's a lot of misinformation out there about LLCs, about investing, about proper setup and business structure. Today, these guys really clarified it in just a one-day session.”</blockquote><figcaption>Tracy W.<span>Real estate agent, Tennessee &amp; Georgia</span></figcaption></figure>
-      <figure class="rv"><blockquote>“This is the first time I've ever been to a business seminar. I learned so much about the structuring of business, how to scale and having the right people around you.”</blockquote><figcaption>Ray<span>Past Atlanta attendee</span></figcaption></figure>
-      <figure class="rv"><blockquote>“I came because I've been stuck in analysis paralysis. After meeting everybody here, I'm definitely ready to take some action.”</blockquote><figcaption>Zach<span>Past Atlanta attendee</span></figcaption></figure>
-      <figure class="rv"><blockquote>“A great seminar from beginning to end. We touched on real estate, business structuring and multifamily. There's a lot of value in these seminars.”</blockquote><figcaption>D'Angelo S.<span>Past Atlanta attendee</span></figcaption></figure>
-      <figure class="rv"><blockquote>“I had a wonderful time learning more about financing, creative financing, business structure and being a business leader in real estate.”</blockquote><figcaption>Lisa T.<span>Past Atlanta attendee</span></figcaption></figure>
-      <figure class="rv"><blockquote>“I'm a real estate agent trying to become a real estate investor, to build financial stability and generational wealth. I had an awesome experience.”</blockquote><figcaption>Marquia<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv feat"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/tracy.mp4" aria-label="Play Tracy W.'s video testimonial (1:00)"><img src="/assets/atlanta/testimonials/tracy.jpg" alt="Tracy W. at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">1:00</span></button><div style="display:flex;flex-direction:column;gap:16px"><blockquote>“There's a lot of misinformation out there about LLCs, about investing, about proper setup and business structure. Today, these guys really clarified it in just a one-day session.”</blockquote><figcaption>Tracy W.<span>Real estate agent, Tennessee &amp; Georgia</span></figcaption></div></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/ray.mp4" aria-label="Play Ray's video testimonial (0:43)"><img src="/assets/atlanta/testimonials/ray.jpg" alt="Ray at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:43</span></button><blockquote>“This is the first time I've ever been to a business seminar. I learned so much about the structuring of business, how to scale and having the right people around you.”</blockquote><figcaption>Ray<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/zach.mp4" aria-label="Play Zach's video testimonial (0:41)"><img src="/assets/atlanta/testimonials/zach.jpg" alt="Zach at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:41</span></button><blockquote>“I came because I've been stuck in analysis paralysis. After meeting everybody here, I'm definitely ready to take some action.”</blockquote><figcaption>Zach<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/dangelo.mp4" aria-label="Play D&#39;Angelo S.'s video testimonial (0:47)"><img src="/assets/atlanta/testimonials/dangelo.jpg" alt="D&#39;Angelo S. at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:47</span></button><blockquote>“A great seminar from beginning to end. We touched on real estate, business structuring and multifamily. There's a lot of value in these seminars.”</blockquote><figcaption>D'Angelo S.<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/lisa.mp4" aria-label="Play Lisa T.'s video testimonial (0:45)"><img src="/assets/atlanta/testimonials/lisa.jpg" alt="Lisa T. at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:45</span></button><blockquote>“I had a wonderful time learning more about financing, creative financing, business structure and being a business leader in real estate.”</blockquote><figcaption>Lisa T.<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/marquia.mp4" aria-label="Play Marquia's video testimonial (0:31)"><img src="/assets/atlanta/testimonials/marquia.jpg" alt="Marquia at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:31</span></button><blockquote>“I'm a real estate agent trying to become a real estate investor, to build financial stability and generational wealth. I had an awesome experience.”</blockquote><figcaption>Marquia<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/deborah.mp4" aria-label="Play Deborah's video testimonial (0:34)"><img src="/assets/atlanta/testimonials/deborah.jpg" alt="Deborah at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:34</span></button><blockquote>Hear Deborah share what she took away from her weekend with 4 Data Points Academy in Atlanta.</blockquote><figcaption>Deborah<span>Past Atlanta attendee</span></figcaption></figure>
     </div>
     <p class="qnote rv">Individual experiences. Results vary and are not guaranteed.</p>
   </div>
@@ -642,6 +656,15 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
     if(typeof e.data==='object'&&e.data&&String(e.origin).indexOf('4datapoints.com')>-1&&/submit/i.test(JSON.stringify(e.data))){ if(!window.__atlWl){window.__atlWl=1; if(window.dpaLead) dpaLead('Atlanta waitlist');} }
   });
 })();
+</script>
+<script>
+document.querySelectorAll('.vid').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.vid.on video').forEach(function(v){v.pause()});
+  var v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+  var w=document.createElement('div');w.className='vid on';w.appendChild(v);b.replaceWith(w);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+  v.addEventListener('play',function(){document.querySelectorAll('.vid.on video').forEach(function(o){if(o!==v)o.pause()})});
+  try{if(window.fbq)fbq('trackCustom','TestimonialPlay',{name:b.getAttribute('aria-label')});if(window.gtag)gtag('event','testimonial_play',{video:b.dataset.src})}catch(e){}
+})});
 </script>
 </body>
 </html>

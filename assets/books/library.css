@@ -9,7 +9,7 @@
 .lh h1{font-size:clamp(2.3rem,1.4rem + 3.2vw,4.4rem);line-height:1.04;letter-spacing:-.035em;max-width:13ch;margin-top:20px}
 .lh h1 span{display:block;color:var(--ch)}
 .lh .lede{max-width:46ch}
-@media (min-width:1001px){
+@media (min-width:1181px){
   .lh{min-height:min(100svh,840px)}
   .lh picture{left:46%;width:auto}
   .lh .lh-img{object-position:88% 62%}
@@ -25,12 +25,18 @@
 .lh-promo img{width:26px;height:34px;object-fit:cover;border-radius:2px}
 .lh-promo b{color:var(--ch2);font-weight:600}
 .lh-promo:hover{border-color:rgba(198,166,107,.6)}
-@media (max-width:700px){
+@media (max-width:1180px){
   .lh{min-height:0;display:block}
-  .lh picture,.lh .lh-img{position:relative;inset:auto;height:auto;aspect-ratio:4/5}
+  .lh picture,.lh .lh-img{position:relative;inset:auto;height:auto;aspect-ratio:2/1}
+  .lh .lh-img{object-position:62% 78%}
+  .lh-shade{background:linear-gradient(180deg,rgba(16,17,18,.75) 0%,rgba(16,17,18,0) 26%,rgba(16,17,18,0) 80%,var(--ob) 100%);height:calc(100vw * .5)}
+  .lh-in{padding-top:28px;padding-bottom:56px}
+}
+@media (max-width:700px){
+  .lh picture,.lh .lh-img{aspect-ratio:4/5}
   .lh .lh-img{object-position:50% 100%}
-  .lh-shade{background:linear-gradient(180deg,rgba(16,17,18,.75) 0%,rgba(16,17,18,0) 26%);height:calc(100vw * 1.25)}
-  .lh-in{padding-top:28px;padding-bottom:48px}
+  .lh-shade{height:calc(100vw * 1.25)}
+  .lh-in{padding-bottom:48px}
   .lh h1{font-size:clamp(2rem,8.6vw,2.6rem);max-width:none}
   .lh .btns .btn{flex:1 1 100%}
 }

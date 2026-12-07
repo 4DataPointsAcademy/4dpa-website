@@ -50,6 +50,10 @@ var WEBSITE_LEAD_URL = "https://qqiqvxtbeswxnzqxcrye.supabase.co/functions/v1/we
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (!f.classList || !f.classList.contains('lead-form')) return;
+    // Only the generic forms built above (inside .form-slot). Pages with their own form
+    // (talk, partner, financing, empire assessment...) handle submit themselves; this handler
+    // used to also post them and redirect to /thank-you/ mid-flow.
+    if (!f.closest || !f.closest('.form-slot')) return;
     e.preventDefault();
     var err = f.querySelector('.form-err'); err.style.display = 'none';
     var v = function (n) { var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; };

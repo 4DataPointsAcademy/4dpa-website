@@ -348,7 +348,9 @@
   function v(n) { return String((f.elements[n] && f.elements[n].value) || '').trim(); }
   function fail(m, el) { err.textContent = m; err.style.display = 'block'; if (el) el.focus(); }
   f.addEventListener('submit', function (e) {
-    e.preventDefault(); err.style.display = 'none';
+    // This page handles its own submit (save to CRM, then show the calendar).
+    // Stop the site-wide lead-form handler in site.js from also posting and redirecting to /thank-you/.
+    e.preventDefault(); e.stopPropagation(); err.style.display = 'none';
     var t = chosen(), p = plan(t), E = f.elements;
     if (!p) { document.getElementById('topics').scrollIntoView({ behavior: 'smooth' }); verdict.innerHTML = '<b>Please choose at least one topic first.</b>'; return; }
     if (!v('first_name')) return fail('Please enter your first name.', E.first_name);

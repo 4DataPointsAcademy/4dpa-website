@@ -2,316 +2,736 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4 Data Points Academy | Real Estate Investing &amp; Entrepreneurship</title>
-<meta name="description" content="Mentorship, courses and done-for-you business systems from a licensed broker, investor and seven-time published author. Choose the path that fits where you are.">
-<link rel="canonical" href="https://4datapoints.com/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4 Data Points Academy | Real Estate Investing, Entrepreneurship &amp; Personal Development</title>
+<meta name="description" content="Real estate investing mentorship, business strategy and done-for-you systems, and personal development training from licensed broker and seven-time author Odis D. James III. Education, strategy and execution.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="4 Data Points Academy">
-<meta property="og:title" content="4 Data Points Academy | Real Estate Investing &amp; Entrepreneurship">
-<meta property="og:description" content="Mentorship, courses and done-for-you business systems from a licensed broker, investor and seven-time published author. Choose the path that fits where you are.">
-<meta property="og:url" content="https://4datapoints.com/">
+<meta property="og:title" content="Build a Business. Buy Real Estate. Build Wealth. | 4 Data Points Academy">
+<meta property="og:description" content="Real estate investing mentorship, business strategy and done-for-you systems, and personal development training for people ready to take control of their financial future.">
 <meta property="og:image" content="https://4datapoints.com/assets/img/og-site.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://4datapoints.com/">
+<link rel="canonical" href="https://4datapoints.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://4datapoints.com/assets/img/og-site.jpg">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261117d">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap">
+<link rel="preload" href="/assets/mentorship/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/mentorship/v3.css?v=3">
 <style>
-  .ea { --obsidian:#16140F; --gold:#C9A84C; --cream:#F7F2E4; --cream-dim:rgba(247,242,228,.68); background:var(--obsidian); color:var(--cream); }
-  .ea-hero { padding-block: clamp(48px,8vw,96px) 32px; background: radial-gradient(120% 90% at 85% 0%, rgba(201,168,76,.16), transparent 60%), var(--obsidian); }
-  .ea-hero .wrap, .ea-body .wrap { max-width: 1080px; }
-  .ea .kicker { font-family: Cinzel, Georgia, serif; letter-spacing: .22em; color: var(--gold); font-size: 15px; display:flex; gap:12px; align-items:center; }
-  .ea .kicker i { font-style: normal; opacity:.6 }
-  .ea h1 { font-family: Poppins, system-ui, sans-serif; font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.1; margin: 18px 0 16px; color: var(--cream); text-wrap: balance; max-width: 18ch; }
-  .ea .lede { font-size: 1.08rem; line-height: 1.6; color: var(--cream-dim); max-width: 60ch; margin:0 }
-  .ea-body { padding-block: clamp(48px,7vw,88px) clamp(56px,8vw,96px); }
-  .ea-grid { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: clamp(24px,4vw,56px); align-items:start; }
-  @media (max-width: 860px) { .ea-grid { grid-template-columns: 1fr; } }
-  .ea-side { display:grid; gap:20px; }
-  .ea-side ol { margin:0; padding:0; list-style:none; display:grid; gap:18px; counter-reset: s; }
-  .ea-side li { counter-increment: s; display:grid; grid-template-columns: 40px 1fr; gap: 14px; line-height:1.5; color: var(--cream-dim); }
-  .ea-side li::before { content: counter(s, decimal-leading-zero); font-family: Cinzel, Georgia, serif; color: var(--gold); font-size: 18px; padding-top: 2px; }
-  .ea-side li b { display:block; color: var(--cream); font-weight:600; font-family: Poppins, system-ui, sans-serif; }
-  .ea-side .fine { font-size:.85rem; color: rgba(247,242,228,.5); line-height:1.5; border-top:1px solid rgba(201,168,76,.25); padding-top:16px; margin:0 }
-  .ea .lead-form { border-color: rgba(201,168,76,.4); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
-  .ea .lead-form fieldset { border:0; margin:0; padding:0; display:grid; gap:12px; min-width:0 }
-  .ea .lead-form legend { font-family: Poppins, system-ui, sans-serif; font-weight:600; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:#8A6D12; padding:0; margin-bottom:4px }
-  .ea .lead-form .sep { height:1px; background: var(--line); margin: 6px 0 }
-  .ea .req { color:#8A6D12 }
-  .ea .chips { display:flex; flex-wrap:wrap; gap:8px }
-  .ea .lead-form label.chip { display:inline-flex; gap:0; font-weight:500; font-size:.86rem; cursor:pointer }
-  .ea .chip input { position:absolute; opacity:0; width:1px; height:1px }
-  .ea .chip span { border:1px solid #CFCBBF; border-radius:999px; padding:.45em .9em; background:#fff; transition: background .15s, border-color .15s }
-  .ea .chip input:checked + span { background:#16140F; color:#F7F2E4; border-color:#16140F }
-  .ea .chip input:focus-visible + span { outline: 2px solid #C9A84C; outline-offset: 2px }
-  .ea .hint { font-weight:400; font-size:.8rem; color: var(--muted) }
-  .ea .form-err { display:none; color:#9B2C1F; font-size:.92rem }
-  .ea .done { display:none; text-align:left }
-  .ea .done h3 { font-size:1.4rem; margin:0 0 8px }
-  .ea .done p { margin:0 0 10px; line-height:1.55 }
-  .ea .hpf { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
+/* ---------- Homepage V4: master brand ---------- */
+:root{--bu:#7A2E3B;--bu2:#A6495A;--ease:cubic-bezier(.22,.61,.36,1)}
+body{background:var(--ob)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--i,0)*50ms)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.eyb{font:600 12px/1.3 var(--hf);letter-spacing:.2em;text-transform:uppercase;color:var(--ch)}
+.light .eyb{color:var(--chd)}
+.h2{max-width:20ch}
+.btn .ar{transition:transform .2s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+.tlink{display:inline-flex;align-items:center;gap:8px;font:600 15px/1.2 var(--hf);color:var(--ch);text-decoration:none;min-height:44px}
+.light .tlink{color:var(--chd)}
+.tlink:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Progress */
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ch);z-index:70;pointer-events:none}
+
+/* ---------- Nav ---------- */
+.hn{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.hn.solid,.hn.open{background:rgba(16,17,18,.94);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);box-shadow:0 1px 0 var(--line)}
+.hn .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.hn .logo img{height:42px;width:auto}
+.hn-menu{display:flex;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
+.hn-menu>li{position:relative}
+.hn-t{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:rgba(255,255,255,.84);font:500 15px/1 var(--hf);padding:12px 12px;min-height:44px;cursor:pointer;text-decoration:none;border-radius:8px}
+.hn-t:hover,.hn-t[aria-expanded="true"]{color:var(--wh);background:rgba(255,255,255,.06)}
+.hn-t svg{width:10px;height:10px;transition:transform .2s var(--ease)}
+.hn-t[aria-expanded="true"] svg{transform:rotate(180deg)}
+.hn-dd{position:absolute;top:calc(100% + 8px);left:-8px;min-width:300px;background:#17181B;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-4px) scale(.98);transform-origin:top left;transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s .18s}
+.hn-dd.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.hn-dd a{display:block;padding:11px 12px;border-radius:9px;text-decoration:none;color:var(--wh)}
+.hn-dd a:hover,.hn-dd a:focus-visible{background:rgba(198,166,107,.1)}
+.hn-dd b{display:block;font:600 15px/1.3 var(--hf)}
+.hn-dd small{display:block;font-size:13px;line-height:1.45;color:var(--mut);margin-top:3px}
+.hn-dd .ov{border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:13px}
+.hn-r{display:flex;align-items:center;gap:10px}
+.hn-r .btn{min-height:44px;padding:0 20px;font-size:15px}
+.hn-mb{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:var(--wh);border-radius:999px;font:600 14px/1 var(--hf);min-height:44px;padding:0 18px;cursor:pointer}
+.hn-mob{display:none}
+@media (max-width:1080px){
+  .hn-menu,.hn-r .btn-ch{display:none}
+  .hn-mb{display:inline-flex;align-items:center}
+  .hn.open .hn-mob{display:block;position:absolute;top:72px;left:0;right:0;max-height:calc(100dvh - 72px);overflow:auto;background:var(--ob);border-top:1px solid var(--line);padding:6px var(--pad) 28px}
+  .hn-mob details{border-bottom:1px solid var(--line)}
+  .hn-mob summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:17px 0;font:600 17px/1.2 var(--hf);cursor:pointer;min-height:44px}
+  .hn-mob summary::-webkit-details-marker{display:none}
+  .hn-mob summary::after{content:"+";color:var(--ch);font-size:22px;font-weight:400}
+  .hn-mob details[open] summary::after{content:"\2013"}
+  .hn-mob details a{display:block;padding:10px 0 10px 14px;color:rgba(255,255,255,.82);text-decoration:none;border-left:1px solid rgba(198,166,107,.35);font-size:16px}
+  .hn-mob details div{padding-bottom:14px;display:grid;gap:2px}
+  .hn-mob .btn{width:100%;margin-top:20px}
+}
+
+/* ---------- Hero (full-width film) ---------- */
+.hh{position:relative;min-height:min(100svh,940px);display:flex;align-items:center;overflow:hidden;background:var(--ob);isolation:isolate}
+.hh-media{position:absolute;inset:0;z-index:-2}
+.hh-media img,.hh-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hh-media video{opacity:0;transition:opacity .8s var(--ease)}
+.hh-media video.on{opacity:1}
+.hh-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(16,17,18,.94) 0%,rgba(16,17,18,.84) 32%,rgba(16,17,18,.55) 50%,rgba(16,17,18,.12) 66%,rgba(16,17,18,0) 76%),
+  linear-gradient(180deg,rgba(16,17,18,.55) 0%,rgba(16,17,18,0) 22%,rgba(16,17,18,0) 70%,rgba(16,17,18,.9) 100%)}
+.hh .wrap{width:100%;padding-top:110px;padding-bottom:96px}
+.hh-copy{max-width:640px}
+.hh h1{font-size:clamp(2.5rem,1.2rem + 4vw,4.6rem);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin-top:22px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hh h1 span{display:block}
+.hh h1 .g{color:var(--ch)}
+.hh .sub{font-size:clamp(1.05rem,.98rem + .35vw,1.24rem);line-height:1.6;color:#D4D5D8;max-width:44ch;margin-top:24px}
+.hh .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hh-cred{display:flex;align-items:center;gap:14px;margin-top:30px;color:#B9BBC0;font-size:14px;line-height:1.45}
+.hh-cred img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid rgba(198,166,107,.5)}
+.hh-cred b{color:var(--wh);font-weight:600;display:block;font-family:var(--hf)}
+.hh-ctl{position:absolute;right:max(16px,var(--pad));bottom:22px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(16,17,18,.5);color:#fff;display:grid;place-items:center;cursor:pointer}
+.hh-ctl[hidden]{display:none}
+.hh-ctl svg{width:14px;height:14px}
+.hh-tag{position:absolute;left:max(16px,var(--pad));bottom:30px;z-index:2;font:600 11px/1.3 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pwb{background:var(--ob);padding:0 0 clamp(56px,6vw,88px);position:relative;z-index:2}
+.pwb .pw{margin-top:-56px;padding-bottom:0}
+@media (max-width:900px){
+  .hh{min-height:100svh;align-items:flex-start}
+  .hh .wrap{padding-top:96px;padding-bottom:90px}
+  .hh-shade{background:linear-gradient(180deg,rgba(16,17,18,.92) 0%,rgba(16,17,18,.8) 34%,rgba(16,17,18,.25) 55%,rgba(16,17,18,.15) 72%,rgba(16,17,18,.92) 100%)}
+  .hh .btns{position:absolute;left:var(--pad);right:var(--pad);bottom:84px;margin:0}
+  .hh .btns .btn{flex:1 1 100%}
+  .hh-cred{display:none}
+  .hh-tag{bottom:26px}
+  .hh-ctl{bottom:16px}
+  .pwb .pw{margin-top:0;padding-top:28px}
+}
+
+/* Pathway cards */
+.pw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px);padding-bottom:clamp(56px,6vw,88px)}
+.pc{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 24px 22px;border-radius:18px;background:linear-gradient(180deg,#1A1B1E,#141517);border:1px solid var(--line);text-decoration:none;color:var(--wh);transition:border-color .25s var(--ease),transform .25s var(--ease),background .25s var(--ease);min-height:100%}
+.pc:hover{border-color:rgba(198,166,107,.55);transform:translateY(-3px)}
+.pc .n{font:600 12px/1 var(--hf);letter-spacing:.18em;color:var(--ch)}
+.pc h3{font-size:1.32rem;line-height:1.2;letter-spacing:-.02em}
+.pc p{color:var(--mut);font-size:15px;line-height:1.55}
+.pc .go{margin-top:auto;padding-top:8px;font:600 15px/1 var(--hf);color:var(--ch);display:inline-flex;gap:8px;align-items:center}
+.pc.pd .n,.pc.pd .go{color:#D98E9B}
+.pc.pd:hover{border-color:rgba(166,73,90,.7)}
+.pc .ico{width:36px;height:36px;color:var(--ch)}
+.pc.pd .ico{color:#D98E9B}
+.pw-note{grid-column:1/-1;color:var(--mut);font-size:14px;text-align:center;margin-top:4px}
+.pw-note a{color:var(--wh)}
+
+@media (max-width:900px){
+  .pw{grid-template-columns:1fr;gap:10px}
+  .pc{flex-direction:row;align-items:center;gap:14px;padding:16px 18px;min-height:0}
+  .pc .ico{width:30px;height:30px;flex:none}
+  .pc .tx{flex:1;min-width:0}
+  .pc h3{font-size:1.06rem}
+  .pc p{font-size:13.5px;margin-top:2px}
+  .pc .n{display:none}
+  .pc .go{margin:0;padding:0}
+  .pc .go .l{display:none}
+}
+}
+
+/* ---------- Sections ---------- */
+.s{padding:clamp(72px,9vw,128px) 0}
+.s-h{display:grid;gap:0;margin-bottom:clamp(36px,4.5vw,60px);max-width:760px}
+.s-h.c{margin-inline:auto;text-align:center;justify-items:center}
+.s-h .lede{margin-top:18px}
+
+/* Founder strip */
+.fs{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#121315;padding:clamp(44px,5vw,64px) 0}
+.fs-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.fs-who{display:flex;gap:16px;align-items:center}
+.fs-who img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid rgba(198,166,107,.55)}
+.fs-who b{display:block;font:700 1.1rem/1.25 var(--hf)}
+.fs-who span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:4px}
+.fs-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fs-st div{padding:6px 0 6px 18px;border-left:1px solid rgba(198,166,107,.35)}
+.fs-st b{display:block;font:800 clamp(1.8rem,1.2rem + 1.6vw,2.6rem)/1 var(--hf);letter-spacing:-.03em;color:var(--wh)}
+.fs-st span{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:8px}
+.fs-fine{grid-column:1/-1;color:#7F8187;font-size:13px;line-height:1.5;margin-top:4px}
+@media (max-width:900px){.fs-g{grid-template-columns:1fr}.fs-st{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+
+/* Philosophy + model */
+.ph-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--lined);border:1px solid var(--lined);border-radius:20px;overflow:hidden}
+.ph-g article{background:var(--iv);padding:clamp(26px,3vw,40px)}
+.ph-g .k{font:700 13px/1 var(--hf);letter-spacing:.16em;color:var(--chd)}
+.ph-g h3{font-size:clamp(1.35rem,1.1rem + .8vw,1.75rem);margin-top:14px;letter-spacing:-.025em;line-height:1.15}
+.ph-g p{color:var(--ink2);margin-top:12px;font-size:16px;line-height:1.6}
+.ph-g ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.ph-g li{font-size:15px;line-height:1.45;color:var(--ink);padding-left:18px;position:relative}
+.ph-g li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--chd)}
+.ph-g li small{display:block;color:var(--ink2);font-size:13px}
+.ph-note{margin-top:22px;color:var(--ink2);font-size:15px;text-align:center}
+.three{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:26px;font:700 clamp(1.05rem,.9rem+.6vw,1.35rem)/1.3 var(--hf);letter-spacing:-.01em}
+.three span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--chd);margin-right:10px;vertical-align:middle}
+@media (max-width:900px){.ph-g{grid-template-columns:1fr}}
+
+/* Pillar sections */
+.pl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,4.5vw,56px)}
+.pl-top>.lede{margin-top:0}
+.pl-img{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--lined)}
+.pl-img img{width:100%;height:100%;object-fit:cover}
+.pl-img figcaption{position:absolute;left:14px;bottom:12px;font:600 11px/1.3 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(16,17,18,.6);padding:7px 10px;border-radius:6px}
+@media (max-width:900px){.pl-top{grid-template-columns:1fr;align-items:start}}
+
+.tiers4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.t4{display:flex;flex-direction:column;background:var(--wh);border:1px solid var(--lined);border-radius:18px;padding:26px 24px 22px;color:var(--ink)}
+.t4 .lv{font:600 12px/1 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:var(--chd)}
+.t4 h3{font-size:1.4rem;margin-top:12px;letter-spacing:-.02em;line-height:1.2}
+.t4 .pr{font:800 1.6rem/1 var(--hf);margin-top:14px;letter-spacing:-.02em}
+.t4 .pr small{font:500 13px/1.3 var(--bf);color:var(--ink2);display:block;margin-top:6px;letter-spacing:0}
+.t4 p{color:var(--ink2);font-size:15.5px;line-height:1.6;margin-top:14px}
+.t4 .tlink{margin-top:auto;padding-top:14px}
+.t4.js{background:var(--ob);color:var(--wh);border-color:rgba(198,166,107,.5);position:relative}
+.t4.js .lv{color:var(--ch)}
+.t4.js p,.t4.js .pr small{color:#C3C4C8}
+.t4.js .tlink{color:var(--ch)}
+.badge2{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.badge2 span{font:600 11px/1 var(--hf);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(198,166,107,.55);color:var(--ch);padding:7px 9px;border-radius:999px}
+.tier-fine{color:var(--ink2);font-size:13px;line-height:1.5;margin-top:14px}
+@media (max-width:980px){.tiers4{grid-template-columns:1fr}}
+
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.mini a{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;border:1px solid var(--lined);background:var(--iv2);text-decoration:none;color:var(--ink);transition:border-color .2s var(--ease),background .2s var(--ease)}
+.mini a:hover{border-color:var(--chd);background:#E7E1D3}
+.mini b{font:700 15px/1.3 var(--hf)}
+.mini span{font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.mini em{font-style:normal;font:600 13px/1 var(--hf);color:var(--chd);margin-top:auto;padding-top:6px}
+.dark .mini a{background:#18191C;border-color:var(--line);color:var(--wh)}
+.dark .mini a:hover{border-color:rgba(198,166,107,.55);background:#1D1E22}
+.dark .mini span{color:var(--mut)}
+.dark .mini em{color:var(--ch)}
+@media (max-width:980px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.mini{grid-template-columns:1fr}}
+
+/* Empire split */
+.em-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.em-c{border-radius:20px;padding:clamp(24px,3vw,36px);border:1px solid var(--line);background:#16171A}
+.em-c .k{font:700 12px/1 var(--hf);letter-spacing:.16em;color:var(--ch)}
+.em-c h3{font-size:clamp(1.3rem,1.1rem + .6vw,1.6rem);margin-top:12px;line-height:1.2}
+.em-c p{color:var(--mut);margin-top:10px;font-size:15.5px}
+.em-c ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+.em-c li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#D6D7DA}
+.em-c li svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--ch)}
+.em-shot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;border-radius:20px;border:1px solid var(--line);background:#121315;padding:clamp(20px,3vw,32px);overflow:hidden}
+.em-shot img{border-radius:12px;border:1px solid rgba(198,166,107,.3)}
+.em-shot blockquote{margin:0;font:600 clamp(1.1rem,.95rem + .6vw,1.4rem)/1.45 var(--hf);letter-spacing:-.01em}
+.em-shot cite{display:block;font:500 14px/1.4 var(--bf);color:var(--mut);margin-top:14px;font-style:normal}
+.em-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:900px){.em-g{grid-template-columns:1fr}.em-shot{grid-template-columns:1fr}}
+
+/* Personal development */
+.pd-s{background:linear-gradient(180deg,#1A1012 0%,#121012 100%);position:relative}
+.pd-s .kick,.pd-s .eyb{color:#D98E9B}
+.pd-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pd-ph{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(166,73,90,.4);max-width:460px}
+.pd-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pd-ph figcaption{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(16,10,12,.92));font-size:14px;color:#E6D9DC}
+.pd-ph figcaption b{display:block;font:700 16px/1.3 var(--hf);color:#fff}
+.pd-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.pd-list a{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid rgba(166,73,90,.35);background:rgba(122,46,59,.12);text-decoration:none;color:#fff;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.pd-list a:hover{border-color:#D98E9B;background:rgba(122,46,59,.22)}
+.pd-list img{width:46px;height:64px;object-fit:cover;border-radius:4px}
+.pd-list .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(217,142,155,.14);color:#D98E9B}
+.pd-list b{display:block;font:700 15.5px/1.3 var(--hf)}
+.pd-list span{display:block;font-size:13.5px;color:#BFB3B6;line-height:1.45;margin-top:3px}
+.pd-list em{font-style:normal;color:#D98E9B;font:600 14px/1 var(--hf)}
+.btn-bu{background:#B95A6B;color:#fff}
+.btn-bu:hover{background:#C96C7D}
+@media (max-width:900px){.pd-g{grid-template-columns:1fr}.pd-ph{max-width:none;aspect-ratio:16/11}}
+
+/* Stories */
+.st-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sc{display:flex;flex-direction:column;background:var(--wh);border:1px solid var(--lined);border-radius:18px;overflow:hidden;color:var(--ink)}
+.sc .im{position:relative;aspect-ratio:4/3;background:#ddd;overflow:hidden}
+.sc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.sc .im span{position:absolute;left:12px;top:12px;font:600 11px/1 var(--hf);letter-spacing:.1em;text-transform:uppercase;background:var(--ob);color:var(--ch);padding:7px 9px;border-radius:999px}
+.sc .im span.e{color:#fff;background:#2B2D31}
+.sc .tx{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sc q{font:600 1.04rem/1.45 var(--hf);letter-spacing:-.01em;quotes:"\201C" "\201D"}
+.sc b{display:block;font:700 14px/1.3 var(--hf);margin-top:auto}
+.sc small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.st-fine{color:var(--ink2);font-size:13px;line-height:1.5;margin-top:18px;text-align:center}
+@media (max-width:1080px){.st-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.st-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 6px}.sc{flex:0 0 82%;scroll-snap-align:start}}
+
+/* Events */
+.ev-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ev{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid var(--line)}
+.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ev:hover img{transform:scale(1.03)}
+.ev::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,18,.05) 20%,rgba(16,17,18,.92) 88%);z-index:1}
+.ev .tx{position:relative;z-index:2;padding:clamp(22px,3vw,32px)}
+.ev .dt{font:700 13px/1 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--ch)}
+.ev h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);margin-top:12px;line-height:1.15}
+.ev p{color:#CFD0D3;margin-top:10px;font-size:15.5px;max-width:46ch}
+.ev .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ev .chips span{font:600 12px/1 var(--hf);border:1px solid rgba(255,255,255,.3);padding:8px 10px;border-radius:999px}
+.ev .go{display:inline-flex;gap:8px;margin-top:18px;font:600 15px/1 var(--hf);color:var(--ch)}
+@media (max-width:900px){.ev-g{grid-template-columns:1fr}.ev{min-height:380px}}
+
+/* Resources */
+.rs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rs{display:flex;flex-direction:column;background:var(--wh);border:1px solid var(--lined);border-radius:18px;padding:24px;color:var(--ink)}
+.rs .cv{height:150px;display:flex;align-items:flex-end;gap:10px;margin-bottom:18px}
+.rs .cv img{height:150px;width:auto;border-radius:6px;box-shadow:0 14px 30px rgba(16,17,18,.22)}
+.rs .cv .ic{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:#F3E6E8;color:var(--bu)}
+.rs .k{font:600 12px/1 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:var(--chd)}
+.rs.pd .k{color:var(--bu)}
+.rs h3{font-size:1.22rem;margin-top:10px;line-height:1.25}
+.rs p{color:var(--ink2);font-size:15px;line-height:1.55;margin-top:10px}
+.rs .btn{margin-top:auto;align-self:flex-start;min-height:48px;padding:0 22px;font-size:15px}
+.rs .sp{height:18px}
+.btn-ink{background:var(--ob);color:var(--wh)}
+.btn-ink:hover{background:#2A2C30}
+.app-b{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:16px;border-radius:18px;background:var(--ob);color:var(--wh);padding:22px 26px}
+.app-b .ic{width:52px;height:52px;border-radius:14px;background:rgba(198,166,107,.14);display:grid;place-items:center;color:var(--ch)}
+.app-b b{font:700 1.05rem/1.3 var(--hf);display:block}
+.app-b span{color:var(--mut);font-size:14.5px;display:block;margin-top:4px}
+.guide-pop{display:none;margin-top:16px;background:var(--wh);border:1px solid var(--lined);border-radius:18px;padding:24px;color:var(--ink)}
+.guide-pop.on{display:block}
+@media (max-width:980px){.rs-g{grid-template-columns:1fr}.app-b{grid-template-columns:auto 1fr}.app-b .btn{grid-column:1/-1}}
+
+/* Lead form (generic site.js form-slot) */
+.lead-form{display:grid;gap:12px;max-width:560px}
+.lead-form h3{font-size:1.25rem}
+.lead-form label{display:grid;gap:6px;font:600 14px/1.3 var(--hf);color:var(--ink)}
+.lead-form input,.lead-form select,.lead-form textarea{font:400 16px/1.4 var(--bf);padding:12px 14px;border-radius:10px;border:1px solid #C9C5BA;background:#fff;color:var(--ink);min-height:48px}
+.lead-form input:focus,.lead-form select:focus{outline:2px solid var(--ch);outline-offset:1px;border-color:var(--chd)}
+.lead-form .consent{display:flex;gap:10px;align-items:flex-start;font:400 12.5px/1.5 var(--bf);color:var(--ink2)}
+.lead-form .consent input{min-height:0;width:18px;height:18px;margin-top:2px;flex:none}
+.lead-form .note{font-size:12.5px;color:var(--ink2);line-height:1.5}
+.lead-form .btn-gold{background:var(--ob);color:var(--wh);border:0;border-radius:999px;min-height:52px;font:600 16px/1 var(--hf);cursor:pointer}
+.lead-form .form-err{display:none;color:#9B2C1F;font-size:14px}
+.lead-form .hpf{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Founder + books */
+.fd-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.fd-ph{border-radius:20px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);max-width:480px}
+.fd-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fd-g p.b{color:#C9CACE;margin-top:18px;max-width:58ch}
+.bk{display:flex;gap:12px;margin-top:30px;overflow-x:auto;padding-bottom:6px}
+.bk img{height:132px;width:auto;border-radius:5px;box-shadow:0 12px 26px rgba(0,0,0,.4);flex:none;transition:transform .25s var(--ease)}
+.bk a:hover img{transform:translateY(-4px)}
+.fd-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:900px){.fd-g{grid-template-columns:1fr}.fd-ph{max-width:none;aspect-ratio:16/12}}
+
+/* Final */
+.fin{background:var(--iv);color:var(--ink);text-align:center}
+.fin .pw{margin-top:36px;padding-bottom:0;text-align:left}
+.fin .pc{background:var(--wh);border-color:var(--lined);color:var(--ink)}
+.fin .pc p{color:var(--ink2)}
+.fin .pc .n,.fin .pc .go,.fin .pc .ico{color:var(--chd)}
+.fin .pc.pd .n,.fin .pc.pd .go,.fin .pc.pd .ico{color:var(--bu)}
+.fin .pc:hover{border-color:var(--chd)}
+.fin-t{margin-top:30px;color:var(--ink2);font-size:16px}
+.fin-t a{color:var(--ink);font-weight:600}
+@media (max-width:900px){.fin .pw{margin-top:28px}}
+
+/* Footer */
+.hf{background:#0C0C0D;color:var(--mut);padding:64px 0 120px;font-size:14px;border-top:1px solid var(--line)}
+.hf-g{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px}
+.hf h4{font:600 12px/1 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:var(--wh);margin-bottom:14px}
+.hf ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.hf a{color:var(--mut);text-decoration:none}
+.hf a:hover{color:var(--wh)}
+.hf .ad{line-height:1.6;margin-top:14px}
+.hf .hf-disc{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:12.5px;line-height:1.6;color:#7C7E84}
+@media (max-width:900px){.hf-g{grid-template-columns:1fr 1fr}.hf-g>div:first-child{grid-column:1/-1}}
+
+/* Mobile sticky bar */
+.hs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;display:none;gap:8px;padding:8px;border-radius:999px;background:rgba(16,17,18,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .3s var(--ease)}
+.hs.on{transform:none}
+.hs a{flex:1;display:grid;place-items:center;min-height:46px;border-radius:999px;font:600 14.5px/1 var(--hf);text-decoration:none;color:var(--wh)}
+.hs a.m{flex:1.6;background:var(--ch);color:var(--ob)}
+@media (max-width:900px){.hs{display:flex}}
+
+/* Preview banner */
+.pv{position:fixed;left:50%;transform:translateX(-50%);top:80px;z-index:65;background:#2B2D31;color:#fff;font:600 12px/1 var(--hf);padding:9px 14px;border-radius:999px;border:1px solid rgba(198,166,107,.5);letter-spacing:.06em;pointer-events:none;opacity:.92}
+@media (max-width:900px){.pv{top:78px;left:auto;right:10px;transform:none;font-size:10px;padding:7px 10px}}
 </style>
-<style>
-  #track { --obsidian: #16140F; --gold: #C9A84C; --gold-soft: rgba(201,168,76,0.55); --cream: #F7F2E4; --cream-body: rgba(247,242,228,0.9); --cream-dim: rgba(247,242,228,0.62); --graphite: #4A4540; }
-  #track { position: relative; height: 640vh; background: var(--obsidian); color: var(--cream); }
-  body[data-view="mobile"] #track { height: 680vh; }
-  #track .stage { position: sticky; top: var(--hdr, 0px); height: calc(100vh - var(--hdr, 0px)); height: calc(100lvh - var(--hdr, 0px)); overflow: hidden; }
-  #track #scene, #track #poster, #track #ui, #track .loading { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  #track #poster { background: url(/assets/partner/partner-poster.jpg) 68% center / cover no-repeat; display: none; }
-  body.no-webgl #track #scene { display: none; }
-  body.no-webgl #track #poster { display: block; }
-  body.no-webgl #track { height: auto; }
-  body.no-webgl #track .stage { position: relative; }
-  body.no-webgl #track .chapter, body.no-webgl #track .rail, body.no-webgl #track .scroll-cue, body.no-webgl #track .loading { display: none; }
-  #track #ui { pointer-events: none; }
-  #track #ui[hidden] { display: none; }
-  #track .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22,20,15,0.93) 0%, rgba(22,20,15,0.86) 30%, rgba(22,20,15,0.45) 45%, rgba(22,20,15,0) 60%); }
-  #track .brand { position: absolute; top: 26px; left: max(16px, 5.5vw); display: flex; align-items: baseline; gap: 14px; }
-  #track .brand b { font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 22px; letter-spacing: 0.22em; color: var(--gold); }
-  #track .brand { align-items: center; }
-  #track .brand i { font-style: normal; color: var(--cream-dim); }
-  #track .brand img { height: 30px; width: auto; display: block; }
-  #track .brand span { font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--cream-dim); }
-  #track .copy { position: absolute; left: max(16px, 5.5vw); top: 47%; transform: translateY(-50%); width: min(40vw, 600px); }
-  #track .eyebrow { font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: flex; align-items: center; gap: 14px; }
-  #track .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--gold); }
-  #track .chapter { margin-top: 22px; min-height: 260px; }
-  #track .chapter.in { animation: emIn 0.55s ease both; }
-  @keyframes emIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  #track .num { font-size: 12px; letter-spacing: 0.2em; color: var(--cream-dim); }
-  #track .key { font-size: 13px; letter-spacing: 0.32em; color: var(--gold); font-weight: 600; margin-left: 10px; }
-  #track h2 { font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: clamp(30px, 2.9vw, 50px); line-height: 1.12; margin: 14px 0 18px; letter-spacing: 0.005em; text-wrap: balance; color: var(--cream); }
-  #track .chapter p { font-size: 17px; line-height: 1.6; color: var(--cream-body); margin: 0; max-width: 46ch; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
-  #track .phase { margin-top: 18px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; gap: 10px; min-height: 18px; }
-  #track .phase::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.22); flex: none; }
-  #track .phase.on { opacity: 1; }
-  #track .rail { margin-top: 30px; display: flex; max-width: 460px; position: relative; }
-  #track .rail::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(247,242,228,0.16); }
-  #track #rail-fill { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(0); }
-  #track .rail .step { flex: 1; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(247,242,228,0.5); padding-top: 12px; font-weight: 600; }
-  #track .rail .step.on { color: var(--gold); }
-  #track .scroll-cue { position: fixed; z-index: 15; left: max(16px, 5.5vw); bottom: max(24px, env(safe-area-inset-bottom, 0px)); font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; display: flex; align-items: center; gap: 14px; background: rgba(22,20,15,0.6); padding: 9px 16px; border-radius: 999px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: opacity 0.4s; }
-  #track .scroll-cue::before { content: ''; width: 11px; height: 11px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: translateY(-3px) rotate(45deg); animation: emBounce 1.6s ease-in-out infinite; }
-  @keyframes emBounce { 0%, 100% { transform: translateY(-4px) rotate(45deg); } 50% { transform: translateY(4px) rotate(45deg); } }
-  body.scrolled #track .scroll-cue { opacity: 0; pointer-events: none; }
-  #track .cta { position: absolute; left: max(16px, 5.5vw); bottom: max(28px, 6vh); display: flex; flex-direction: column; gap: 16px; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
-  #track .cta .row { display: flex; gap: 14px; flex-wrap: wrap; }
-  #track .cta a { text-decoration: none; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; padding: 17px 26px; }
-  #track .cta .primary { background: var(--gold); color: var(--obsidian); }
-  #track .cta .primary:hover { background: #dcbd66; }
-  #track .cta .secondary { border: 1px solid var(--gold); color: var(--cream); }
-  #track .cta .secondary:hover { background: rgba(201,168,76,0.14); }
-  #track .cta small { font-size: 13px; color: var(--cream-dim); letter-spacing: 0.02em; }
-  body.final #track .cta { opacity: 1; transform: none; pointer-events: auto; }
-  body.final #track .scroll-cue { opacity: 0; }
-  body.final #track .chapter { min-height: 0; }
-  #track .loading { display: grid; place-items: center; background: var(--obsidian); color: var(--cream-dim); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; transition: opacity 0.6s; z-index: 10; }
-  body.ready #track .loading { opacity: 0; pointer-events: none; }
-  body.capture #track .loading { display: none; }
-
-  body[data-view="mobile"] #track .scrim { background: linear-gradient(180deg, rgba(22,20,15,0.95) 0%, rgba(22,20,15,0.9) 40%, rgba(22,20,15,0.4) 54%, rgba(22,20,15,0) 62%, rgba(22,20,15,0) 80%, rgba(22,20,15,0.8) 100%); }
-  body[data-view="mobile"] #track .brand { top: max(16px, env(safe-area-inset-top)); left: 20px; }
-  body[data-view="mobile"] #track .brand b { font-size: 17px; }
-  body[data-view="mobile"] #track .brand { gap: 9px; }
-  body[data-view="mobile"] #track .brand img { height: 24px; }
-  body[data-view="mobile"] #track .brand span { font-size: 9px; letter-spacing: 0.18em; }
-  body[data-view="mobile"] #track .copy { top: 60px; transform: none; left: 20px; right: 20px; width: auto; }
-  body[data-view="mobile"] #track .eyebrow { font-size: 10.5px; letter-spacing: 0.2em; }
-  body[data-view="mobile"] #track .chapter { margin-top: 12px; min-height: 0; }
-  body[data-view="mobile"] #track h2 { font-size: 25px; margin: 8px 0 10px; }
-  body[data-view="mobile"] #track .chapter p { font-size: 14.5px; line-height: 1.5; }
-  body[data-view="mobile"] #track .phase { font-size: 10.5px; margin-top: 10px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
-  body[data-view="mobile"] #track .rail { margin-top: 12px; height: 2px; }
-  body[data-view="mobile"] #track .rail .step { font-size: 0; padding: 0; }
-  body[data-view="mobile"] #track .scroll-cue { left: 50%; transform: translateX(-50%); bottom: max(22px, env(safe-area-inset-bottom, 0px)); font-size: 11.5px; letter-spacing: 0.18em; white-space: nowrap; }
-  body[data-view="mobile"] #track .cta { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); gap: 10px; }
-  body[data-view="mobile"] #track .cta .row { flex-direction: column; gap: 10px; }
-  body[data-view="mobile"] #track .cta a { text-align: center; padding: 15px; }
-  body[data-view="mobile"] #track .cta small { text-align: center; font-size: 12px; }
-  @media (max-height: 620px) { body.final[data-view="mobile"] #track .chapter p { display: none; } }
-  body.final[data-view="mobile"] #track h2 { font-size: 21px; margin-bottom: 6px; }
-  body.final[data-view="mobile"] #track .eyebrow { display: none; }
-  body.final[data-view="mobile"] #track .chapter { margin-top: 0; }
-  body.final[data-view="mobile"] #track .chapter p { font-size: 13px; }
-  body.final[data-view="mobile"] #track .rail { display: none; }
-  body[data-view="mobile"] #track .cta .row { flex-direction: row; gap: 8px; }
-  body[data-view="mobile"] #track .cta .row a { flex: 1; padding: 14px 6px; font-size: 11.5px; letter-spacing: 0.1em; }
-  @media (prefers-reduced-motion: reduce) { #track .chapter.in { animation: none; } #track .scroll-cue::before { animation: none; } }
-
-
-  /* ---- video edition ---- */
-  #track #film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; background: var(--obsidian); display: block; }
-  body[data-view="mobile"] #track #film { top: 32%; height: 68%; object-position: 58% 100%; }
-  #track .sys { position: absolute; right: max(16px, 4vw); top: 50%; transform: translateY(-50%); width: 230px; opacity: 0; transition: opacity .6s; pointer-events: none; }
-  body.sys-on #track .sys { opacity: 1; }
-  #track .sys-h { display: block; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
-  #track .sys ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  #track .sys li { font-size: 14px; font-weight: 600; letter-spacing: .02em; color: rgba(247,242,228,.35); background: rgba(22,20,15,.55); border: 1px solid rgba(201,168,76,.18); padding: 9px 14px 9px 34px; position: relative; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: color .4s, border-color .4s, background .4s, box-shadow .4s; }
-  #track .sys li::before { content: ""; position: absolute; left: 13px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: rgba(201,168,76,.25); transition: background .4s, box-shadow .4s; }
-  #track .sys li.lit { color: var(--cream); border-color: rgba(201,168,76,.7); background: rgba(22,20,15,.72); box-shadow: 0 0 22px -6px rgba(201,168,76,.55); }
-  #track .sys li.lit::before { background: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,.22); }
-  body.final #track .sys { opacity: 0; }
-  #track .cta .tertiary { color: var(--gold); border: 0; padding-left: 6px; padding-right: 6px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(201,168,76,.6); }
-  #track .cta .tertiary:hover { color: #dcbd66; }
-  body[data-view="mobile"] #track .sys { right: auto; left: 16px; top: auto; bottom: max(70px, 10vh); transform: none; width: calc(100% - 32px); }
-  body[data-view="mobile"] #track .sys-h { margin-bottom: 8px; }
-  body[data-view="mobile"] #track .sys ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  body[data-view="mobile"] #track .sys li { font-size: 12.5px; padding: 7px 10px 7px 28px; }
-  body[data-view="mobile"] #track .sys li::before { left: 10px; }
-  #track .hqlink { position: absolute; top: 26px; right: max(16px, 4vw); z-index: 5; pointer-events: auto; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--gold); text-decoration: none; background: rgba(22,20,15,.55); border: 1px solid rgba(201,168,76,.35); padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-  #track .hqlink:hover { border-color: var(--gold); }
-  body[data-view="mobile"] #track .hqlink { top: 16px; right: 16px; font-size: 11.5px; padding: 6px 11px; }
-  body[data-view="mobile"] #track .brand span, body[data-view="mobile"] #track .brand i { display: none; }
-
-  #track { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  #track .brand b { font-size: 18px; }
-  #signup { scroll-margin-top: 90px; }
-  /* self-playing edition: one screen tall, no scroll scrubbing */
-  #track, body[data-view="mobile"] #track { height: auto; }
-  #track .stage { position: relative; top: 0; height: calc(100svh - var(--hdr, 0px)); min-height: 560px; }
-  #track .scroll-cue { display: none; }
-  #track .ctrls { position: absolute; right: max(16px, 4vw); bottom: max(28px, 6vh); z-index: 6; display: flex; gap: 10px; pointer-events: auto; }
-  #track .ctrls button { font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); background: rgba(22,20,15,.6); border: 1px solid rgba(201,168,76,.55); padding: 12px 16px; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; }
-  #track .ctrls button:hover { border-color: var(--gold); color: var(--gold); }
-  body.ended #track #replay, body.needs-tap #track #tapplay { display: inline-flex; }
-  body.needs-tap #track #tapplay { background: var(--gold); color: var(--obsidian); font-size: 14px; padding: 16px 22px; }
-  body[data-view="mobile"] #track .ctrls { top: 14px; bottom: auto; right: 16px; }
-  body[data-view="mobile"] #track #film { top: 38%; height: 62%; }
-</style>
-<style>
-  #track .brand b { font-size: 18px; }
-  #track .eyebrow { margin-bottom: 0; }
-  #track .chapter { min-height: 0; }
-  body[data-view="mobile"] #track #film { top: 36%; height: 64%; }
-  .paths { background: #16140F; color: #F7F2E4; padding-block: clamp(56px,8vw,96px); }
-  .paths .wrap { max-width: 1180px; }
-  .paths .kicker { font-family: Cinzel, Georgia, serif; letter-spacing: .22em; color: #C9A84C; font-size: 15px; }
-  .paths h2 { font-family: Poppins, system-ui, sans-serif; font-weight: 700; font-size: clamp(1.8rem,3.6vw,2.6rem); margin: 12px 0 10px; color: #F7F2E4; text-wrap: balance; }
-  .paths .sub { color: rgba(247,242,228,.7); max-width: 60ch; margin: 0 0 32px; line-height: 1.6; }
-  .grid6 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-  @media (max-width: 900px) { .grid6 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (max-width: 560px) { .grid6 { grid-template-columns: 1fr; } }
-  .door { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #1d1a14; border: 1px solid rgba(201,168,76,.22); border-radius: 14px; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; min-width: 0; }
-  .door:hover { transform: translateY(-3px); border-color: rgba(201,168,76,.7); box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); }
-  .door .img { aspect-ratio: 16/10; background: #0f0d0a center/cover no-repeat; }
-  .door .txt { padding: 18px 18px 20px; display: grid; gap: 6px; }
-  .door .tag { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #C9A84C; font-weight: 600; }
-  .door h3 { font-family: Poppins, system-ui, sans-serif; font-size: 1.2rem; margin: 0; color: #F7F2E4; }
-  .door p { margin: 0; color: rgba(247,242,228,.72); line-height: 1.5; font-size: .95rem; }
-  .door .go { margin-top: 6px; color: #C9A84C; font-weight: 600; font-size: .9rem; }
-  .helpbar { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: space-between; border: 1px solid rgba(201,168,76,.3); border-radius: 14px; padding: 20px 22px; background: rgba(201,168,76,.06); }
-  .helpbar p { margin: 0; color: #F7F2E4; font-weight: 500; }
-  .helpbar .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .helpbar a.ghost { color: #F7F2E4; border: 1px solid rgba(201,168,76,.7); padding: .7em 1.1em; border-radius: 8px; text-decoration: none; font-weight: 600; }
-  .helpbar a.ghost:hover { background: rgba(201,168,76,.14); }
-  .appband { margin-top: 22px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 24px; align-items: center; border: 1px solid rgba(201,168,76,.45); border-radius: 14px; padding: 22px; background: linear-gradient(120deg, rgba(201,168,76,.16), rgba(201,168,76,.04)); }
-  .appband img { width: 64px; height: 64px; border-radius: 15px; display: block; }
-  .appband .k { color: #C9A84C; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 4px; }
-  .appband h3 { margin: 0 0 4px; color: #F7F2E4; font-size: 1.25rem; }
-  .appband p.d { margin: 0; color: rgba(247,242,228,.82); }
-  .appband .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .appband a.ghost { color: #F7F2E4; border: 1px solid rgba(201,168,76,.7); padding: .7em 1.1em; border-radius: 8px; text-decoration: none; font-weight: 600; white-space: nowrap; }
-  .appband a.ghost:hover { background: rgba(201,168,76,.14); }
-  @media (max-width: 760px) { .appband { grid-template-columns: auto 1fr; } .appband .btns { grid-column: 1 / -1; } }
-</style>
-<style>#track h2#ch-title{font-family:var(--display);font-weight:800;letter-spacing:-.01em}#track .cta{opacity:1;transform:none;pointer-events:auto}</style>
-<style>.grid6 .door:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}.grid6 .door:first-child .img{min-height:280px;height:100%}.grid6 .door:first-child h3{font-size:1.6rem}.grid6 .door:first-child .tag::after{content:"  ·  Start here"}@media (max-width:760px){.grid6 .door:first-child{display:block}}</style>
-<script src="/assets/track.js?v=2" async></script>
 </head>
-<body>
-<div class="topbar"><div class="wrap"><span class="sched">Live mentorship classes Tuesday to Thursday, 5:00 PM Pacific</span><span><a href="https://portal.4datapoints.com/" target="_blank" rel="noopener">Student Portal</a> &nbsp;·&nbsp; <a href="tel:+17027108030">702-710-8030</a> (call or text)</span></div></div>
-<header class="nav"><div class="wrap">
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="hn" id="hn"><div class="wrap">
   <a class="logo" href="/" aria-label="4 Data Points Academy home"><img src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54"></a>
-  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav class="menu" id="menu">
-    <div class="dd"><a href="/real-estate-investing/">Real Estate</a><div class="sub"><a href="/mentorship/">Mentorship</a><a href="/multifamily/">Multifamily Workshop</a><a href="/land-trust/">Land Trusts</a><a href="/financing/">Investor Financing</a></div></div>
-    <div class="dd"><a href="/entrepreneurship/">Entrepreneurship</a><div class="sub"><a href="/empire/">Empire</a><a href="/entrepreneurship/">Entrepreneur Course</a><a href="/ventureu/">VentureU Retreat</a><a href="/financing/">Business Financing</a></div></div>
-    <a href="/ascendu/">Personal Development</a>
-    <a href="/events/">Events</a>
-    <a href="/books/">Books &amp; Guides</a>
-    <a href="https://forms.4datapoints.com/app">Get the App</a>
-    <a href="https://blog.4datapoints.com/articles">Blog</a>
-    <a href="/about/">About Odis</a>
-    <a class="btn btn-gold" href="/talk/">Talk to Odis</a>
+  <nav aria-label="Main">
+    <ul class="hn-menu">
+      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-re">Real Estate <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="hn-dd" id="dd-re">
+          <a class="ov" href="/real-estate-investing/"><b>Real Estate Investing</b><small>Learn to evaluate deals, acquire assets and build a portfolio.</small></a>
+          <a href="/mentorship/"><b>Real Estate Investing Mentorship</b><small>Group, One-on-One and Jumpstart Business Premier</small></a>
+          <a href="/mentorship/#tier-jumpstart"><b>Jumpstart Business Premier</b><small>Mentorship plus Empire business strategy and systems</small></a>
+          <a href="/multifamily/"><b>Multifamily Workshop On Demand</b><small>Apartment buildings with 5+ units, at your own pace</small></a>
+          <a href="/land-trust/"><b>Land Trust Document Preparation</b><small>Hold title privately, prepared per property</small></a>
+          <a href="/trustee-llc/"><b>Trustee LLC Formation</b><small>A company to serve as your land trust trustee</small></a>
+          <a href="/financing/"><b>Investor Financing Referrals</b><small>Business-purpose financing for investment property</small></a>
+        </div></li>
+      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-en">Entrepreneurship <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="hn-dd" id="dd-en">
+          <a class="ov" href="/entrepreneurship/"><b>Entrepreneurship</b><small>Strategize, launch, systemize and grow your business.</small></a>
+          <a href="/empire/"><b>Business Strategy &amp; Done-for-You Systems</b><small>Empire: we plan it with you, then build it for you</small></a>
+          <a href="/empire/assessment/"><b>Free Business Assessment</b><small>Find where your business is stuck</small></a>
+          <a href="/entrepreneurship/"><b>Entrepreneur Course</b><small>Business foundations, step by step</small></a>
+          <a href="/mentorship/#tier-jumpstart"><b>Jumpstart Business Premier</b><small>Real estate mentorship plus Empire</small></a>
+          <a href="/financing/"><b>Business Financing Referrals</b><small>Capital for business purposes, reviewed by Odis</small></a>
+        </div></li>
+      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-pd">Personal Development <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="hn-dd" id="dd-pd">
+          <a class="ov" href="/ascendu/"><b>Personal Development &amp; Leadership</b><small>Strengthen your self-image, mindset and ability to execute.</small></a>
+          <a href="/ascendu/"><b>Self-Image Workshop</b><small>AscendU · Change Your Image, Change Your Income</small></a>
+          <a href="/books/"><b>Books on Mindset &amp; Leadership</b><small>One Decision From Glory, No Guardrails and more</small></a>
+        </div></li>
+      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-ev">Events <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="hn-dd" id="dd-ev">
+          <a href="/atlanta/"><b>Atlanta Weekend</b><small>Feb 19–21, 2027 · Real estate &amp; entrepreneurship</small></a>
+          <a href="/ventureu/"><b>VentureU Business Retreat</b><small>Medellín, Colombia · April 7–11, 2027</small></a>
+          <a href="/events/"><b>All Workshops &amp; Events</b><small>Past events and what's next</small></a>
+        </div></li>
+      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-rs">Resources <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="hn-dd" id="dd-rs">
+          <a href="/books/"><b>Books &amp; Free Guides</b><small>Seven books and free downloadable guides</small></a>
+          <a href="https://forms.4datapoints.com/app"><b>The Free 4DPA App</b><small>Starter courses, deal analyzers and a free book</small></a>
+          <a href="https://blog.4datapoints.com/articles"><b>Blog</b><small>Articles on investing and business</small></a>
+          <a href="https://portal.4datapoints.com/"><b>Student Portal</b><small>For enrolled students</small></a>
+        </div></li>
+      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-ab">About <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="hn-dd" id="dd-ab">
+          <a href="/about/"><b>About Odis D. James III</b><small>Founder, licensed broker, seven-time author</small></a>
+          <a href="/talk/"><b>Talk to Odis</b><small>A free 30-minute call</small></a>
+          <a href="/partner/"><b>Referral Partners</b><small>Earn by referring mentorship students</small></a>
+          <a href="/contact/"><b>Contact</b><small>702-710-8030 · info@4datapoints.com</small></a>
+        </div></li>
+    </ul>
   </nav>
-  <a class="btn btn-gold lp-call" href="tel:+17027108030">Call 702-710-8030</a>
+  <div class="hn-r"><a class="btn btn-ch" href="/talk/" data-ev="nav_talk">Talk to Odis</a><button class="hn-mb" id="hn-mb" aria-expanded="false" aria-controls="hn-mob">Menu</button></div>
+  <div class="hn-mob" id="hn-mob">
+    <details><summary>Real Estate</summary><div><a href="/real-estate-investing/">Real Estate Investing</a><a href="/mentorship/">Investing Mentorship</a><a href="/mentorship/#tier-jumpstart">Jumpstart Business Premier</a><a href="/multifamily/">Multifamily Workshop On Demand</a><a href="/land-trust/">Land Trust Document Preparation</a><a href="/trustee-llc/">Trustee LLC Formation</a><a href="/financing/">Investor Financing Referrals</a></div></details>
+    <details><summary>Entrepreneurship</summary><div><a href="/entrepreneurship/">Entrepreneurship</a><a href="/empire/">Business Strategy &amp; Systems (Empire)</a><a href="/empire/assessment/">Free Business Assessment</a><a href="/entrepreneurship/">Entrepreneur Course</a><a href="/mentorship/#tier-jumpstart">Jumpstart Business Premier</a><a href="/financing/">Business Financing Referrals</a></div></details>
+    <details><summary>Personal Development</summary><div><a href="/ascendu/">Self-Image Workshop (AscendU)</a><a href="/books/">Books on Mindset &amp; Leadership</a></div></details>
+    <details><summary>Events</summary><div><a href="/atlanta/">Atlanta Weekend · Feb 2027</a><a href="/ventureu/">VentureU Medellín · April 2027</a><a href="/events/">All Workshops &amp; Events</a></div></details>
+    <details><summary>Resources</summary><div><a href="/books/">Books &amp; Free Guides</a><a href="https://forms.4datapoints.com/app">The Free App</a><a href="https://blog.4datapoints.com/articles">Blog</a><a href="https://portal.4datapoints.com/">Student Portal</a></div></details>
+    <details><summary>About</summary><div><a href="/about/">About Odis</a><a href="/partner/">Referral Partners</a><a href="/contact/">Contact</a></div></details>
+    <a class="btn btn-ch" href="/talk/">Talk to Odis</a>
+  </div>
 </div></header>
-<!-- Homepage hero (self-playing realistic video): approach the gold-lit 4DPA headquarters, enter the lobby, arrive at six doorways. -->
-<section id="track" aria-label="4 Data Points Academy headquarters">
-  <div class="stage">
-    <video id="film" data-src="/assets/hq2/hq.mp4?v=2" data-src-m="/assets/hq2/hq-m.mp4?v=2" poster="/assets/hq2/hq-poster.jpg?v=2" muted playsinline autoplay preload="auto" aria-label="A drone flight over the city at night to a gold-lit headquarters tower, through its entrance and lobby to six glowing doorways"></video><script>(function(){var v=document.getElementById("film");if(!v||v.getAttribute("src"))return;var m=matchMedia("(max-width: 760px), (max-aspect-ratio: 4/5)").matches;v.src=m?v.dataset.srcM:v.dataset.src;})();</script>
-    <div id="ui">
-      <div class="scrim"></div>
-      <div class="brand"><b>4DPA</b><i aria-hidden="true">—</i><span>Headquarters</span><img src="/assets/empire/logo.png" alt="4 Data Points Academy logo"></div>
-      <div class="copy">
-        <div class="eyebrow">4 Data Points Academy</div>
-        <div class="chapter" id="chapter" aria-live="polite">
-          <span class="num" id="ch-num"></span><span class="key" id="ch-key"></span>
-          <h2 id="ch-title">Learn to Buy Real Estate Like an Investor.</h2>
-          <p id="ch-body"></p>
-          <div class="phase" id="phase"></div>
-        </div>
+
+<main id="main">
+<!-- 1. Master-brand hero film + three pathways -->
+<section class="hh" aria-labelledby="hh-h">
+  <div class="hh-media" aria-hidden="true">
+    <picture><source media="(max-width:700px), (max-width:1024px) and (orientation:portrait)" srcset="/assets/home/film/poster-mob.webp" type="image/webp"><source srcset="/assets/home/film/poster-desk.webp" type="image/webp"><img src="/assets/home/film/poster-desk.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+    <video id="hh-vid" muted loop playsinline preload="none"
+      data-desk-webm="/assets/home/film/hero-desk.webm" data-desk-mp4="/assets/home/film/hero-desk.mp4"
+      data-mob-webm="/assets/home/film/hero-mob.webm" data-mob-mp4="/assets/home/film/hero-mob.mp4"></video>
+  </div>
+  <div class="hh-shade"></div>
+  <div class="wrap">
+    <div class="hh-copy">
+      <span class="kick">Education. Strategy. Execution.</span>
+      <h1 id="hh-h"><span>Build a Business.</span><span>Buy Real Estate.</span><span class="g">Build Wealth.</span></h1>
+      <p class="sub">Live virtual real estate investing mentorship, done-for-you business development, and personal development training designed to help you turn ambition into action.</p>
+      <div class="btns">
+        <a class="btn btn-ch" href="#paths" data-ev="hero_explore">Explore Your Path <span class="ar" aria-hidden="true">&darr;</span></a>
+        <a class="btn btn-ghost" href="/mentorship/" data-ev="hero_mentorship">Real Estate Mentorship</a>
       </div>
-      <div class="ctrls"><button type="button" id="tapplay">▶ Play the tour</button><button type="button" id="replay">↻ Replay</button></div>
-      <div class="cta">
-        <div class="row">
-          <a class="primary" href="/real-estate-investing/">See Real Estate Mentorship</a>
-          <a class="secondary" href="#guide">Get the Free Guide</a>
-        </div>
-        <small>Real estate investing · Entrepreneurship · Personal development · Retreats</small>
-      </div>
+      <div class="hh-cred"><img src="/assets/img/odis-cut.jpg" alt="" width="46" height="46"><div><b>Founded by Odis D. James III</b>Licensed real estate broker (CA &amp; GA) · Seven-time published author</div></div>
+    </div>
+  </div>
+  <span class="hh-tag" id="hh-tag">Illustrative film</span>
+  <button class="hh-ctl" id="hh-ctl" type="button" aria-label="Pause background video" hidden><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
+</section>
+<div class="pwb"><div class="wrap">
+<nav class="pw" id="paths" aria-label="Choose your path">
+        <a class="pc rv" style="--i:0" href="/real-estate-investing/" data-ev="path_real_estate">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-8h6v8"/></svg>
+          <div class="tx"><span class="n">01 · FLAGSHIP</span><h3>Real Estate Investing</h3><p>Learn to evaluate deals, acquire assets and build your portfolio.</p></div>
+          <span class="go"><span class="l">Explore Real Estate</span> <span aria-hidden="true">&rarr;</span></span></a>
+        <a class="pc rv" style="--i:1" href="/entrepreneurship/" data-ev="path_entrepreneurship">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="22" height="16" rx="2"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path d="M5 17h22"/><path d="M14 17v3h4v-3"/></svg>
+          <div class="tx"><span class="n">02</span><h3>Entrepreneurship</h3><p>Strategize, launch, systemize and grow your business.</p></div>
+          <span class="go"><span class="l">Explore Entrepreneurship</span> <span aria-hidden="true">&rarr;</span></span></a>
+        <a class="pc pd rv" style="--i:2" href="/ascendu/" data-ev="path_personal_development">
+          <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="9" r="4"/><path d="M8 27c0-5 3.6-9 8-9s8 4 8 9"/><path d="M23 6l2-2M25 10h3"/></svg>
+          <div class="tx"><span class="n">03</span><h3>Personal Development &amp; Leadership</h3><p>Strengthen your self-image, mindset and ability to execute.</p></div>
+          <span class="go"><span class="l">Explore Personal Development</span> <span aria-hidden="true">&rarr;</span></span></a>
+      </nav>
+</div></div>
+
+<!-- 2. Founder credibility -->
+<section class="fs" aria-label="About the founder">
+  <div class="wrap fs-g">
+    <div class="fs-who rv"><img src="/assets/img/odis-cut.jpg" alt="Odis D. James III" width="76" height="76" loading="lazy"><div><b>Real-world experience, not just theory.</b><span>Odis D. James III, founder · Licensed real estate broker in California &amp; Georgia</span></div></div>
+    <div class="fs-st">
+      <div class="rv" style="--i:0"><b>$650M</b><span>Multifamily assets overseen</span></div>
+      <div class="rv" style="--i:1"><b>2,860</b><span>Apartment units managed</span></div>
+      <div class="rv" style="--i:2"><b>$1B+</b><span>Loans funded as a broker</span></div>
+      <div class="rv" style="--i:3"><b>7</b><span>Original published books</span></div>
+    </div>
+    <p class="fs-fine">Figures reflect Odis D. James III's personal career, including assets and units overseen for the companies he worked for. They are not 4 Data Points Academy assets, revenue or student results.</p>
+  </div>
+</section>
+
+<!-- 3. Philosophy + education / strategy / execution -->
+<section class="s light" aria-labelledby="ph-h">
+  <div class="wrap">
+    <div class="s-h c rv">
+      <span class="eyb">The 4DPA philosophy</span>
+      <h2 class="h2" id="ph-h" style="max-width:24ch">Knowing what to do is half of it. We help you execute.</h2>
+      <p class="lede">Wealth comes from three places: who you become, the businesses you build and the assets you acquire. Start with whichever one you need most. There's no required order.</p>
+      <div class="three" aria-label="Three parts of wealth building"><span>Develop yourself</span><span>Build income-generating businesses</span><span>Acquire assets</span></div>
+    </div>
+    <div class="ph-g">
+      <article class="rv" style="--i:0"><span class="k">01 · EDUCATION</span><h3>We teach you.</h3><p>Learn the frameworks from someone who has used them.</p>
+        <ul><li>Live mentorship classes, Tuesday to Thursday<small>Real Estate Investing Mentorship</small></li><li>Courses at your own pace<small>Multifamily Workshop On Demand, Entrepreneur Course</small></li><li>Books, free guides and the 4DPA app</li></ul></article>
+      <article class="rv" style="--i:1"><span class="k">02 · STRATEGY</span><h3>We plan with you.</h3><p>Apply it to your situation, your deals and your business.</p>
+        <ul><li>Hands-on help and deal reviews on your own deals<small>One-on-One Mentorship</small></li><li>Business intake, strategy and a 90-day plan<small>Empire, Jumpstart Business Premier</small></li><li>The Self-Image Workshop<small>AscendU</small></li></ul></article>
+      <article class="rv" style="--i:2"><span class="k">03 · EXECUTION</span><h3>We build it with you.</h3><p>Done-for-you work so the plan actually gets implemented.</p>
+        <ul><li>Website, CRM, booking, payments and automation, built for you<small>Empire</small></li><li>Land trust documents and trustee LLC formation<small>Document preparation, not legal services</small></li><li>Investor and business financing referrals</li></ul></article>
     </div>
   </div>
 </section>
-<script>(function(){var h=document.querySelector('header.nav'),t=document.getElementById('track');function s(){t.style.setProperty('--hdr',(h?h.offsetHeight:0)+'px')}s();addEventListener('resize',s)})();</script>
-<script src="/assets/hq2/play.js?v=6" defer></script>
 
-<main>
-<section class="proof" aria-label="Who you'd be learning from"><div class="wrap">
-  <div class="who"><img src="/assets/img/odis-cut.jpg" alt="Odis D. James III" width="68" height="68"><div><b>Odis D. James III</b><span>Founder · Licensed broker in CA &amp; GA</span></div></div>
-  <div class="stats">
-    <div class="stat"><b>2,860</b><span>apartment units managed</span></div>
-    <div class="stat"><b>$650M</b><span>in multifamily assets managed</span></div>
-    <div class="stat"><b>$1B+</b><span>loans funded as a broker</span></div>
-    <div class="stat"><b>7</b><span>published books</span></div>
+<!-- 4. Flagship: real estate -->
+<section class="s light ivory2" id="real-estate" aria-labelledby="re-h">
+  <div class="wrap">
+    <div class="pl-top">
+      <div class="rv"><span class="eyb">01 · Flagship · Real Estate Investing</span>
+        <h2 class="h2" id="re-h">Learn to buy real estate like an investor.</h2>
+        <p class="lede">Every successful investment starts with the right numbers. Our mentorship teaches the 4 Data Points: what it costs to buy, what it costs to fix, what it's worth when it's done and how much income it can generate.</p>
+        <p style="margin-top:22px"><a class="tlink" href="/real-estate-investing/" data-ev="re_explore">Explore Real Estate <span aria-hidden="true">&rarr;</span></a></p></div>
+      <figure class="pl-img rv" style="--i:1"><img src="/assets/mentorship/cur-rehab.jpg" alt="A property mid-renovation" width="1200" height="675" loading="lazy"><figcaption>Real Estate Investing Mentorship</figcaption></figure>
+    </div>
+    <div class="tiers4">
+      <article class="t4 rv" style="--i:0"><span class="lv">Learn</span><h3>Group Curriculum</h3><div class="pr">$5,999<small>One-time tuition</small></div>
+        <p>The full residential and multifamily curriculum, live classes Tuesday to Thursday (recorded), the 4DPA app, the student portal and group projects.</p>
+        <a class="tlink" href="/mentorship/#tier-group" data-ev="re_group">See Group Curriculum <span aria-hidden="true">&rarr;</span></a></article>
+      <article class="t4 rv" style="--i:1"><span class="lv">Execute</span><h3>One-on-One Mentorship</h3><div class="pr">$12,999<small>One-time tuition</small></div>
+        <p>Everything in Group, plus hands-on help on your own deals, deal reviews, a land trust document package and priority access to Odis.</p>
+        <a class="tlink" href="/mentorship/#tier-1on1" data-ev="re_1on1">See One-on-One <span aria-hidden="true">&rarr;</span></a></article>
+      <article class="t4 js rv" style="--i:2"><span class="lv">Build · Real Estate + Entrepreneurship</span><h3>Jumpstart Business Premier</h3><div class="pr">$15,999<small>One-time tuition, plus $97/month for Empire Cornerstone once your build is live</small></div>
+        <div class="badge2"><span>Investing mentorship</span><span>+ Empire</span></div>
+        <p>Build your investing knowledge and your business infrastructure together. Jumpstart combines real estate investing mentorship with Empire, our business strategy and done-for-you systems program. We work with you to strategize your business and build out the back-end systems it needs to operate.</p>
+        <a class="tlink" href="/mentorship/#tier-jumpstart" data-ev="re_jumpstart">Explore Jumpstart Business Premier <span aria-hidden="true">&rarr;</span></a></article>
+    </div>
+    <p class="tier-fine rv">Mentorship is education. We don't find properties for you or promise any acquisition, return or income. All sales are final; see our <a href="/refund-policy/">Refund Policy</a>.</p>
+    <div class="mini">
+      <a class="rv" style="--i:0" href="/multifamily/"><b>Multifamily Workshop On Demand</b><span>Apartment buildings with 5+ units, at your own pace.</span><em>Learn more &rarr;</em></a>
+      <a class="rv" style="--i:1" href="/land-trust/"><b>Land Trust Document Preparation</b><span>Hold title privately. $700 per property.</span><em>Learn more &rarr;</em></a>
+      <a class="rv" style="--i:2" href="/trustee-llc/"><b>Trustee LLC Formation</b><span>A company to serve as your land trust trustee.</span><em>Learn more &rarr;</em></a>
+      <a class="rv" style="--i:3" href="/financing/"><b>Investor Financing Referrals</b><span>Business-purpose financing for investment property.</span><em>Request financing &rarr;</em></a>
+    </div>
   </div>
-  <p class="proof-note">Units and assets managed during his corporate multifamily career.</p>
-</div></section>
-<section class="guide-band" id="guide"><div class="wrap">
-  <img src="/assets/img/guide-cover.jpg" alt="Cover of the free guide The 4 Data Points" width="260" height="336">
-  <div>
-    <span class="eyebrow">Free guide</span>
-    <h2>Know if a deal is worth it before you spend a dollar.</h2>
-    <ul><li>The four questions Odis asks about every property</li><li>A real example, worked start to finish</li><li>How our mentorship programs work</li></ul>
-    <div class="form-slot" data-short="1" data-interest="4 Data Points guide" data-next="/guides/thanks/" data-heading="Email me the free guide" data-button="Send Me the Guide"></div>
-    <p class="alt">On your phone? <a href="sms:+17027108030?&amp;body=GUIDE">Text GUIDE to 702-710-8030</a> or DM <b>GUIDE</b> on Instagram or TikTok.</p>
+</section>
+
+<!-- 5. Entrepreneurship -->
+<section class="s dark" id="entrepreneurship" aria-labelledby="en-h">
+  <div class="wrap">
+    <div class="pl-top">
+      <div class="rv"><span class="kick">02 · Entrepreneurship</span>
+        <h2 class="h2" id="en-h">Strategy and implementation, under one roof.</h2></div>
+      <p class="lede rv" style="--i:1">Most programs hand you a plan and leave the building to you. Empire, our business strategy and done-for-you systems program, does both: we work through the strategy with you, then build and connect the systems your business runs on.</p>
+    </div>
+    <div class="em-g">
+      <article class="em-c rv" style="--i:0"><span class="k">STRATEGY · WE PLAN IT WITH YOU</span><h3>Know what to build, and why.</h3><p>Start with a business intake and a clear plan before anything is built.</p>
+        <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>A free business assessment to find where you're stuck</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Your offer, customer journey and the systems to support it</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>A free Business Blueprint: the 8 areas every owner must master</li></ul></article>
+      <article class="em-c rv" style="--i:1"><span class="k">EXECUTION · WE BUILD IT FOR YOU</span><h3>A command center, not just a website.</h3><p>Built, connected and ready for your business. Cornerstone, Foundation and Builder packages.</p>
+        <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Website on your domain and branded email</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>CRM, booking, reminders and missed-call text-back</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Invoices, online payments, lead replies and review requests</li></ul></article>
+      <div class="em-shot rv">
+        <img src="/assets/empire/proof/checkout.jpg" alt="A checkout page built and connected by the Empire team" width="1280" height="860" loading="lazy">
+        <div><blockquote>“A website is useless without the systems, workflows and automations to support it. A business needs a command center. A website is just a piece of it.”</blockquote><cite>Odis D. James III, founder</cite></div>
+      </div>
+    </div>
+    <div class="em-cta rv">
+      <a class="btn btn-ch" href="/empire/assessment/" data-ev="en_assessment">Get a Free Business Assessment <span class="ar" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="/entrepreneurship/" data-ev="en_explore">Explore Entrepreneurship</a>
+    </div>
+    <div class="mini" style="margin-top:36px">
+      <a class="rv" style="--i:0" href="/empire/"><b>Empire</b><span>Business strategy and done-for-you systems.</span><em>See Empire &rarr;</em></a>
+      <a class="rv" style="--i:1" href="/entrepreneurship/"><b>Entrepreneur Course</b><span>Build the foundations of your business, step by step.</span><em>Learn more &rarr;</em></a>
+      <a class="rv" style="--i:2" href="/mentorship/#tier-jumpstart"><b>Jumpstart Business Premier</b><span>Investing mentorship plus Empire, together.</span><em>See Jumpstart &rarr;</em></a>
+      <a class="rv" style="--i:3" href="/financing/"><b>Business Financing Referrals</b><span>Capital for business purposes, reviewed by Odis.</span><em>Request financing &rarr;</em></a>
+    </div>
   </div>
-</div></section>
-<section class="paths" id="paths"><div class="wrap">
-  <div class="kicker">CHOOSE YOUR PATH</div>
-  <h2>Start with real estate. Grow from there.</h2>
-  <p class="sub">Your property needs a deal that works, a business behind it, the right mindset and the capital to grow. Every path here supports the next.</p>
-  <div class="grid6"><a class="door" href="/real-estate-investing/"><div class="img" style="background-image:url(/assets/hq2/card-re.jpg)" role="img" aria-label="Real Estate Investing Mentorship"></div><div class="txt"><span class="tag">Real Estate</span><h3>Real Estate Investing Mentorship</h3><p>Learn to buy like an investor with the 4 Data Points: group, one-on-one and Jumpstart mentorship.</p><span class="go">Explore Real Estate →</span></div></a><a class="door" href="/empire/"><div class="img" style="background-image:url(/assets/hq2/card-empire.jpg?v=2)" role="img" aria-label="Empire Business Systems"></div><div class="txt"><span class="tag">Entrepreneurship</span><h3>Empire Business Systems</h3><p>Done-for-you website, CRM, booking, payments and automation, built and connected for your business.</p><span class="go">Explore Empire →</span></div></a><a class="door" href="/ascendu/"><div class="img" style="background-image:url(/assets/hq2/card-ascendu.jpg?v=2)" role="img" aria-label="AscendU"></div><div class="txt"><span class="tag">Personal Development</span><h3>AscendU</h3><p>The Self-Image Workshop and intensives that change how you see yourself and how you lead.</p><span class="go">Explore AscendU →</span></div></a><a class="door" href="/ventureu/"><div class="img" style="background-image:url(/assets/hq2/card-ventureu.jpg)" role="img" aria-label="VentureU Retreats"></div><div class="txt"><span class="tag">Business Retreats</span><h3>VentureU Retreats</h3><p>International business retreats with workshops, networking and experiences that move your business forward.</p><span class="go">Explore VentureU →</span></div></a><a class="door" href="/books/"><div class="img" style="background-image:url(/assets/hq2/card-books.jpg?v=2)" role="img" aria-label="The 4DPA Library"></div><div class="txt"><span class="tag">Books</span><h3>The 4DPA Library</h3><p>Seven books by Odis D. James III on real estate, business and mindset, in digital editions.</p><span class="go">Browse the Library →</span></div></a><a class="door" href="/land-trust/"><div class="img" style="background-image:url(/assets/hq2/card-landtrust.jpg)" role="img" aria-label="Land Trust Doc Prep"></div><div class="txt"><span class="tag">Real Estate</span><h3>Land Trust Doc Prep</h3><p>Hold title privately with a complete land trust document package prepared for your property.</p><span class="go">Explore Land Trusts →</span></div></a></div>
-  <div class="capital-bar"><p><b>Need capital?</b> Business-purpose financing for investment properties and businesses, reviewed by Odis.</p><a class="btn btn-line" href="/financing/">Request Financing →</a></div>
-  <div class="helpbar"><p>Not sure where to start? Tell us about your goals and we'll point you to the right path.</p><div class="btns"><a class="btn btn-gold" href="/talk/">Talk to Odis</a><a class="ghost" href="/contact/">Contact Us</a></div></div>
-  <p class="appline">Free download: <b>the 4 Data Points Academy app</b>, with starter courses, deal analyzers and a free copy of <em>Starting From Zero</em>. <a href="https://forms.4datapoints.com/app">Get the free app →</a></p>
-</div></section>
+</section>
 
+<!-- 6. Personal development -->
+<section class="s pd-s" id="personal-development" aria-labelledby="pd-h">
+  <div class="wrap pd-g">
+    <figure class="pd-ph rv"><img src="/assets/img/alfred-smith.jpg" alt="Dr. Alfred E. Smith" width="800" height="1000" loading="lazy"><figcaption><b>Dr. Alfred E. Smith</b>Leads the Self-Image Workshop through AscendU</figcaption></figure>
+    <div>
+      <span class="kick rv">03 · Personal Development &amp; Leadership</span>
+      <h2 class="h2 rv" id="pd-h">Change your image. Change your income.</h2>
+      <p class="lede rv" style="color:#CDBFC2">The way you see yourself shapes the deals you go after, the prices you charge and the risks you take. Strengthen your self-image, mindset and leadership so you can act on what you know.</p>
+      <ul class="pd-list">
+        <li class="rv" style="--i:0"><a href="/ascendu/" data-ev="pd_workshop"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3.1-7 7-7s7 3 7 7"/></svg></span><div><b>The Self-Image Workshop</b><span>AscendU · One hour to see how your self-image is holding you back, and what to do about it</span></div><em aria-hidden="true">&rarr;</em></a></li>
+        <li class="rv" style="--i:1"><a href="/books/" data-ev="pd_glory"><img src="/assets/books/covers/glory-300.jpg" alt="" width="46" height="64" loading="lazy"><div><b>One Decision From Glory</b><span>Faith, business and the decisions that change a life</span></div><em aria-hidden="true">&rarr;</em></a></li>
+        <li class="rv" style="--i:2"><a href="/books/" data-ev="pd_ng"><img src="/assets/books/covers/ng-300.jpg" alt="" width="46" height="64" loading="lazy"><div><b>No Guardrails</b><span>The 8 areas every business owner must lead</span></div><em aria-hidden="true">&rarr;</em></a></li>
+      </ul>
+      <p style="margin-top:28px" class="rv"><a class="btn btn-bu" href="/ascendu/" data-ev="pd_explore">Explore Personal Development <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </div>
+</section>
 
+<!-- 7. Verified stories across pillars -->
+<section class="s light" aria-labelledby="st-h">
+  <div class="wrap">
+    <div class="s-h c rv"><span class="eyb">Student &amp; client stories</span><h2 class="h2" id="st-h">In their own words.</h2></div>
+    <div class="st-g">
+      <article class="sc rv" style="--i:0"><div class="im"><img src="/assets/img/t-johnny-jackson.jpg" alt="Johnny Jackson" loading="lazy"><span>Real estate</span></div><div class="tx"><q>His program will have you confident in your abilities to execute real estate deals.</q><div><b>Johnny Jackson</b><small>One-on-One student · three years</small></div></div></article>
+      <article class="sc rv" style="--i:1"><div class="im"><img src="/assets/img/t-brandon-hines.jpg" alt="Brandon Hines" loading="lazy"><span>Real estate</span></div><div class="tx"><q>Fast forward a couple years. I’m a landlord. I own multiple properties.</q><div><b>Brandon Hines</b><small>Mentorship student</small></div></div></article>
+      <article class="sc rv" style="--i:2"><div class="im"><img src="/assets/img/t-willard-marie-medellin.jpg" alt="Willard and Marie" loading="lazy"><span class="e">Entrepreneurship</span></div><div class="tx"><q>Coming to this retreat, I realized it’s a whole lot more than just real estate. I no longer see the tunnel. I just see the light.</q><div><b>Willard &amp; Marie</b><small>Business owners · VentureU Medellín</small></div></div></article>
+      <article class="sc rv" style="--i:3"><div class="im"><img src="/assets/img/t-alvin-jackson-medellin.jpg" alt="Alvin Jackson" loading="lazy"><span class="e">Entrepreneurship</span></div><div class="tx"><q>On the promise, way over delivered.</q><div><b>Alvin Jackson</b><small>VentureU Medellín</small></div></div></article>
+    </div>
+    <p class="st-fine rv">Individual experiences, not typical results or a guarantee. <a href="/mentorship/#stories">Watch more student stories</a>.</p>
+  </div>
+</section>
+
+<!-- 8. Live experiences -->
+<section class="s dark" id="events" aria-labelledby="ev-h">
+  <div class="wrap">
+    <div class="s-h rv"><span class="kick">Live experiences</span><h2 class="h2" id="ev-h">Learn in the room. Build with the people in it.</h2></div>
+    <div class="ev-g">
+      <a class="ev rv" style="--i:0" href="/atlanta/" data-ev="ev_atlanta"><img src="/assets/atlanta/atl-3160.jpg" alt="Attendees working at tables during a 4DPA workshop in Atlanta" width="1400" height="1050" loading="lazy">
+        <div class="tx"><span class="dt">Feb 19–21, 2027 · Atlanta</span><h3>Atlanta Real Estate &amp; Entrepreneur Weekend</h3><p>A Friday investor meet and greet, then two days of hands-on training.</p><div class="chips"><span>Day 1 · Real estate</span><span>Day 2 · Entrepreneurship</span></div><span class="go">See the weekend &rarr;</span></div></a>
+      <a class="ev rv" style="--i:1" href="/ventureu/" data-ev="ev_ventureu"><img src="/assets/home/medellin.jpg" alt="Odis D. James III with attendees at the VentureU retreat in Medellín" width="1600" height="900" loading="lazy">
+        <div class="tx"><span class="dt">April 7–11, 2027 · Medellín, Colombia</span><h3>VentureU International Business Retreat</h3><p>Five days of hands-on business building, limited to 50 attendees. All sessions in English.</p><div class="chips"><span>Entrepreneurship</span><span>Networking</span></div><span class="go">See VentureU &rarr;</span></div></a>
+    </div>
+    <p style="margin-top:20px" class="rv"><a class="tlink" href="/events/">All workshops &amp; events <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
+
+<!-- 9. Free resources + app -->
+<section class="s light ivory2" id="free" aria-labelledby="rs-h">
+  <div class="wrap">
+    <div class="s-h rv"><span class="eyb">Free resources</span><h2 class="h2" id="rs-h">Start free, wherever you're starting.</h2></div>
+    <div class="rs-g">
+      <article class="rs rv" style="--i:0"><div class="cv"><img src="/assets/books/covers/g-guide-cover-480.jpg" alt="The 4 Data Points guide cover" loading="lazy"></div><span class="k">Real estate</span><h3>The 4 Data Points Guide</h3><p>Know if a deal is worth it before you spend a dollar: the four questions Odis asks about every property.</p><div class="sp"></div><button class="btn btn-ink" type="button" id="guide-btn" aria-expanded="false" aria-controls="guide-pop" data-ev="rs_guide">Get the Free Investing Guide</button></article>
+      <article class="rs rv" style="--i:1"><div class="cv"><img src="/assets/books/covers/g-blueprint-480.jpg" alt="The Business Blueprint cover" loading="lazy"></div><span class="k">Entrepreneurship</span><h3>The Business Blueprint</h3><p>The 8 areas every business owner must master before you file, fund or form.</p><div class="sp"></div><a class="btn btn-ink" href="/blueprint/" data-ev="rs_blueprint">Get the Free Business Blueprint</a></article>
+      <article class="rs pd rv" style="--i:2"><div class="cv"><span class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3.1-7 7-7s7 3 7 7"/></svg></span></div><span class="k">Personal development</span><h3>The Self-Image Workshop</h3><p>In one hour, see how your self-image shapes your decisions and income, and what to do about it.</p><div class="sp"></div><a class="btn btn-ink" href="/ascendu/" data-ev="rs_workshop">See the Workshop</a></article>
+    </div>
+    <div class="guide-pop" id="guide-pop"><div class="form-slot" data-short="1" data-interest="4 Data Points guide" data-next="/guides/thanks/" data-heading="Email me the free guide" data-button="Send Me the Guide"></div></div>
+    <div class="app-b rv"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>The free 4 Data Points Academy app</b><span>Starter courses, deal analyzers and a free copy of Starting From Zero. More free guides are in <a href="/books/" style="color:#fff">Books &amp; Guides</a>.</span></div><a class="btn btn-ch" href="https://forms.4datapoints.com/app" data-ev="rs_app">Get the Free App</a></div>
+  </div>
+</section>
+
+<!-- 10. Founder + books -->
+<section class="s" id="founder" aria-labelledby="fd-h">
+  <div class="wrap fd-g">
+    <figure class="fd-ph rv"><img src="/assets/mentorship/odis-navy.jpg" alt="Odis D. James III" width="700" height="1050" loading="lazy"></figure>
+    <div>
+      <span class="kick rv">Meet the founder</span>
+      <h2 class="h2 rv" id="fd-h">He grew up in the room where deals get made.</h2>
+      <p class="b rv">Odis D. James III went to real estate investment meetings with his father as a child. After serving in the U.S. Navy, he started as a leasing consultant in 2001, earned his license in 2002 and worked up to the corporate level of the multifamily industry. Along the way he ran a mortgage brokerage, built a national notary signing agent company and built a seven-figure company that started with $585.</p>
+      <p class="b rv">He started 4 Data Points Academy because too many people were being taught by people who had never done it. Today he teaches real estate investing, entrepreneurship and personal development, and has written seven books on all three.</p>
+      <div class="bk rv" aria-label="Books by Odis D. James III">
+        <a href="/books/"><img src="/assets/books/covers/res-300.jpg" alt="The Real Estate Investor's Field Manual, Residential" loading="lazy"></a>
+        <a href="/books/"><img src="/assets/books/covers/mf-300.jpg" alt="The Real Estate Investor's Field Manual, Multifamily Commercial" loading="lazy"></a>
+        <a href="/books/"><img src="/assets/books/covers/ns-300.jpg" alt="No Shortcuts" loading="lazy"></a>
+        <a href="/books/"><img src="/assets/books/covers/ng-300.jpg" alt="No Guardrails" loading="lazy"></a>
+        <a href="/books/"><img src="/assets/books/covers/glory-300.jpg" alt="One Decision From Glory" loading="lazy"></a>
+        <a href="/books/"><img src="/assets/books/covers/sfz-300.jpg" alt="Starting From Zero" loading="lazy"></a>
+        <a href="/books/"><img src="/assets/books/covers/teen-300.jpg" alt="The Real Estate Investor's Field Manual: Teen Edition" loading="lazy"></a>
+      </div>
+      <div class="fd-cta rv"><a class="btn btn-ghost" href="/about/">Read Odis's Story</a><a class="btn btn-ghost" href="/books/">Browse the Library</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Final pathway CTA -->
+<section class="s fin light" aria-labelledby="fin-h">
+  <div class="wrap">
+    <span class="eyb rv">Where do you want to start?</span>
+    <h2 class="h2 rv" id="fin-h" style="margin-inline:auto">Pick a path. We'll help you take the next step.</h2>
+    <nav class="pw" aria-label="Choose your path">
+      <a class="pc rv" style="--i:0" href="/real-estate-investing/" data-ev="fin_real_estate"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-8h6v8"/></svg><div class="tx"><span class="n">01</span><h3>Real Estate Investing</h3><p>Mentorship, workshops, land trusts and financing referrals.</p></div><span class="go"><span class="l">Explore Real Estate</span> <span aria-hidden="true">&rarr;</span></span></a>
+      <a class="pc rv" style="--i:1" href="/entrepreneurship/" data-ev="fin_entrepreneurship"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="22" height="16" rx="2"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path d="M5 17h22"/></svg><div class="tx"><span class="n">02</span><h3>Entrepreneurship</h3><p>Business strategy, done-for-you systems, courses and retreats.</p></div><span class="go"><span class="l">Explore Entrepreneurship</span> <span aria-hidden="true">&rarr;</span></span></a>
+      <a class="pc pd rv" style="--i:2" href="/ascendu/" data-ev="fin_personal_development"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="9" r="4"/><path d="M8 27c0-5 3.6-9 8-9s8 4 8 9"/></svg><div class="tx"><span class="n">03</span><h3>Personal Development</h3><p>Self-image, mindset and leadership training.</p></div><span class="go"><span class="l">Explore Personal Development</span> <span aria-hidden="true">&rarr;</span></span></a>
+    </nav>
+    <p class="fin-t rv">Not sure? <a href="/talk/" data-ev="fin_talk">Book a free 30-minute call with Odis</a> or call or text <a href="tel:+17027108030">702-710-8030</a>.</p>
+  </div>
+</section>
 </main>
-<footer><div class="wrap cols">
-  <div class="fcol-brand" style="display:grid;gap:12px;align-content:start"><img src="/assets/img/logo.png" alt="4 Data Points Academy" width="92" height="60" style="height:60px;width:auto"><p>Real estate investing and entrepreneurship education.</p><p>4 Data Points Academy, Inc.<br>3225 McLeod Drive, Suite 100<br>Las Vegas, NV 89121<br><a href="tel:+17027108030">702-710-8030</a> · <a href="mailto:info@4datapoints.com">info@4datapoints.com</a></p></div>
-  <div class="fcol"><h4>Real Estate</h4><ul><li><a href="/mentorship/">Mentorship</a></li><li><a href="/multifamily/">Multifamily Workshop</a></li><li><a href="/land-trust/">Land Trusts</a></li><li><a href="/financing/">Investor Financing</a></li><li><a href="/books/">Books &amp; Guides</a></li><li><a href="https://forms.4datapoints.com/app">The App</a></li></ul></div>
-  <div class="fcol"><h4>Entrepreneurship</h4><ul><li><a href="/empire/">Empire</a></li><li><a href="/entrepreneurship/">Entrepreneur Course</a></li><li><a href="/ventureu/">VentureU Retreat</a></li><li><a href="/financing/">Business Financing</a></li><li><a href="/ascendu/">Self-Image Workshop</a></li><li><a href="/events/">Events</a></li></ul></div>
-  <div class="fcol"><h4>Company</h4><ul><li><a href="/about/">About Odis</a></li><li><a href="https://blog.4datapoints.com/articles">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/partner/">Referral Partners</a></li><li><a href="https://portal.4datapoints.com/" target="_blank" rel="noopener">Student Portal</a></li></ul></div>
-</div><div class="wrap disclaim">4 Data Points Academy provides education. Nothing on this site is investment, legal, tax or financial advice. Real estate investing and starting a business involve risk, including loss of money. Student results and examples shown are not typical and are not a promise or guarantee of income or results; your results depend on your effort, experience, market and decisions. Odis D. James III is a licensed real estate broker in California and Georgia; 4DPA programs are educational and do not create a broker-client relationship.</div><div class="wrap legal"><span>© 2026 4 Data Points Academy, Inc.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms of Service</a> · <a href="/sms-terms/">Text Messaging Terms</a> · <a href="/refund-policy/">Refund Policy</a></span></div></footer>
-<script src="/assets/site.js" defer></script>
+
+<footer class="hf">
+  <div class="wrap">
+    <div class="hf-g">
+      <div><img src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54" style="height:46px;width:auto" loading="lazy">
+        <p class="ad">A wealth-building education and business development company. We help aspiring and established investors and entrepreneurs develop themselves, build businesses and acquire real estate.</p>
+        <p class="ad">4 Data Points Academy, Inc.<br>3225 McLeod Drive, Suite 100<br>Las Vegas, NV 89121<br><a href="tel:+17027108030">702-710-8030</a> · <a href="mailto:info@4datapoints.com">info@4datapoints.com</a></p></div>
+      <div><h4>Real Estate</h4><ul><li><a href="/mentorship/">Investing Mentorship</a></li><li><a href="/mentorship/#tier-jumpstart">Jumpstart Business Premier</a></li><li><a href="/multifamily/">Multifamily Workshop</a></li><li><a href="/land-trust/">Land Trusts</a></li><li><a href="/trustee-llc/">Trustee LLC</a></li><li><a href="/financing/">Investor Financing</a></li></ul></div>
+      <div><h4>Entrepreneurship</h4><ul><li><a href="/empire/">Empire</a></li><li><a href="/empire/assessment/">Free Business Assessment</a></li><li><a href="/entrepreneurship/">Entrepreneur Course</a></li><li><a href="/ventureu/">VentureU Retreat</a></li><li><a href="/financing/">Business Financing</a></li></ul></div>
+      <div><h4>Grow</h4><ul><li><a href="/ascendu/">Self-Image Workshop</a></li><li><a href="/events/">Events</a></li><li><a href="/books/">Books &amp; Guides</a></li><li><a href="https://forms.4datapoints.com/app">The App</a></li><li><a href="https://blog.4datapoints.com/articles">Blog</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about/">About Odis</a></li><li><a href="/talk/">Talk to Odis</a></li><li><a href="/contact/">Contact</a></li><li><a href="/partner/">Referral Partners</a></li><li><a href="https://portal.4datapoints.com/">Student Portal</a></li></ul></div>
+    </div>
+    <p class="hf-disc">4 Data Points Academy provides education. Nothing on this site is investment, legal, tax or financial advice. Real estate investing and starting a business involve risk, including loss of money. Student results and examples shown are not typical and are not a promise or guarantee of income or results; your results depend on your effort, experience, market and decisions. Odis D. James III is a licensed real estate broker in California and Georgia; 4DPA programs are educational and do not create a broker-client relationship. Land trust and trustee LLC services are document preparation, not legal advice.<br><br>© 2026 4 Data Points Academy, Inc. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms of Service</a> · <a href="/sms-terms/">Text Messaging Terms</a> · <a href="/refund-policy/">Refund Policy</a></p>
+  </div>
+</footer>
+
+<div class="hs" id="hs" aria-label="Quick actions"><a href="tel:+17027108030">Call</a><a href="sms:+17027108030">Text</a><a class="m" href="#paths" data-ev="sticky_paths">Explore Paths</a></div>
+
+<script src="/assets/track.js?v=2" async></script>
+<script src="/assets/site.js?v=20261207" defer></script>
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var R=matchMedia('(prefers-reduced-motion: reduce)').matches, SAVE=!!(navigator.connection&&navigator.connection.saveData);
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  function ev(name){try{if(window.gtag)gtag('event','path_click',{label:name});if(window.dataLayer)dataLayer.push({event:'dpa_click',label:name});}catch(e){}}
+  $$('[data-ev]').forEach(function(a){a.addEventListener('click',function(){ev(a.dataset.ev)})});
+
+  /* nav */
+  var hn=$('#hn'), mb=$('#hn-mb'), prog=$('#prog'), hs=$('#hs');
+  function onS(){var y=scrollY;hn.classList.toggle('solid',y>30);var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';hs.classList.toggle('on',y>innerHeight*.6)}
+  addEventListener('scroll',onS,{passive:true});onS();
+  mb.addEventListener('click',function(){var o=hn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+  $$('#hn-mob a').forEach(function(a){a.addEventListener('click',function(){hn.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'})});
+  var tg=$$('.hn-t'), closeT;
+  function closeAll(ex){tg.forEach(function(b){if(b!==ex){b.setAttribute('aria-expanded','false');$('#'+b.getAttribute('aria-controls')).classList.remove('on')}})}
+  function openDD(b){closeAll(b);b.setAttribute('aria-expanded','true');$('#'+b.getAttribute('aria-controls')).classList.add('on')}
+  tg.forEach(function(b){
+    var li=b.parentNode, dd=$('#'+b.getAttribute('aria-controls'));
+    b.addEventListener('click',function(){b.getAttribute('aria-expanded')==='true'?closeAll():openDD(b)});
+    li.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){clearTimeout(closeT);openDD(b)}});
+    li.addEventListener('mouseleave',function(){if(matchMedia('(hover:hover)').matches){closeT=setTimeout(function(){closeAll()},160)}});
+    li.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();b.focus()}});
+    li.addEventListener('focusout',function(e){if(!li.contains(e.relatedTarget)){b.setAttribute('aria-expanded','false');dd.classList.remove('on')}});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.hn-menu'))closeAll()});
+
+  /* hero film: one source per device (never both), loads after the page; reduced motion / data saver keep the poster */
+  var v=$('#hh-vid'), ctl=$('#hh-ctl');
+  var PLAY='<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>', PAUSE='<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>';
+  var userPaused=false;
+  if(v&&!R&&!SAVE){addEventListener('load',function(){
+      var mob=matchMedia('(max-width:700px), (max-width:1024px) and (orientation:portrait)').matches, k=mob?'mob':'desk';
+      var webm=v.canPlayType('video/webm; codecs="vp9"');
+      v.src=webm?v.dataset[k+'Webm']:v.dataset[k+'Mp4'];
+      v.addEventListener('error',function(){if(webm&&v.src.indexOf('.webm')>0){v.src=v.dataset[k+'Mp4'];v.play().catch(function(){})}},{once:true});
+      v.addEventListener('playing',function(){v.classList.add('on');ctl.hidden=false},{once:true});
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
+    ctl.addEventListener('click',function(){if(v.paused){userPaused=false;v.play();ctl.setAttribute('aria-label','Pause background video');ctl.innerHTML=PAUSE}else{userPaused=true;v.pause();ctl.setAttribute('aria-label','Play background video');ctl.innerHTML=PLAY}});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(!v.src)return;if(e.isIntersecting){if(!userPaused)v.play().catch(function(){})}else v.pause()})}).observe(v)}
+  }
+
+  /* reveals */
+  if('IntersectionObserver' in window&&!R){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(function(el){io.observe(el)})}else $$('.rv').forEach(function(el){el.classList.add('in')});
+
+  /* guide form reveal (existing funnel: website-lead → /guides/thanks/) */
+  var gb=$('#guide-btn'), gp=$('#guide-pop');
+  gb.addEventListener('click',function(){var o=gp.classList.toggle('on');gb.setAttribute('aria-expanded',o);if(o){gp.scrollIntoView({behavior:R?'auto':'smooth',block:'center'});var f=gp.querySelector('input');if(f)setTimeout(function(){f.focus({preventScroll:true})},350)}});
+})();
+</script>
 </body>
 </html>

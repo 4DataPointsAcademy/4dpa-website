@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://4datapoints.com/trustee-llc/">
+<meta property="og:url" content="https://4datapoints.com/trustee-llc/">
+<title>Trustee LLC Formation for Your Land Trust | 4 Data Points Academy</title>
+<meta name="description" content="We prepare and file a purpose-built LLC to serve as trustee of your land trust. $700 flat fee, or $499 with a 4DPA Land Trust Package. EIN included.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="4 Data Points Academy">
+<meta property="og:title" content="Trustee LLC Formation | 4 Data Points Academy">
+<meta property="og:description" content="A purpose-built LLC to serve as trustee of your land trust. $700 flat fee, or $499 with a 4DPA Land Trust Package.">
+<meta property="og:image" content="https://4datapoints.com/assets/img/og-site.jpg">
+<meta name="theme-color" content="#101112">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/mentorship/fonts/manrope.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/mentorship/fonts/inter.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/mentorship/v3.css?v=20261127d">
+<style>
+/* Trustee LLC page: page-specific components on top of the shared V3 system. */
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--chd),var(--ch),var(--ch2));z-index:60;pointer-events:none}
+.vh .vh-poster{object-position:60% 55%}
+.vh h1{max-width:15ch}
+.vh-rail a b{color:var(--ch)}
+/* heading wipe: words rise in behind a mask */
+.wipe{display:block;overflow:hidden}
+.wipe>span{display:inline-block;transform:translateY(105%);transition:transform .55s cubic-bezier(.22,.8,.24,1)}
+.wipe.in>span{transform:none}
+/* staggered children */
+.stg>*{opacity:0;transform:translateY(24px);transition:opacity .55s cubic-bezier(.22,.8,.24,1),transform .55s cubic-bezier(.22,.8,.24,1);transition-delay:calc(var(--i,0)*50ms)}
+.stg.in>*{opacity:1;transform:none}
+/* why cards */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.why article{background:var(--wh);border:1px solid var(--lined);border-radius:var(--r);padding:30px 28px 32px;position:relative;overflow:hidden}
+.why article::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--ch);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.22,.8,.24,1) .15s}
+.why.in article::before{transform:none}
+.why .n{font:600 13px/1 var(--hf);letter-spacing:.14em;color:var(--chd)}
+.why h3{font:700 1.3rem/1.2 var(--hf);color:var(--ink);margin:18px 0 10px;letter-spacing:-.02em}
+.why p{color:var(--ink2);margin:0}
+/* split feature with photo wipe */
+.feat{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+.ph-w{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--gr)}
+.ph-w img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.22,.8,.24,1)}
+.ph-w::after{content:"";position:absolute;inset:0;background:var(--ob);transform-origin:100% 50%;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.ph-w.in img{transform:none}
+.ph-w.in::after{transform:scaleX(0)}
+.ph-w figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font:500 12px/1.3 var(--hf);color:rgba(255,255,255,.85);background:rgba(16,17,18,.6);padding:6px 10px;border-radius:999px}
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.docs li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.docs li i{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--ch);display:grid;place-items:center;color:var(--ch);font-style:normal;font:700 12px/1 var(--hf)}
+.docs li b{display:block;font:600 1rem/1.3 var(--hf);color:var(--wh)}
+.docs li span{display:block;color:var(--mut);font-size:.94rem;margin-top:3px}
+/* steps with drawn line */
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:52px;list-style:none;padding:0}
+.steps::before{content:"";position:absolute;left:0;right:0;top:21px;height:1px;background:var(--lined)}
+.steps::after{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--ch);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.22,.8,.24,1) .2s}
+.steps.in::after{transform:none}
+.steps li{position:relative}
+.steps li b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--iv);border:1px solid var(--ch);color:var(--chd);font:700 15px/1 var(--hf);position:relative;z-index:1}
+.steps li strong{display:block;font:700 1.08rem/1.25 var(--hf);color:var(--ink);margin:18px 0 8px}
+.steps li span{color:var(--ink2);font-size:.95rem}
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:36px 32px;background:var(--ob2);display:flex;flex-direction:column}
+.plan.f{border-color:var(--ch);box-shadow:0 0 0 1px var(--ch) inset,0 30px 80px -40px rgba(198,166,107,.45)}
+.plan .lv{font:600 12px/1 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:var(--ch)}
+.plan h3{font:700 1.6rem/1.15 var(--hf);color:var(--wh);margin:16px 0 6px;letter-spacing:-.02em}
+.plan .vp{color:var(--mut);margin:0}
+.plan .pr{display:flex;align-items:baseline;gap:12px;margin:26px 0 6px}
+.plan .pr b{font:700 3rem/1 var(--hf);color:var(--wh);letter-spacing:-.04em}
+.plan .pr s{color:var(--mut);font:500 1.1rem/1 var(--hf)}
+.plan .pr span{color:var(--mut);font-size:.95rem}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.plan ul li{position:relative;padding-left:28px;color:rgba(255,255,255,.86)}
+.plan ul li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:50%;border:1px solid var(--ch);background:radial-gradient(circle,var(--ch) 0 3px,transparent 3.5px)}
+.plan .go{margin-top:auto}
+.plan .go .btn{width:100%;justify-content:center}
+.plan small{display:block;color:var(--mut);margin-top:12px;font-size:.88rem}
+.fees{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fees div{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.fees b{display:block;font:600 .98rem/1.3 var(--hf);color:var(--wh)}
+.fees span{display:block;color:var(--mut);font-size:.92rem;margin-top:4px}
+/* availability */
+.avail{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.avail article{border-radius:var(--r);padding:28px 26px;background:var(--wh);border:1px solid var(--lined)}
+.avail .sts{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--hf);letter-spacing:.12em;text-transform:uppercase}
+.avail .sts::before{content:"";width:9px;height:9px;border-radius:50%}
+.avail .ok .sts{color:#2f6b45}.avail .ok .sts::before{background:#2f6b45}
+.avail .rv2 .sts{color:var(--chd)}.avail .rv2 .sts::before{background:var(--ch)}
+.avail .no .sts{color:#8a2f2f}.avail .no .sts::before{background:#8a2f2f}
+.avail h3{font:700 1.2rem/1.25 var(--hf);color:var(--ink);margin:14px 0 8px}
+.avail p{color:var(--ink2);margin:0}
+.sec-note{margin-top:22px;color:var(--ink2);font-size:.95rem}
+@media (max-width:980px){.why,.avail{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.fees{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:0}.steps::before,.steps::after{left:21px;right:auto;top:0;bottom:0;width:1px;height:auto}.steps::after{width:2px;transform:scaleY(0);transform-origin:50% 0}.steps.in::after{transform:none}.steps li{display:grid;grid-template-columns:44px 1fr;gap:4px 18px;padding-bottom:26px}.steps li strong{margin:10px 0 4px}.steps li span{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.wipe>span,.stg>*,.ph-w img{transform:none!important;opacity:1!important;transition:none!important}.ph-w::after{display:none}.why article::before,.steps::after{transform:none!important;transition:none!important}.prog{display:none}}
+.no-js .wipe>span,.no-js .stg>*{transform:none;opacity:1}.no-js .ph-w::after{display:none}
+</style>
+<script src="/assets/track.js?v=2" async></script>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="vnav" id="vnav"><div class="wrap">
+  <a class="logo" href="/" aria-label="4 Data Points Academy headquarters"><img src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54"></a>
+  <nav id="vmenu" aria-label="Trustee LLC Formation">
+    <a class="home" href="/">&larr; 4DPA HQ</a>
+    <a href="#why">Why a Trustee LLC</a>
+    <a href="#included">What's Included</a>
+    <a href="#how">How It Works</a>
+    <a href="#programs">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-ch" href="https://link.4datapoints.com/widget/form/q0BpS30dtyUQDgcnuwQ0" data-enroll="Trustee LLC" data-price="700">Check My State</a>
+  </nav>
+  <div class="navr"><a class="btn btn-ch btn-m" href="https://link.4datapoints.com/widget/form/q0BpS30dtyUQDgcnuwQ0" data-enroll="Trustee LLC" data-price="700">Check My State</a><button class="vmenu" id="vmenu-btn" aria-expanded="false" aria-controls="vmenu">Menu</button></div>
+</div></header>
+<main id="main">
+
+<section class="vh" aria-label="Trustee LLC Formation">
+  <img class="vh-poster" src="/land-trust/v-house.jpg" alt="" width="1344" height="752" fetchpriority="high">
+  <video id="vh-vid" muted loop playsinline preload="none" aria-hidden="true" data-desk="/land-trust/v-film.mp4" data-mob="/land-trust/v-film.mp4"></video>
+  <div class="vh-shade"></div>
+  <div class="wrap vh-in">
+    <div class="vh-top"><span class="kick">Trustee LLC Formation · Land Trust Document Prep</span>
+    <h1>Keep your name off the trustee line. <span class="l2">Let your own LLC serve as trustee.</span></h1></div>
+    <div class="vh-bot"><p class="lede">We prepare and file a purpose-built LLC whose only job is to serve as trustee of your land trust. You stay the beneficiary. One flat fee, EIN included.</p>
+    <div class="btns">
+      <a class="btn btn-ch" href="https://link.4datapoints.com/widget/form/q0BpS30dtyUQDgcnuwQ0" data-enroll="Trustee LLC" data-price="700">Check My State &amp; Get Started <span class="ar" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="#included" data-explore="hero">See What's Included</a>
+    </div>
+    <div class="vh-rail" aria-label="How it works">
+      <a href="#how"><b>01</b>Check your state</a>
+      <a href="#how"><b>02</b>Pay the flat fee</a>
+      <a href="#how"><b>03</b>Complete your intake</a>
+      <a href="#how"><b>04</b>We file. You receive.</a>
+    </div></div>
+  </div>
+</section>
+
+<section class="vc" aria-label="At a glance"><div class="wrap">
+  <div class="vc-grid stg" data-stg>
+    <div class="vc-i"><b>$700</b><span>Flat fee to form your trustee LLC</span></div>
+    <div class="vc-i"><b>$499</b><span>When added to a 4DPA Land Trust Package</span></div>
+    <div class="vc-i"><b>EIN</b><span>Obtained for you by phone, included</span></div>
+    <div class="vc-i"><b>At cost</b><span>State filing fees, invoiced after intake</span></div>
+    <div class="vc-i"><b>PDF</b><span>Documents delivered to your client portal</span></div>
+  </div>
+  <p class="vc-line"><span>Document preparation service</span><span>Pairs with your land trust package</span><span>Questions? 702-710-8030</span></p>
+</div></section>
+
+<section class="sec light" id="why" aria-labelledby="why-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="kick">Why a trustee LLC</span><h2 class="h2" id="why-h"><span class="wipe"><span>The trustee is the name</span></span><span class="wipe"><span>people see on record.</span></span></h2></div>
+    <p class="lede">A land trust holds title to your property, and the trustee is named on the public record. When your own LLC serves as trustee, the record shows the company, and you stay the beneficiary behind it.</p>
+  </div>
+  <div class="why stg" data-stg>
+    <article><span class="n">01</span><h3>Your name off the trustee line</h3><p>A purpose-built company serves as trustee, so the trustee of record is your LLC instead of you personally.</p></article>
+    <article><span class="n">02</span><h3>One LLC for every trust</h3><p>The same trustee LLC can serve every property you put in a land trust, now and later. Form it once.</p></article>
+    <article><span class="n">03</span><h3>Set up to do one job</h3><p>The operating agreement limits the LLC to serving as trustee, and names who steps in as successor trustee.</p></article>
+  </div>
+</div></section>
+
+<section class="sec" id="included" aria-labelledby="inc-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="kick">What's included</span><h2 class="h2" id="inc-h"><span class="wipe"><span>Every document prepared.</span></span><span class="wipe"><span>Filed for you.</span></span></h2></div>
+    <p class="lede">You answer a short intake. We clear your name with the state, file the formation, and deliver a complete set of PDFs to your client portal.</p>
+  </div>
+  <div class="feat">
+    <figure class="ph-w" style="margin:0"><img src="/land-trust/v-house.jpg" alt="A brick two-family home at golden hour" width="1344" height="752" loading="lazy" decoding="async"><figcaption>Illustration</figcaption></figure>
+    <ul class="docs stg" data-stg>
+      <li><i>1</i><div><b>State formation filing</b><span>Certificate of Formation or Articles of Organization, filed by 4DPA</span></div></li>
+      <li><i>2</i><div><b>Operating agreement</b><span>Limits the LLC to serving as trustee (a company agreement in Texas)</span></div></li>
+      <li><i>3</i><div><b>Registered agent consent</b><span>Where your state requires it</span></div></li>
+      <li><i>4</i><div><b>Organizational consent and initial resolutions</b><span>The LLC's first official actions</span></div></li>
+      <li><i>5</i><div><b>Membership ledger</b><span>Who owns the LLC, and in what share</span></div></li>
+      <li><i>6</i><div><b>Resolution accepting the trusteeship</b><span>For 4DPA land trust clients</span></div></li>
+      <li><i>7</i><div><b>Cover letter with yearly reminders</b><span>What your state expects each year</span></div></li>
+      <li><i>8</i><div><b>EIN, included</b><span>Obtained by phone. Never send a Social Security number by email or on a form.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec light ivory2" id="how" aria-labelledby="how-h"><div class="wrap">
+  <div class="sec-head"><span class="kick">How it works</span><h2 class="h2" id="how-h"><span class="wipe"><span>Five steps from state check to filed.</span></span></h2></div>
+  <ol class="steps stg" data-stg>
+    <li><b>1</b><strong>Check your state</strong><span>Takes about a minute. We confirm we can form in your state before you pay.</span></li>
+    <li><b>2</b><strong>Pay the flat fee</strong><span>$700, or $499 when you add it to your Land Trust Package.</span></li>
+    <li><b>3</b><strong>Complete your intake</strong><span>LLC name choices, members, registered agent and successor trustee.</span></li>
+    <li><b>4</b><strong>We clear the name and file</strong><span>We invoice the state filing fee at cost, then file with the state.</span></li>
+    <li><b>5</b><strong>Receive your documents</strong><span>Your PDFs arrive in your client portal, and your LLC is ready to serve as trustee.</span></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="programs" aria-labelledby="pg-h"><div class="wrap">
+  <div class="sec-head split">
+    <div><span class="kick">Pricing</span><h2 class="h2" id="pg-h"><span class="wipe"><span>One flat fee.</span></span><span class="wipe"><span>No surprises.</span></span></h2></div>
+    <p class="lede">Paid in full upfront. State fees are separate and billed at exactly what the state charges.</p>
+  </div>
+  <div class="plans stg" data-stg>
+    <article class="plan">
+      <span class="lv">Standalone</span>
+      <h3>Trustee LLC Formation</h3>
+      <p class="vp">For land trusts you already have, or trusts prepared elsewhere.</p>
+      <div class="pr"><b>$700</b><span>Flat fee</span></div>
+      <ul><li>Formation filed by 4DPA</li><li>Operating agreement limited to trustee duties</li><li>Consents, resolutions and membership ledger</li><li>EIN obtained by phone, included</li><li>PDFs delivered to your client portal</li></ul>
+      <div class="go"><a class="btn btn-ink" href="https://link.4datapoints.com/widget/form/q0BpS30dtyUQDgcnuwQ0" data-enroll="Trustee LLC" data-price="700">Check My State &amp; Get Started</a><small>We confirm your state before you pay.</small></div>
+    </article>
+    <article class="plan f">
+      <span class="lv">Land Trust clients</span>
+      <h3>Add it to your Land Trust Package</h3>
+      <p class="vp">Order your land trust and your trustee LLC together.</p>
+      <div class="pr"><b>$499</b><s>$700</s><span>Add-on price</span></div>
+      <ul><li>Everything in the standalone formation</li><li>Resolution accepting the trusteeship, ready for your trust</li><li>Add it at land trust checkout with one click</li><li>Already ordered your land trust? Watch your email and texts for the add-on offer</li></ul>
+      <div class="go"><a class="btn btn-ch" href="https://forms.4datapoints.com/land-trust" target="_blank" rel="noopener" data-enroll="Land Trust + Trustee LLC" data-price="1199">Order Land Trust + Trustee LLC</a><small>$700 land trust package per property, plus the $499 add-on.</small></div>
+    </article>
+  </div>
+  <div class="fees stg" data-stg>
+    <div><b>State filing fee</b><span>Varies by state (Texas, for example, charges $300). Invoiced at cost after your intake.</span></div>
+    <div><b>Registered agent</b><span>Be your own, name someone, or we order InCorp Services for you at $129 per year, billed at cost.</span></div>
+    <div><b>Ongoing state costs</b><span>Annual reports and franchise taxes are separate and stay your responsibility.</span></div>
+  </div>
+</div></section>
+
+<section class="sec light" id="states" aria-labelledby="st-h"><div class="wrap">
+  <div class="sec-head"><span class="kick">Availability</span><h2 class="h2" id="st-h"><span class="wipe"><span>Where we can form your LLC.</span></span></h2></div>
+  <div class="avail stg" data-stg>
+    <article class="ok"><span class="sts">Available</span><h3>Most states</h3><p>Check your state and go straight to checkout.</p></article>
+    <article class="rv2"><span class="sts">Review first</span><h3>Illinois and New York</h3><p>Send a quick review request. We check your state's requirements and email you within one business day, before any payment.</p></article>
+    <article class="no"><span class="sts">Not offered</span><h3>Louisiana</h3><p>We don't offer trustee LLC formation in Louisiana at this time.</p></article>
+  </div>
+  <p class="sec-note">The state check runs before payment, so you'll never be charged for a state we can't serve.</p>
+</div></section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap">
+  <div class="sec-head"><span class="kick">Questions people ask</span><h2 class="h2" id="faq-h">Before you order</h2></div>
+  <div class="faq">
+    <div>
+    <details><summary>What is a trustee LLC?</summary><p>It's a limited liability company formed for one purpose: to serve as the trustee of your land trust. The LLC is named as trustee on the trust documents and the deed, and you remain the beneficiary.</p></details>
+    <details><summary>I already have a trustee. Do I need this?</summary><p>No. If you already have a trustee you're comfortable with, you can keep them. A trustee LLC is for clients who'd rather not name themselves or another person.</p></details>
+    <details><summary>Which state should my LLC be formed in?</summary><p>You choose the formation state on the intake form. Many clients form in the state where the property is located. If you're unsure, talk to your attorney or tax professional before you order.</p></details>
+    <details><summary>Are state filing fees included?</summary><p>No. State filing fees vary by state and are invoiced separately at cost after your intake. Ongoing state costs like annual reports and franchise taxes are also separate.</p></details>
+    <details><summary>Do I need a registered agent?</summary><p>Every LLC needs one. You can serve as your own registered agent, name someone else, or have us order InCorp Services for you at $129 per year, billed at cost.</p></details>
+    </div><div>
+    <details><summary>How do you get the EIN?</summary><p>We obtain it by phone, and it's included in the fee. Never send a Social Security number by email, text or on a form.</p></details>
+    <details><summary>Why do Illinois and New York need a review?</summary><p>Their requirements need a closer look before we take your order. Submit the quick review request and we'll email you within one business day, before any payment.</p></details>
+    <details><summary>Can one LLC be trustee for more than one property?</summary><p>Yes. The same trustee LLC can serve every land trust you set up, now and later.</p></details>
+    <details><summary>Is this legal advice?</summary><p>No. 4 Data Points Academy is a document preparation service, not a law firm. We don't give legal or tax advice, and no attorney-client relationship is created. For advice about your situation, talk to an attorney or tax professional.</p></details>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:28px">Paid in full upfront and non-refundable once work has started. See our <a href="/refund-policy/">Refund Policy</a>.</p>
+</div></section>
+
+<section class="vend" aria-labelledby="end-h">
+  <img src="/land-trust/v-house.jpg" alt="" width="1344" height="752" loading="lazy">
+  <div class="wrap"><span class="kick">Trustee LLC Formation · $700 flat fee</span>
+  <h2 id="end-h">Your property. Your trust. Your own trustee.</h2>
+  <div class="btns"><a class="btn btn-ch" href="https://link.4datapoints.com/widget/form/q0BpS30dtyUQDgcnuwQ0" data-enroll="Trustee LLC" data-price="700">Check My State &amp; Get Started <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn btn-ghost" href="tel:+17027108030" data-speak="final">Questions? 702-710-8030</a></div></div>
+</section>
+</main>
+<footer class="vfoot"><div class="wrap">
+  <div class="top"><a href="/" aria-label="4 Data Points Academy home"><img src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54"></a>
+    <div class="ct2"><a href="tel:+17027108030">702-710-8030</a><a href="mailto:info@4datapoints.com">info@4datapoints.com</a><a href="/land-trust/">Land Trust Document Prep</a><a href="https://portal.4datapoints.com/" target="_blank" rel="noopener">Client Portal</a></div></div>
+  <p class="disc2">4 Data Points Academy is a document preparation service, not a law firm. We do not provide legal, tax or financial advice, and no attorney-client relationship is created. State filing fees, registered agent service and ongoing state costs are separate. Whether a trustee LLC fits your situation depends on your state and your goals; consult an attorney or tax professional with questions about your situation.</p>
+  <div class="leg"><span>© 2026 4 Data Points Academy, Inc. · 3225 McLeod Drive, Suite 100, Las Vegas, NV 89121</span><span><a href="/privacy-policy/">Privacy</a><a href="/terms-of-service/">Terms</a><a href="/sms-terms/">Text Messaging Terms</a><a href="/refund-policy/">Refund Policy</a></span></div>
+</div></footer>
+<div class="vsticky" id="vsticky"><a class="btn btn-ch" href="https://link.4datapoints.com/widget/form/q0BpS30dtyUQDgcnuwQ0" data-enroll="Trustee LLC" data-price="700">Check My State · $700</a><a class="lnk" href="tel:+17027108030" data-speak="sticky">Call</a></div>
+<script src="/assets/mentorship/v3.js?v=20261127d" defer></script>
+<script>
+/* Page effects: scroll progress, heading wipes, staggered groups. 0.55 s, 24 px, play once; respects reduced motion. */
+(function(){
+  var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar=document.getElementById('prog');
+  function p(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+  if(!R){addEventListener('scroll',p,{passive:true});addEventListener('resize',p);p()}
+  document.querySelectorAll('[data-stg]').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)})});
+  var els=document.querySelectorAll('.wipe,.stg,.ph-w');
+  if(R||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  els.forEach(function(e,i){if(e.classList.contains('wipe')){var s=e.parentNode.querySelectorAll('.wipe');e.querySelector('span').style.transitionDelay=([].indexOf.call(s,e)*90)+'ms'}io.observe(e)});
+})();
+</script>
+</body>
+</html>

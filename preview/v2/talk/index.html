@@ -236,11 +236,13 @@
 <script src="/assets/track.js?v=2" async></script>
 
 <link rel="preload" href="/assets/mentorship/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="preload" href="/assets/mentorship/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/hq/shell.css?v=20261208">
 <link rel="stylesheet" href="/assets/hq/legacy.css?v=20261208">
 <meta name="robots" content="noindex, nofollow">
 </head>
-<body class="hq-shell">
+<body class="hq-shell hq-shell">
 <!--HQ:HEADER (generated from assets/hq/nav.json, do not edit by hand)-->
 <header class="hn" id="hn"><div class="wrap">
   <a class="logo" href="/preview/v2/" aria-label="4 Data Points Academy home"><img src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54"></a>
@@ -289,7 +291,7 @@
     <div class="num">Step 1 of 3</div>
     <h2>What do you want to talk about?</h2>
     <p class="lede" style="margin:0">Check everything that applies.</p>
-    <div class="topics" id="topic-list"><div class="grp"><b>Free</b> 30-minute call with Odis</div><label class="topic"><input type="checkbox" name="topics" value="mentorship"><div><b>Real estate investing mentorship</b><span>Group, One-on-One or Jumpstart. Find the right fit to start investing.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="empire"><div><b>Empire business systems</b><span>Done-for-you website, CRM, booking, payments and automation.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="ascendu"><div><b>AscendU</b><span>The Self-Image Workshop and the two-week Intensive.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="ventureu"><div><b>VentureU retreats</b><span>International business retreats with workshops and networking.</span><em class="pill">Free call</em></div></label><div class="grp"><b>Paid</b> consultations, paid when you book</div><label class="topic"><input type="checkbox" name="topics" value="deal"><div><b>Real estate deal review (1–4 units)</b><span>Odis reviews your residential deal: numbers, strategy and funding.</span><em class="pill">Paid consultation</em></div></label><label class="topic"><input type="checkbox" name="topics" value="multifamily"><div><b>Multifamily commercial deal (5+ units)</b><span>A focused review of your apartment or commercial multifamily deal.</span><em class="pill">Paid consultation</em></div></label><label class="topic"><input type="checkbox" name="topics" value="strategy"><div><b>Business or real estate strategy session</b><span>One-on-one advice on your specific plan or situation.</span><em class="pill">Paid consultation</em></div></label><div class="grp"><b>No call needed</b></div><a class="topic" href="/preview/v2/partner/"><input type="checkbox" disabled aria-hidden="true" tabindex="-1" style="opacity:.35"><div><b>Become a Referral Partner →</b><span>Sign up online in about a minute. We send your agreement and personal link automatically.</span><em class="pill">Sign up online</em></div></a></div>
+    <div class="topics" id="topic-list"><div class="grp"><b>Free</b> 30-minute call with Odis</div><label class="topic"><input type="checkbox" name="topics" value="mentorship"><div><b>Real estate investing mentorship</b><span>Group, One-on-One or Jumpstart. Find the right fit to start investing.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="empire"><div><b>Empire business systems</b><span>Done-for-you website, CRM, booking, payments and automation.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="ascendu"><div><b>AscendU</b><span>The Self-Image Workshop and the two-week Intensive.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="ventureu"><div><b>VentureU retreats</b><span>International business retreats with workshops and networking.</span><em class="pill">Free call</em></div></label><div class="grp"><b>Paid</b> consultations, paid when you book</div><label class="topic"><input type="checkbox" name="topics" value="deal"><div><b>Real estate deal review (1–4 units)</b><span>Odis reviews your residential deal: numbers, strategy and funding.</span><em class="pill">$500 · 60 minutes</em></div></label><label class="topic"><input type="checkbox" name="topics" value="multifamily"><div><b>Multifamily commercial deal (5+ units)</b><span>A focused review of your apartment or commercial multifamily deal.</span><em class="pill">$700 · 60 minutes</em></div></label><label class="topic"><input type="checkbox" name="topics" value="strategy"><div><b>Business or real estate strategy session</b><span>One-on-one advice on your specific plan or situation.</span><em class="pill">$500 · 60 minutes</em></div></label><div class="grp"><b>No call needed</b></div><a class="topic" href="/preview/v2/partner/"><input type="checkbox" disabled aria-hidden="true" tabindex="-1" style="opacity:.35"><div><b>Become a Referral Partner →</b><span>Sign up online in about a minute. We send your agreement and personal link automatically.</span><em class="pill">Sign up online</em></div></a></div>
     <div class="verdict" id="verdict" aria-live="polite">Choose at least one topic.</div>
   </div></section>
 
@@ -346,7 +348,7 @@
     var p = plan(chosen());
     if (!p) { verdict.innerHTML = 'Choose at least one topic.'; return; }
     verdict.innerHTML = p.paid
-      ? '<b>Paid consultation.</b> You will pay securely when you book your time.' + (p.alsoFree ? ' Your program questions can be covered on the same call.' : '')
+      ? '<b>Paid consultation, 60 minutes on Google Meet.</b> ' + (chosen().indexOf('multifamily') > -1 ? '$700' : '$500') + ', paid securely when you book your time.' + (p.alsoFree ? ' Your program questions can be covered on the same call.' : '')
       : '<b>Free 30-minute call with Odis.</b> No cost, no obligation.';
   }
   list.addEventListener('change', update);

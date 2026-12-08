@@ -409,3 +409,6 @@ img{height:auto}
   .vh h1 .l2{color:#E6CF9F}
   .vh-shade{background:linear-gradient(180deg,rgba(13,14,15,.92) 0%,rgba(13,14,15,.8) 26%,rgba(13,14,15,.55) 42%,rgba(13,14,15,.2) 52%,rgba(13,14,15,.72) 66%,rgba(13,14,15,.97) 100%)}
 }
+
+/* Small phones (320px): let long buttons wrap instead of forcing sideways scroll */
+@media (max-width:380px){.btn{white-space:normal;text-align:center;line-height:1.25;padding-top:12px;padding-bottom:12px}.dp>*{min-width:0}}

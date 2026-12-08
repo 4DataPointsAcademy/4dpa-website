@@ -1,0 +1,35 @@
+/* Brings pages built on the older shared template (assets/site.css) onto the master brand:
+   obsidian / champagne gold / warm ivory, Manrope headings over Inter body, pill buttons.
+   Load AFTER site.css. Layout and content of each page are unchanged. */
+:root{
+  --ink:#101112; --ink-2:#17181B; --ink-3:#1D1E21;
+  --gold:#C6A66B; --gold-lt:#D9C08E;
+  --paper:#FFFFFF; --mist:#F5F2EB; --line:#E3DDD0;
+  --text:#101112; --muted:#4E5157; --muted-dk:#A7A9AE;
+  --display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:14px;
+}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{letter-spacing:-.025em}
+h1{font-weight:700;letter-spacing:-.04em}
+.topbar,header.nav,body::before{display:none!important}
+.btn{border-radius:999px;font-weight:600;padding:.9em 1.7em}
+.btn:hover{transform:none}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-lt)}
+.dark .btn-line,.dark2 .btn-line,.hero .btn-line,.sub-hero .btn-line{border-color:rgba(255,255,255,.38);border-width:1px}
+.eyebrow,.card .tag{color:#B8955A}
+.dark .eyebrow,.dark2 .eyebrow,.hero .eyebrow,.sub-hero .eyebrow{color:var(--gold)}
+.light{background:var(--mist)}
+.card{border-radius:var(--r)}
+.dark .card,.dark2 .card{background:#17181B;border-color:rgba(255,255,255,.1)}
+.path .num{border-radius:0 0 8px 8px}
+.icon{background:rgba(198,166,107,.14);color:#8A6A33}
+.hero::after{background:linear-gradient(180deg,rgba(16,17,18,.66),rgba(16,17,18,.86))}
+.sub-hero.img::after{background:rgba(16,17,18,.78)}
+/* Real estate scroll story (assets/re3d) */
+#track h1,#track .re3d-h,#track .chapter h3,#track .chapter .key,#track .cta h3{font-family:var(--display)!important;letter-spacing:-.025em}
+#track .chapter .key{letter-spacing:.24em}
+#track .cta .btn{border-radius:999px!important;text-transform:none;letter-spacing:0;font:600 15px/1 var(--display);padding:16px 26px}
+.light .gold,.white .gold,.sub-hero.lite .gold{color:#B8955A}

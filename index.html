@@ -20,7 +20,13 @@
 <link rel="stylesheet" href="/assets/mentorship/v3.css?v=20261208">
 <style>
 /* ---------- Homepage V4: master brand ---------- */
-:root{--bu:#7A5F2C;--bu2:#C6A66B;--ease:cubic-bezier(.22,.61,.36,1)}
+:root{--bu:#7A5F2C;--bu2:#C6A66B;--ease:cubic-bezier(.22,.61,.36,1);
+  /* brand */ --ob:#101112;--ch:#C6A66B;--iv:#F5F2EB;
+  /* spacing tokens: section padding 56-72 mobile / 96-128 desktop; transition clearance 32-48 mobile / 64-96 desktop */
+  --sec-y:clamp(64px,5.2vw + 44px,128px);--clear:clamp(40px,4vw + 24px,96px);
+  --h-gap:clamp(16px,.6vw + 14px,24px);--cta-gap:clamp(24px,1.2vw + 20px,40px);--card-gap:clamp(16px,1.2vw + 10px,32px)}
+:focus-visible{outline:2px solid var(--ch);outline-offset:3px;border-radius:6px}
+.light :focus-visible{outline-color:var(--chd)}
 body{background:var(--ob)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--i,0)*50ms)}
 .rv.in{opacity:1;transform:none}
@@ -60,6 +66,8 @@ body{background:var(--ob)}
 .hn-r .btn{min-height:44px;padding:0 20px;font-size:15px}
 .hn-mb{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:var(--wh);border-radius:999px;font:600 14px/1 var(--hf);min-height:44px;padding:0 18px;cursor:pointer}
 .hn-mob{display:none}
+.hn-t .lg{display:none}
+@media (min-width:1400px){.hn-t .lg{display:inline}}
 @media (max-width:1080px){
   .hn-menu,.hn-r .btn-ch{display:none}
   .hn-mb{display:inline-flex;align-items:center}
@@ -83,36 +91,40 @@ body{background:var(--ob)}
 .hh-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
   linear-gradient(90deg,rgba(16,17,18,.94) 0%,rgba(16,17,18,.84) 32%,rgba(16,17,18,.55) 50%,rgba(16,17,18,.12) 66%,rgba(16,17,18,0) 76%),
   linear-gradient(180deg,rgba(16,17,18,.55) 0%,rgba(16,17,18,0) 22%,rgba(16,17,18,0) 70%,rgba(16,17,18,.9) 100%)}
-.hh .wrap{width:100%;padding-top:110px;padding-bottom:96px}
+.hh .wrap{width:100%;padding-top:calc(72px + var(--clear));padding-bottom:calc(var(--clear) + 40px)}
 .hh-copy{max-width:640px}
-.hh h1{font-size:clamp(2.5rem,1.2rem + 4vw,4.6rem);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin-top:22px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hh h1{font-size:clamp(2.6rem,1.2rem + 4.3vw,5.25rem);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin-top:22px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hh h1 span{display:block}
 .hh h1 .g{color:var(--ch)}
-.hh .sub{font-size:clamp(1.05rem,.98rem + .35vw,1.24rem);line-height:1.6;color:#D4D5D8;max-width:44ch;margin-top:24px}
-.hh .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hh .sub{font-size:clamp(1.06rem,.98rem + .4vw,1.2rem);line-height:1.6;color:#D4D5D8;max-width:46ch;margin-top:var(--h-gap)}
+.hh .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--cta-gap)}
 .hh-cred{display:flex;align-items:center;gap:14px;margin-top:30px;color:#B9BBC0;font-size:14px;line-height:1.45}
-.hh-cred img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 50%;border:1px solid rgba(198,166,107,.5)}
+.hh-cred img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid rgba(198,166,107,.5)}
 .hh-cred b{color:var(--wh);font-weight:600;display:block;font-family:var(--hf)}
 .hh-ctl{position:absolute;right:max(16px,var(--pad));bottom:22px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(16,17,18,.5);color:#fff;display:grid;place-items:center;cursor:pointer}
 .hh-ctl[hidden]{display:none}
 .hh-ctl svg{width:14px;height:14px}
 .hh-tag{position:absolute;left:max(16px,var(--pad));bottom:30px;z-index:2;font:600 11px/1.3 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.pwb{background:var(--ob);padding:0 0 clamp(56px,6vw,88px);position:relative;z-index:2}
-.pwb .pw{margin-top:-56px;padding-bottom:0}
+.pwb{background:var(--ob);padding:var(--clear) 0 var(--sec-y);position:relative;z-index:2}
+.pwb .pw{margin-top:0;padding-bottom:0}
+.dv-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin-bottom:var(--card-gap)}
+.dv-h h2{font:700 clamp(1.6rem,1.1rem + 1.6vw,2.4rem)/1.1 var(--hf);letter-spacing:-.03em}
+.dv-h p{color:var(--mut);max-width:52ch;font-size:16px}
 @media (max-width:900px){
   .hh{min-height:100svh;align-items:flex-start}
-  .hh .wrap{padding-top:96px;padding-bottom:90px}
-  .hh-shade{background:linear-gradient(180deg,rgba(16,17,18,.92) 0%,rgba(16,17,18,.8) 34%,rgba(16,17,18,.25) 55%,rgba(16,17,18,.15) 72%,rgba(16,17,18,.92) 100%)}
-  .hh .btns{position:absolute;left:var(--pad);right:var(--pad);bottom:84px;margin:0}
+  .hh .wrap{padding-top:calc(72px + 32px);padding-bottom:96px}
+  .hh-shade{background:linear-gradient(180deg,rgba(16,17,18,.94) 0%,rgba(16,17,18,.86) 40%,rgba(16,17,18,.5) 62%,rgba(16,17,18,.2) 78%,rgba(16,17,18,.95) 100%)}
   .hh .btns .btn{flex:1 1 100%}
   .hh-cred{display:none}
   .hh-tag{bottom:26px}
   .hh-ctl{bottom:16px}
-  .pwb .pw{margin-top:0;padding-top:28px}
 }
 
 /* Pathway cards */
-.pw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px);padding-bottom:clamp(56px,6vw,88px)}
+.pw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap);margin-top:0;padding-bottom:0}
+.pc .ph{margin:-24px -24px 8px;aspect-ratio:16/9;overflow:hidden;border-radius:17px 17px 0 0;border-bottom:1px solid var(--line)}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.pc:hover .ph img{transform:scale(1.03)}
 .pc{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 24px 22px;border-radius:18px;background:linear-gradient(180deg,#1A1B1E,#141517);border:1px solid var(--line);text-decoration:none;color:var(--wh);transition:border-color .25s var(--ease),transform .25s var(--ease),background .25s var(--ease);min-height:100%}
 .pc:hover{border-color:rgba(198,166,107,.55);transform:translateY(-3px)}
 .pc .n{font:600 12px/1 var(--hf);letter-spacing:.18em;color:var(--ch)}
@@ -129,6 +141,7 @@ body{background:var(--ob)}
 @media (max-width:900px){
   .pw{grid-template-columns:1fr;gap:10px}
   .pc{flex-direction:row;align-items:center;gap:14px;padding:16px 18px;min-height:0}
+  .pc .ph{display:none}
   .pc .ico{width:30px;height:30px;flex:none}
   .pc .tx{flex:1;min-width:0}
   .pc h3{font-size:1.06rem}
@@ -137,16 +150,19 @@ body{background:var(--ob)}
   .pc .go{margin:0;padding:0}
   .pc .go .l{display:none}
 }
-}
 
 /* ---------- Sections ---------- */
-.s{padding:clamp(72px,9vw,128px) 0}
-.s-h{display:grid;gap:0;margin-bottom:clamp(36px,4.5vw,60px);max-width:760px}
+.s{padding:var(--sec-y) 0}
+.s-h{display:grid;gap:0;margin-bottom:clamp(36px,3vw + 24px,64px);max-width:760px}
+.h2{margin-top:var(--h-gap)}
+.lede{margin-top:var(--h-gap)}
 .s-h.c{margin-inline:auto;text-align:center;justify-items:center}
 .s-h .lede{margin-top:18px}
 
 /* Founder strip */
-.fs{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#121315;padding:clamp(44px,5vw,64px) 0}
+.fs{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#121315;padding:clamp(48px,4vw + 24px,80px) 0}
+.fs-tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.fs-tags span{font:600 13px/1 var(--hf);letter-spacing:.04em;color:#E4E5E7;border:1px solid rgba(198,166,107,.4);padding:10px 14px;border-radius:999px}
 .fs-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .fs-who{display:flex;gap:16px;align-items:center}
 .fs-who img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid rgba(198,166,107,.55)}
@@ -156,7 +172,7 @@ body{background:var(--ob)}
 .fs-st div{padding:6px 0 6px 18px;border-left:1px solid rgba(198,166,107,.35)}
 .fs-st b{display:block;font:800 clamp(1.8rem,1.2rem + 1.6vw,2.6rem)/1 var(--hf);letter-spacing:-.03em;color:var(--wh)}
 .fs-st span{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:8px}
-.fs-fine{grid-column:1/-1;color:#7F8187;font-size:13px;line-height:1.5;margin-top:4px}
+.fs-fine{grid-column:1/-1;color:#96989E;font-size:13px;line-height:1.5;margin-top:4px}
 @media (max-width:900px){.fs-g{grid-template-columns:1fr}.fs-st{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
 
 /* Philosophy + model */
@@ -174,6 +190,16 @@ body{background:var(--ob)}
 .three span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--chd);margin-right:10px;vertical-align:middle}
 @media (max-width:900px){.ph-g{grid-template-columns:1fr}}
 
+/* Four Data Points */
+.dp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid rgba(198,166,107,.35);border-radius:20px;overflow:hidden;background:var(--ob);margin-bottom:clamp(36px,3vw + 24px,64px)}
+.dp4 div{padding:clamp(20px,2vw,30px);border-left:1px solid var(--line);position:relative}
+.dp4 div:first-child{border-left:0}
+.dp4 .n{font:800 clamp(2rem,1.4rem + 1.6vw,3rem)/1 var(--hf);letter-spacing:-.04em;color:var(--ch)}
+.dp4 b{display:block;font:700 1.08rem/1.25 var(--hf);margin-top:14px;color:var(--wh)}
+.dp4 span{display:block;font-size:14.5px;line-height:1.5;color:var(--mut);margin-top:6px}
+.dp4-cap{font:600 12px/1.3 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:var(--chd);margin-bottom:14px}
+@media (max-width:900px){.dp4{grid-template-columns:repeat(2,minmax(0,1fr))}.dp4 div:nth-child(3){border-left:0}.dp4 div:nth-child(n+3){border-top:1px solid var(--line)}}
+
 /* Pillar sections */
 .pl-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,4.5vw,56px)}
 .pl-top>.lede{margin-top:0}
@@ -182,7 +208,12 @@ body{background:var(--ob)}
 .pl-img figcaption{position:absolute;left:14px;bottom:12px;font:600 11px/1.3 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(16,17,18,.6);padding:7px 10px;border-radius:6px}
 @media (max-width:900px){.pl-top{grid-template-columns:1fr;align-items:start}}
 
-.tiers4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tiers4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap);align-items:stretch}
+.t4 ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+.t4 li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.t4 li svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--chd)}
+.t4.js li svg{color:var(--ch)}
+.t4 .fee{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(198,166,107,.55);font-size:13.5px;line-height:1.5;color:#D6D7DA}
 .t4{display:flex;flex-direction:column;background:var(--wh);border:1px solid var(--lined);border-radius:18px;padding:26px 24px 22px;color:var(--ink)}
 .t4 .lv{font:600 12px/1 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:var(--chd)}
 .t4 h3{font-size:1.4rem;margin-top:12px;letter-spacing:-.02em;line-height:1.2}
@@ -225,7 +256,28 @@ body{background:var(--ob)}
 .em-shot img{border-radius:12px;border:1px solid rgba(198,166,107,.3)}
 .em-shot blockquote{margin:0;font:600 clamp(1.1rem,.95rem + .6vw,1.4rem)/1.45 var(--hf);letter-spacing:-.01em}
 .em-shot cite{display:block;font:500 14px/1.4 var(--bf);color:var(--mut);margin-top:14px;font-style:normal}
-.em-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.em-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--cta-gap)}
+.sys{margin-top:clamp(40px,3vw + 24px,64px)}
+.sys-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:20px}
+.sys-h h3{font:700 clamp(1.3rem,1rem + .9vw,1.75rem)/1.2 var(--hf);letter-spacing:-.02em}
+.sys-h p{color:var(--mut);font-size:15px;max-width:56ch}
+.sys-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--card-gap)}
+.sys-g figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#16171A;display:flex;flex-direction:column}
+.sys-g figure.big{grid-column:span 6}
+.sys-g figure:not(.big){grid-column:span 3}
+.sys-g img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.sys-g figcaption{padding:14px 16px 16px}
+.sys-g figcaption b{display:block;font:700 15px/1.3 var(--hf)}
+.sys-g figcaption span{display:block;color:var(--mut);font-size:13.5px;line-height:1.5;margin-top:4px}
+.sys-g .tag{display:inline-block;font:700 10.5px/1 var(--hf);letter-spacing:.12em;text-transform:uppercase;color:var(--ch);margin-bottom:6px}
+.sys-note{color:#96989E;font-size:13px;line-height:1.5;margin-top:14px}
+.fp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap);margin-top:clamp(32px,2vw + 24px,48px)}
+.fp div{border-radius:16px;border:1px solid var(--line);padding:clamp(20px,2vw,28px);background:#141517}
+.fp .k{font:700 12px/1 var(--hf);letter-spacing:.16em;color:var(--ch)}
+.fp h4{font:700 1.15rem/1.3 var(--hf);margin-top:10px}
+.fp p{color:var(--mut);font-size:15px;margin-top:8px}
+@media (min-width:901px){.sys-g figure:not(.big){grid-column:span 2}}
+@media (max-width:900px){.fp{grid-template-columns:1fr}.sys-g figure:not(.big){grid-column:span 6}}
 @media (max-width:900px){.em-g{grid-template-columns:1fr}.em-shot{grid-template-columns:1fr}}
 
 /* Personal development */
@@ -234,7 +286,7 @@ body{background:var(--ob)}
 .pd-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
 .pd-ph{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(166,73,90,.4);max-width:460px}
 .pd-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.pd-ph figcaption{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(16,10,12,.92));font-size:14px;color:#E6D9DC}
+.pd-ph figcaption{position:absolute;inset:auto 0 0;padding:56px 18px 18px;background:linear-gradient(transparent,rgba(16,10,12,.94) 38%);font-size:13.5px;line-height:1.5;color:#E6D9DC}
 .pd-ph figcaption b{display:block;font:700 16px/1.3 var(--hf);color:#fff}
 .pd-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
 .pd-list a{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid rgba(198,166,107,.35);background:rgba(198,166,107,.10);text-decoration:none;color:#fff;transition:border-color .2s var(--ease),background .2s var(--ease)}
@@ -244,6 +296,10 @@ body{background:var(--ob)}
 .pd-list b{display:block;font:700 15.5px/1.3 var(--hf)}
 .pd-list span{display:block;font-size:13.5px;color:#BFB3B6;line-height:1.45;margin-top:3px}
 .pd-list em{font-style:normal;color:#D9C08E;font:600 14px/1 var(--hf)}
+.pd-focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:var(--h-gap)}
+.pd-focus span{display:flex;gap:10px;align-items:center;font:600 15px/1.3 var(--hf);color:#F1E9EB;padding:12px 14px;border-radius:12px;border:1px solid rgba(198,166,107,.28);background:rgba(255,255,255,.03)}
+.pd-focus span::before{content:"";width:7px;height:7px;border-radius:50%;background:#D9C08E;flex:none}
+.pd-wl{font:700 15px/1.3 var(--hf);color:#D9C08E;letter-spacing:.02em;margin-top:var(--cta-gap)}
 .btn-bu{background:#C6A66B;color:#101112}
 .btn-bu:hover{background:#D9C08E}
 @media (max-width:900px){.pd-g{grid-template-columns:1fr}.pd-ph{max-width:none;aspect-ratio:16/11}}
@@ -255,6 +311,11 @@ body{background:var(--ob)}
 .sc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .sc .im span{position:absolute;left:12px;top:12px;font:600 11px/1 var(--hf);letter-spacing:.1em;text-transform:uppercase;background:var(--ob);color:var(--ch);padding:7px 9px;border-radius:999px}
 .sc .im span.e{color:#fff;background:#2B2D31}
+.sc .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.sc .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(transparent 40%,rgba(16,17,18,.45));cursor:pointer;padding:0}
+.sc .play i{width:58px;height:58px;border-radius:50%;background:rgba(16,17,18,.78);border:1px solid rgba(198,166,107,.8);display:grid;place-items:center;color:var(--ch)}
+.sc .play i svg{width:18px;height:18px;margin-left:3px}
+.sc .play small{position:absolute;right:12px;bottom:10px;font:600 11px/1 var(--hf);letter-spacing:.08em;color:#fff;text-transform:uppercase}
 .sc .tx{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
 .sc q{font:600 1.04rem/1.45 var(--hf);letter-spacing:-.01em;quotes:"\201C" "\201D"}
 .sc b{display:block;font:700 14px/1.3 var(--hf);margin-top:auto}
@@ -292,10 +353,19 @@ body{background:var(--ob)}
 .rs .sp{height:18px}
 .btn-ink{background:var(--ob);color:var(--wh)}
 .btn-ink:hover{background:#2A2C30}
-.app-b{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:16px;border-radius:18px;background:var(--ob);color:var(--wh);padding:22px 26px}
+.app-b{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:var(--card-gap);border-radius:18px;background:var(--ob);color:var(--wh);padding:22px 26px}
 .app-b .ic{width:52px;height:52px;border-radius:14px;background:rgba(198,166,107,.14);display:grid;place-items:center;color:var(--ch)}
 .app-b b{font:700 1.05rem/1.3 var(--hf);display:block}
 .app-b span{color:var(--mut);font-size:14.5px;display:block;margin-top:4px}
+.shelf{margin-top:clamp(40px,3vw + 24px,64px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.shelf h3{font:700 clamp(1.35rem,1.05rem + .9vw,1.8rem)/1.2 var(--hf);letter-spacing:-.02em;color:var(--ink)}
+.shelf p{color:var(--ink2);margin-top:10px;font-size:16px}
+.shelf .bk{margin-top:0}
+.shelf .bk img{box-shadow:0 12px 26px rgba(16,17,18,.28)}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.stores a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font:600 14px/1 var(--hf)}
+.stores a:hover{border-color:var(--ch);color:var(--ch)}
+@media (max-width:900px){.shelf{grid-template-columns:1fr}}
 .guide-pop{display:none;margin-top:16px;background:var(--wh);border:1px solid var(--lined);border-radius:18px;padding:24px;color:var(--ink)}
 .guide-pop.on{display:block}
 @media (max-width:980px){.rs-g{grid-template-columns:1fr}.app-b{grid-template-columns:auto 1fr}.app-b .btn{grid-column:1/-1}}
@@ -318,6 +388,11 @@ body{background:var(--ob)}
 .fd-ph{border-radius:20px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);max-width:480px}
 .fd-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .fd-g p.b{color:#C9CACE;margin-top:18px;max-width:58ch}
+.fd-roles{font:600 14px/1.5 var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--ch);margin-top:var(--h-gap)}
+.fd-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;list-style:none;padding:0;margin:22px 0 0;max-width:620px}
+.fd-facts li{font-size:15px;line-height:1.45;color:#D6D7DA;padding-left:16px;position:relative}
+.fd-facts li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:1px;background:var(--ch)}
+@media (max-width:560px){.fd-facts{grid-template-columns:1fr}}
 .bk{display:flex;gap:12px;margin-top:30px;overflow-x:auto;padding-bottom:6px}
 .bk img{height:132px;width:auto;border-radius:5px;box-shadow:0 12px 26px rgba(0,0,0,.4);flex:none;transition:transform .25s var(--ease)}
 .bk a:hover img{transform:translateY(-4px)}
@@ -337,7 +412,7 @@ body{background:var(--ob)}
 @media (max-width:900px){.fin .pw{margin-top:28px}}
 
 /* Footer */
-.hf{background:#0C0C0D;color:var(--mut);padding:64px 0 120px;font-size:14px;border-top:1px solid var(--line)}
+.hf{background:#0C0C0D;color:var(--mut);padding:var(--sec-y) 0 calc(96px + env(safe-area-inset-bottom));font-size:14px;border-top:1px solid var(--line)}
 .hf-g{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px}
 .hf h4{font:600 12px/1 var(--hf);letter-spacing:.16em;text-transform:uppercase;color:var(--wh);margin-bottom:14px}
 .hf ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
@@ -356,8 +431,6 @@ body{background:var(--ob)}
 @media (max-width:900px){.hs{display:flex}}
 
 /* Preview banner */
-.pv{position:fixed;left:50%;transform:translateX(-50%);top:80px;z-index:65;background:#2B2D31;color:#fff;font:600 12px/1 var(--hf);padding:9px 14px;border-radius:999px;border:1px solid rgba(198,166,107,.5);letter-spacing:.06em;pointer-events:none;opacity:.92}
-@media (max-width:900px){.pv{top:78px;left:auto;right:10px;transform:none;font-size:10px;padding:7px 10px}}
 </style>
 </head>
 <body class="no-js">
@@ -372,7 +445,7 @@ body{background:var(--ob)}
         <div class="hn-dd" id="dd-re"><a class="ov" href="/real-estate-investing/"><b>Real Estate Investing</b><small>Learn to evaluate deals, acquire assets and build a portfolio.</small></a><a href="/mentorship/"><b>Real Estate Investing Mentorship</b><small>Group, One-on-One and Jumpstart Business Premier</small></a><a href="/mentorship/#tier-jumpstart"><b>Jumpstart Business Premier</b><small>Mentorship plus Empire business strategy and systems</small></a><a href="/multifamily/"><b>Multifamily Workshop On Demand</b><small>Apartment buildings with 5+ units, at your own pace</small></a><a href="/land-trust/"><b>Land Trust Document Preparation</b><small>Hold title privately, prepared per property</small></a><a href="/trustee-llc/"><b>Trustee LLC Formation</b><small>A company to serve as your land trust trustee</small></a><a href="/financing/"><b>Investor Financing Referrals</b><small>Business-purpose financing for investment property</small></a></div></li>
       <li><button class="hn-t" aria-expanded="false" aria-controls="dd-en">Entrepreneurship <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="hn-dd" id="dd-en"><a class="ov" href="/entrepreneurship/"><b>Entrepreneurship</b><small>Strategize, launch, systemize and grow your business.</small></a><a href="/empire/"><b>Business Strategy &amp; Done-for-You Systems</b><small>Empire: we plan it with you, then build it for you</small></a><a href="/empire/assessment/"><b>Free Business Assessment</b><small>Find where your business is stuck</small></a><a href="/entrepreneurship/#foundations"><b>Entrepreneur Foundations Course</b><small>Business foundations, step by step</small></a><a href="/mentorship/#tier-jumpstart"><b>Jumpstart Business Premier</b><small>Real estate mentorship plus Empire</small></a><a href="/ventureu/"><b>VentureU Business Retreat</b><small>Medellín, Colombia · April 7–11, 2027</small></a><a href="/financing/"><b>Business Financing Referrals</b><small>Capital for business purposes, reviewed by Odis</small></a></div></li>
-      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-pd">Personal Development <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <li><button class="hn-t" aria-expanded="false" aria-controls="dd-pd"><span>Personal Development<span class="lg"> &amp; Leadership</span></span> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="hn-dd" id="dd-pd"><a class="ov" href="/ascendu/"><b>Personal Development &amp; Leadership</b><small>Strengthen your self-image, mindset and ability to execute.</small></a><a href="/ascendu/#programs"><b>Self-Image Workshop</b><small>AscendU · Change Your Image, Change Your Income</small></a><a href="/books/"><b>Books on Mindset &amp; Leadership</b><small>One Decision From Glory, No Guardrails and more</small></a></div></li>
       <li><button class="hn-t" aria-expanded="false" aria-controls="dd-ev">Events <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="hn-dd" id="dd-ev"><a href="/atlanta/"><b>Atlanta Weekend</b><small>Feb 19–21, 2027 · Real estate &amp; entrepreneurship</small></a><a href="/ventureu/"><b>VentureU Business Retreat</b><small>Medellín, Colombia · April 7–11, 2027</small></a><a href="/events/"><b>All Workshops &amp; Events</b><small>Past events and what&#x27;s next</small></a></div></li>
@@ -386,7 +459,7 @@ body{background:var(--ob)}
   <div class="hn-mob" id="hn-mob">
     <details><summary>Real Estate</summary><div><a href="/real-estate-investing/">Real Estate Investing</a><a href="/mentorship/">Investing Mentorship</a><a href="/mentorship/#tier-jumpstart">Jumpstart Business Premier</a><a href="/multifamily/">Multifamily Workshop On Demand</a><a href="/land-trust/">Land Trust Document Preparation</a><a href="/trustee-llc/">Trustee LLC Formation</a><a href="/financing/">Investor Financing Referrals</a></div></details>
     <details><summary>Entrepreneurship</summary><div><a href="/entrepreneurship/">Entrepreneurship Overview</a><a href="/empire/">Empire</a><a href="/empire/assessment/">Free Business Assessment</a><a href="/entrepreneurship/#foundations">Entrepreneur Foundations</a><a href="/mentorship/#tier-jumpstart">Jumpstart Business Premier</a><a href="/ventureu/">VentureU Business Retreat</a><a href="/financing/">Business Financing Referrals</a></div></details>
-    <details><summary>Personal Development</summary><div><a href="/ascendu/">AscendU Overview</a><a href="/ascendu/#programs">Self-Image Workshop</a><a href="/books/">Books on Mindset &amp; Leadership</a></div></details>
+    <details><summary>Personal Development &amp; Leadership</summary><div><a href="/ascendu/">AscendU Overview</a><a href="/ascendu/#programs">Self-Image Workshop</a><a href="/books/">Books on Mindset &amp; Leadership</a></div></details>
     <details><summary>Events</summary><div><a href="/atlanta/">Atlanta Weekend</a><a href="/ventureu/">VentureU Business Retreat</a><a href="/events/">All Workshops &amp; Events</a></div></details>
     <details><summary>Resources</summary><div><a href="/books/">Books &amp; Free Guides</a><a href="https://forms.4datapoints.com/app">The Free 4DPA App</a><a href="https://blog.4datapoints.com/articles">Blog</a><a href="https://portal.4datapoints.com/">Student Portal</a></div></details>
     <details><summary>About</summary><div><a href="/about/">About Odis</a><a href="/talk/">Talk to Odis</a><a href="/partner/">Referral Partners</a><a href="/contact/">Contact</a></div></details>
@@ -398,20 +471,20 @@ body{background:var(--ob)}
 <!-- 1. Master-brand hero film + three pathways -->
 <section class="hh" aria-labelledby="hh-h">
   <div class="hh-media" aria-hidden="true">
-    <picture><source media="(max-width:700px), (max-width:1024px) and (orientation:portrait)" srcset="/assets/home/film/poster-mob.webp" type="image/webp"><source srcset="/assets/home/film-hq/poster-desk.webp" type="image/webp"><img src="/assets/home/film-hq/poster-desk.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+    <picture><source media="(max-width:700px), (max-width:1024px) and (orientation:portrait)" srcset="/assets/home/film-hq/poster-mob.webp?v=hq" type="image/webp"><source srcset="/assets/home/film-hq/poster-desk.webp" type="image/webp"><img src="/assets/home/film-hq/poster-desk.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
     <video id="hh-vid" muted loop playsinline preload="none"
-      data-desk-webm="/assets/home/film-hq/hero-desk.webm?v=2" data-desk-mp4="/assets/home/film-hq/hero-desk.mp4?v=2"
-      data-mob-webm="/assets/home/film/hero-mob.webm" data-mob-mp4="/assets/home/film/hero-mob.mp4"></video>
+      data-desk-webm="/assets/home/film-hq/hero-desk.webm?v=silver1" data-desk-mp4="/assets/home/film-hq/hero-desk.mp4?v=silver1"
+      data-mob-webm="/assets/home/film-hq/hero-mob.webm?v=hq" data-mob-mp4="/assets/home/film-hq/hero-mob.mp4?v=hq"></video>
   </div>
   <div class="hh-shade"></div>
   <div class="wrap">
     <div class="hh-copy">
       <span class="kick">Education. Strategy. Execution.</span>
       <h1 id="hh-h"><span>Build a Business.</span><span>Buy Real Estate.</span><span class="g">Build Wealth.</span></h1>
-      <p class="sub">Live virtual real estate investing mentorship, done-for-you business development, and personal development training designed to help you turn ambition into action.</p>
+      <p class="sub">Live virtual real estate investing mentorship, business strategy and done-for-you systems, and personal development and leadership training, designed to help you turn ambition into action.</p>
       <div class="btns">
         <a class="btn btn-ch" href="#paths" data-ev="hero_explore">Explore Your Path <span class="ar" aria-hidden="true">&darr;</span></a>
-        <a class="btn btn-ghost" href="/mentorship/" data-ev="hero_mentorship">Real Estate Mentorship</a>
+        <a class="btn btn-ghost" href="/talk/" data-ev="hero_talk">Talk to Odis</a>
       </div>
       <div class="hh-cred"><img src="/assets/img/odis-cut.jpg" alt="" width="46" height="46"><div><b>Founded by Odis D. James III</b>Entrepreneur · Real estate investor<br>Licensed real estate broker (CA &amp; GA) · Seven-time published author</div></div>
     </div>
@@ -420,32 +493,37 @@ body{background:var(--ob)}
   <button class="hh-ctl" id="hh-ctl" type="button" aria-label="Pause background video" hidden><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
 </section>
 <div class="pwb"><div class="wrap">
-<nav class="pw" id="paths" aria-label="Choose your path">
+<div class="dv-h rv"><h2 id="paths-h">Three divisions. One company.</h2><p>Start with the part of your life or business you want to build first. There's no required order.</p></div>
+<nav class="pw" id="paths" aria-labelledby="paths-h">
         <a class="pc rv" style="--i:0" href="/real-estate-investing/" data-ev="path_real_estate">
+          <span class="ph"><img src="/assets/img/s40.jpg" alt="" width="1200" height="800" loading="lazy"></span>
           <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-8h6v8"/></svg>
-          <div class="tx"><span class="n">01 · FLAGSHIP</span><h3>Real Estate Investing</h3><p>Learn to evaluate deals, acquire assets and build your portfolio.</p></div>
+          <div class="tx"><span class="n">01 · FLAGSHIP</span><h3>Real Estate Investing</h3><p>Acquisition, financial analysis, mentorship and portfolio development.</p></div>
           <span class="go"><span class="l">Explore Real Estate</span> <span aria-hidden="true">&rarr;</span></span></a>
         <a class="pc rv" style="--i:1" href="/entrepreneurship/" data-ev="path_entrepreneurship">
+          <span class="ph"><img src="/assets/atlanta/atl-1726.jpg" alt="" width="1200" height="900" loading="lazy"></span>
           <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="22" height="16" rx="2"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path d="M5 17h22"/><path d="M14 17v3h4v-3"/></svg>
-          <div class="tx"><span class="n">02</span><h3>Entrepreneurship</h3><p>Strategize, launch, systemize and grow your business.</p></div>
+          <div class="tx"><span class="n">02 · BUSINESS</span><h3>Entrepreneurship</h3><p>Business strategy, systems, automation and growth.</p></div>
           <span class="go"><span class="l">Explore Entrepreneurship</span> <span aria-hidden="true">&rarr;</span></span></a>
         <a class="pc pd rv" style="--i:2" href="/ascendu/" data-ev="path_personal_development">
+          <span class="ph"><img src="/assets/img/alfred-smith.jpg" alt="" width="800" height="1000" loading="lazy" style="object-position:50% 22%"></span>
           <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="9" r="4"/><path d="M8 27c0-5 3.6-9 8-9s8 4 8 9"/><path d="M23 6l2-2M25 10h3"/></svg>
-          <div class="tx"><span class="n">03</span><h3>Personal Development &amp; Leadership</h3><p>Strengthen your self-image, mindset and ability to execute.</p></div>
-          <span class="go"><span class="l">Explore Personal Development</span> <span aria-hidden="true">&rarr;</span></span></a>
+          <div class="tx"><span class="n">03 · LEADERSHIP</span><h3>Personal Development &amp; Leadership</h3><p>Self-image, decision-making and leadership development.</p></div>
+          <span class="go"><span class="l">Explore Leadership</span> <span aria-hidden="true">&rarr;</span></span></a>
       </nav>
 </div></div>
 
 <!-- 2. Founder credibility -->
-<section class="fs" aria-label="About the founder">
+<section class="fs" aria-label="Founder credentials">
   <div class="wrap fs-g">
-    <div class="fs-who rv"><img src="/assets/img/odis-cut.jpg" alt="Odis D. James III" width="76" height="76" loading="lazy"><div><b>Real-world experience, not just theory.</b><span>Odis D. James III, founder · Licensed real estate broker in California &amp; Georgia</span></div></div>
+    <div class="fs-who rv"><img src="/assets/img/odis-cut.jpg" alt="Odis D. James III" width="76" height="76" loading="lazy"><div><b>Real-world experience, not just theory.</b><span>Odis D. James III, Founder &amp; CEO</span></div></div>
     <div class="fs-st">
-      <div class="rv" style="--i:0"><b>$650M</b><span>Multifamily assets overseen</span></div>
-      <div class="rv" style="--i:1"><b>2,860</b><span>Apartment units managed</span></div>
-      <div class="rv" style="--i:2"><b>$1B+</b><span>Loans funded as a broker</span></div>
-      <div class="rv" style="--i:3"><b>7</b><span>Original published books</span></div>
+      <div class="rv" style="--i:0"><b>$650M</b><span>Multifamily commercial real estate experience</span></div>
+      <div class="rv" style="--i:1"><b>2,860</b><span>Multifamily units overseen</span></div>
+      <div class="rv" style="--i:2"><b>7</b><span>Original published books</span></div>
+      <div class="rv" style="--i:3"><b>25+ yrs</b><span>Real estate industry experience</span></div>
     </div>
+    <div class="fs-tags rv"><span>Licensed broker · CA &amp; GA</span><span>U.S. Navy veteran</span><span>Second-generation real estate professional</span></div>
     <p class="fs-fine">Figures reflect Odis D. James III's personal career, including assets and units overseen for the companies he worked for. They are not 4 Data Points Academy assets, revenue or student results.</p>
   </div>
 </section>
@@ -461,12 +539,13 @@ body{background:var(--ob)}
     </div>
     <div class="ph-g">
       <article class="rv" style="--i:0"><span class="k">01 · EDUCATION</span><h3>We teach you.</h3><p>Learn the frameworks from someone who has used them.</p>
-        <ul><li>Live mentorship classes, Tuesday to Thursday<small>Real Estate Investing Mentorship</small></li><li>Courses at your own pace<small>Multifamily Workshop On Demand, Entrepreneur Course</small></li><li>Books, free guides and the 4DPA app</li></ul></article>
-      <article class="rv" style="--i:1"><span class="k">02 · STRATEGY</span><h3>We plan with you.</h3><p>Apply it to your situation, your deals and your business.</p>
+        <ul><li>Live virtual mentorship classes, Tuesday to Thursday<small>Real Estate Investing Mentorship · join from home</small></li><li>Courses at your own pace<small>Multifamily Workshop On Demand, Entrepreneur Course</small></li><li>Books, free guides and the 4DPA app</li></ul></article>
+      <article class="rv" style="--i:1"><span class="k">02 · STRATEGY</span><h3>We strategize with you.</h3><p>Apply it to your situation, your deals and your business.</p>
         <ul><li>Hands-on help and deal reviews on your own deals<small>One-on-One Mentorship</small></li><li>Business intake, strategy and a 90-day plan<small>Empire, Jumpstart Business Premier</small></li><li>The Self-Image Workshop<small>AscendU</small></li></ul></article>
-      <article class="rv" style="--i:2"><span class="k">03 · EXECUTION</span><h3>We build it with you.</h3><p>Done-for-you work so the plan actually gets implemented.</p>
-        <ul><li>Website, CRM, booking, payments and automation, built for you<small>Empire</small></li><li>Land trust documents and trustee LLC formation<small>Document preparation, not legal services</small></li><li>Investor and business financing referrals</li></ul></article>
+      <article class="rv" style="--i:2"><span class="k">03 · EXECUTION</span><h3>We help you execute.</h3><p>Support while you act, and done-for-you work where you need it built.</p>
+        <ul><li>Mentorship support while you execute your own deals<small>One-on-One Mentorship, Jumpstart Business Premier</small></li><li>Website, CRM, booking, payments and automation, built for you<small>Empire</small></li><li>Land trust documents and trustee LLC formation<small>Document preparation, not legal services</small></li><li>Investor and business financing referrals</li></ul></article>
     </div>
+    <p class="ph-note rv">Mentorship teaches you and supports you as you execute. Empire builds the business infrastructure for you.</p>
   </div>
 </section>
 
@@ -480,16 +559,24 @@ body{background:var(--ob)}
         <p style="margin-top:22px"><a class="tlink" href="/real-estate-investing/" data-ev="re_explore">Explore Real Estate <span aria-hidden="true">&rarr;</span></a></p></div>
       <figure class="pl-img rv" style="--i:1"><img src="/assets/mentorship/cur-rehab.jpg" alt="A property mid-renovation" width="1200" height="675" loading="lazy"><figcaption>Real Estate Investing Mentorship</figcaption></figure>
     </div>
+    <p class="dp4-cap rv">The framework behind every deal we teach</p>
+    <div class="dp4 rv" aria-label="The 4 Data Points">
+      <div><span class="n" aria-hidden="true">01</span><b>Cost to Buy</b><span>The acquisition cost.</span></div>
+      <div><span class="n" aria-hidden="true">02</span><b>Cost to Rehab</b><span>The renovation expenses.</span></div>
+      <div><span class="n" aria-hidden="true">03</span><b>After-Repair Value</b><span>What the property is worth when it's done.</span></div>
+      <div><span class="n" aria-hidden="true">04</span><b>Income Potential</b><span>Its revenue-generating capacity.</span></div>
+    </div>
     <div class="tiers4">
       <article class="t4 rv" style="--i:0"><span class="lv">Learn</span><h3>Group Curriculum</h3><div class="pr">$5,999<small>One-time tuition</small></div>
-        <p>The full residential and multifamily curriculum, live classes Tuesday to Thursday (recorded), the 4DPA app, the student portal and group projects.</p>
+        <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Live virtual classes, Tuesday to Thursday (recorded)</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Residential and multifamily curriculum</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Access with no end date</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>The 4DPA app, student portal and group projects</li></ul>
         <a class="tlink" href="/mentorship/#tier-group" data-ev="re_group">See Group Curriculum <span aria-hidden="true">&rarr;</span></a></article>
       <article class="t4 rv" style="--i:1"><span class="lv">Execute</span><h3>One-on-One Mentorship</h3><div class="pr">$12,999<small>One-time tuition</small></div>
-        <p>Everything in Group, plus hands-on help on your own deals, deal reviews, a land trust document package and priority access to Odis.</p>
+        <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Everything in Group Curriculum</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Individual mentorship and priority access to Odis</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Personalized deal reviews on your own deals</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>A land trust document package</li></ul>
         <a class="tlink" href="/mentorship/#tier-1on1" data-ev="re_1on1">See One-on-One <span aria-hidden="true">&rarr;</span></a></article>
-      <article class="t4 js rv" style="--i:2"><span class="lv">Build · Real Estate + Entrepreneurship</span><h3>Jumpstart Business Premier</h3><div class="pr">$15,999<small>One-time tuition, plus $97/month for Empire Cornerstone once your build is live</small></div>
+      <article class="t4 js rv" style="--i:2"><span class="lv">Build</span><h3>Jumpstart Business Premier</h3><div class="pr">$15,999<small>One-time tuition</small></div>
         <div class="badge2"><span>Investing mentorship</span><span>+ Empire</span></div>
-        <p>Build your investing knowledge and your business infrastructure together. Jumpstart combines real estate investing mentorship with Empire, our business strategy and done-for-you systems program. We work with you to strategize your business and build out the back-end systems it needs to operate.</p>
+        <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Everything in One-on-One Mentorship</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Business strategy and a 90-day plan</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>An Empire Cornerstone systems build-out</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>A year of business consulting</li></ul>
+        <p class="fee">Optional after your build: $97/month to keep your Empire Cornerstone systems running. Keeping it is your choice.</p>
         <a class="tlink" href="/mentorship/#tier-jumpstart" data-ev="re_jumpstart">Explore Jumpstart Business Premier <span aria-hidden="true">&rarr;</span></a></article>
     </div>
     <p class="tier-fine rv">Mentorship is education. We don't find properties for you or promise any acquisition, return or income. All sales are final; see our <a href="/refund-policy/">Refund Policy</a>.</p>
@@ -507,8 +594,8 @@ body{background:var(--ob)}
   <div class="wrap">
     <div class="pl-top">
       <div class="rv"><span class="kick">02 · Entrepreneurship</span>
-        <h2 class="h2" id="en-h">Strategy and implementation, under one roof.</h2></div>
-      <p class="lede rv" style="--i:1">Most programs hand you a plan and leave the building to you. Empire, our business strategy and done-for-you systems program, does both: we work through the strategy with you, then build and connect the systems your business runs on.</p>
+        <h2 class="h2" id="en-h" style="max-width:22ch">We strategize your business with you. Then we build the systems for you.</h2></div>
+      <p class="lede rv" style="--i:1">Most programs hand you a plan and leave the building to you. Empire by 4 Data Points Academy does both: we work through the strategy with you, then build and connect the systems your business runs on.</p>
     </div>
     <div class="em-g">
       <article class="em-c rv" style="--i:0"><span class="k">STRATEGY · WE PLAN IT WITH YOU</span><h3>Know what to build, and why.</h3><p>Start with a business intake and a clear plan before anything is built.</p>
@@ -516,12 +603,25 @@ body{background:var(--ob)}
       <article class="em-c rv" style="--i:1"><span class="k">EXECUTION · WE BUILD IT FOR YOU</span><h3>A command center, not just a website.</h3><p>Built, connected and ready for your business. Cornerstone, Foundation and Builder packages.</p>
         <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Website on your domain and branded email</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>CRM, booking, reminders and missed-call text-back</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Invoices, online payments, lead replies and review requests</li></ul></article>
       <div class="em-shot rv">
-        <img src="/assets/empire/proof/checkout.jpg" alt="A checkout page built and connected by the Empire team" width="1280" height="860" loading="lazy">
-        <div><blockquote>“A website is useless without the systems, workflows and automations to support it. A business needs a command center. A website is just a piece of it.”</blockquote><cite>Odis D. James III, founder</cite></div>
+        <img src="/assets/home/sys-website.jpg" alt="The Empire page at 4datapoints.com shown on a laptop and a phone" width="1280" height="860" loading="lazy">
+        <div><blockquote>“A website is useless without the systems, workflows and automations to support it. A business needs a command center. A website is just a piece of it.”</blockquote><cite>Odis D. James III, Founder &amp; CEO</cite></div>
+      </div>
+    </div>
+    <div class="sys">
+      <div class="sys-h rv"><h3>Our own business runs on these systems.</h3><p>Live pages from 4 Data Points Academy's own operation, built on the same platform we use for Empire clients. Every lead, booking and purchase lands in our CRM and starts an automated workflow.</p></div>
+      <div class="sys-g">
+        <figure class="rv" style="--i:0"><img src="/assets/home/sys-assessment.jpg" alt="The 4DPA free business review page" width="1280" height="860" loading="lazy"><figcaption><span class="tag">CRM intake · lead routing</span><b>4datapoints.com/empire/assessment</b><span>The free business review form, saved straight into our CRM with tags and a team alert.</span></figcaption></figure>
+        <figure class="rv" style="--i:1"><img src="/assets/home/sys-talk.jpg" alt="The 4DPA Talk to Odis scheduling page" width="1280" height="860" loading="lazy"><figcaption><span class="tag">Calendar · scheduling</span><b>4datapoints.com/talk</b><span>Visitors pick a topic; free calls and paid consultations route to the right calendar.</span></figcaption></figure>
+        <figure class="rv" style="--i:2"><img src="/assets/home/sys-checkout.jpg" alt="The Atlanta Day Pass checkout page" width="1280" height="860" loading="lazy"><figcaption><span class="tag">Payments · automation</span><b>Atlanta Day Pass checkout</b><span>Tickets sold online with confirmation, tagging and follow-up after every purchase.</span></figcaption></figure>
+      </div>
+      <p class="sys-note">Screenshots of public pages only. We never show customer records, messages or payment data. Client case studies will be added as clients give permission.</p>
+      <div class="fp">
+        <div class="rv"><span class="k">FREE</span><h4>Business review</h4><p>A short questionnaire about how your business runs today. Odis reviews it and replies personally with where you're stuck.</p><p style="margin-top:12px"><a class="tlink" href="/empire/assessment/" data-ev="en_free_review">Start the free review <span aria-hidden="true">&rarr;</span></a></p></div>
+        <div class="rv" style="--i:1"><span class="k">PAID</span><h4>Strategy session with Odis</h4><p>One-on-one advice on your specific business or real estate plan. $500 · 60 minutes, paid when you book.</p><p style="margin-top:12px"><a class="tlink" href="/talk/" data-ev="en_strategy">Book a strategy session <span aria-hidden="true">&rarr;</span></a></p></div>
       </div>
     </div>
     <div class="em-cta rv">
-      <a class="btn btn-ch" href="/empire/assessment/" data-ev="en_assessment">Get a Free Business Assessment <span class="ar" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ch" href="/empire/" data-ev="en_empire">See Empire Packages <span class="ar" aria-hidden="true">&rarr;</span></a>
       <a class="btn btn-ghost" href="/entrepreneurship/" data-ev="en_explore">Explore Entrepreneurship</a>
     </div>
     <div class="mini" style="margin-top:36px">
@@ -533,20 +633,22 @@ body{background:var(--ob)}
   </div>
 </section>
 
-<!-- 6. Personal development -->
+<!-- 6. Personal development & leadership -->
 <section class="s pd-s" id="personal-development" aria-labelledby="pd-h">
   <div class="wrap pd-g">
-    <figure class="pd-ph rv"><img src="/assets/img/alfred-smith.jpg" alt="Dr. Alfred E. Smith" width="800" height="1000" loading="lazy"><figcaption><b>Dr. Alfred E. Smith</b>Leads the Self-Image Workshop through AscendU</figcaption></figure>
+    <figure class="pd-ph rv"><img src="/assets/img/alfred-smith.jpg" alt="Dr. Alfred E. Smith" width="800" height="1000" loading="lazy"><figcaption><b>Dr. Alfred E. Smith</b>Head of AscendU · Creator of The Self-Image Method<br>PhD in Organizational Leadership and Management · 35 years of leadership in ministry</figcaption></figure>
     <div>
-      <span class="kick rv">03 · Personal Development &amp; Leadership</span>
-      <h2 class="h2 rv" id="pd-h">Change your image. Change your income.</h2>
-      <p class="lede rv" style="color:#CDBFC2">The way you see yourself shapes the deals you go after, the prices you charge and the risks you take. Strengthen your self-image, mindset and leadership so you can act on what you know.</p>
+      <span class="kick rv">03 · Personal Development &amp; Leadership · AscendU</span>
+      <h2 class="h2 rv" id="pd-h" style="max-width:20ch">Become the person capable of building the life you want.</h2>
+      <p class="lede rv" style="color:#CDBFC2">The way you see yourself shapes the deals you go after, the prices you charge, the risks you take and how you lead. AscendU, our personal development division, helps you strengthen the person behind the plan.</p>
+      <div class="pd-focus rv" aria-label="Focus areas"><span>Self-image mastery</span><span>Personal development</span><span>Leadership development</span><span>Entrepreneurial mindset</span></div>
+      <p class="pd-wl rv">Start here: Change Your Image. Change Your Income.</p>
       <ul class="pd-list">
-        <li class="rv" style="--i:0"><a href="/ascendu/" data-ev="pd_workshop"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3.1-7 7-7s7 3 7 7"/></svg></span><div><b>The Self-Image Workshop</b><span>AscendU · One hour to see how your self-image is holding you back, and what to do about it</span></div><em aria-hidden="true">&rarr;</em></a></li>
-        <li class="rv" style="--i:1"><a href="/books/" data-ev="pd_glory"><img src="/assets/books/covers/glory-300.jpg" alt="" width="46" height="64" loading="lazy"><div><b>One Decision From Glory</b><span>Faith, business and the decisions that change a life</span></div><em aria-hidden="true">&rarr;</em></a></li>
-        <li class="rv" style="--i:2"><a href="/books/" data-ev="pd_ng"><img src="/assets/books/covers/ng-300.jpg" alt="" width="46" height="64" loading="lazy"><div><b>No Guardrails</b><span>The 8 areas every business owner must lead</span></div><em aria-hidden="true">&rarr;</em></a></li>
+        <li class="rv" style="--i:0"><a href="/ascendu/#programs" data-ev="pd_workshop"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3.1-7 7-7s7 3 7 7"/></svg></span><div><b>The Self-Image Workshop</b><span>Live online, about one hour: how your self-image is holding you back, and what to do about it</span></div><em aria-hidden="true">&rarr;</em></a></li>
+        <li class="rv" style="--i:1"><a href="/ascendu/#programs" data-ev="pd_intensive"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 16l4-5 3 3 5-7"/></svg></span><div><b>The Self-Image Intensive</b><span>Two weeks of structure and repetition so the change holds</span></div><em aria-hidden="true">&rarr;</em></a></li>
+        <li class="rv" style="--i:2"><a href="/books/" data-ev="pd_glory"><img src="/assets/books/covers/glory-300.jpg" alt="" width="46" height="64" loading="lazy"><div><b>One Decision From Glory</b><span>Faith, business and the decisions that change a life</span></div><em aria-hidden="true">&rarr;</em></a></li>
       </ul>
-      <p style="margin-top:28px" class="rv"><a class="btn btn-bu" href="/ascendu/" data-ev="pd_explore">Explore Personal Development <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+      <p style="margin-top:var(--cta-gap)" class="rv"><a class="btn btn-bu" href="/ascendu/" data-ev="pd_explore">Explore AscendU <span class="ar" aria-hidden="true">&rarr;</span></a></p>
     </div>
   </div>
 </section>
@@ -556,52 +658,42 @@ body{background:var(--ob)}
   <div class="wrap">
     <div class="s-h c rv"><span class="eyb">Student &amp; client stories</span><h2 class="h2" id="st-h">In their own words.</h2></div>
     <div class="st-g">
-      <article class="sc rv" style="--i:0"><div class="im"><img src="/assets/img/t-johnny-jackson.jpg" alt="Johnny Jackson" loading="lazy"><span>Real estate</span></div><div class="tx"><q>His program will have you confident in your abilities to execute real estate deals.</q><div><b>Johnny Jackson</b><small>One-on-One student · three years</small></div></div></article>
-      <article class="sc rv" style="--i:1"><div class="im"><img src="/assets/img/t-brandon-hines.jpg" alt="Brandon Hines" loading="lazy"><span>Real estate</span></div><div class="tx"><q>Fast forward a couple years. I’m a landlord. I own multiple properties.</q><div><b>Brandon Hines</b><small>Mentorship student</small></div></div></article>
-      <article class="sc rv" style="--i:2"><div class="im"><img src="/assets/img/t-willard-marie-medellin.jpg" alt="Willard and Marie" loading="lazy"><span class="e">Entrepreneurship</span></div><div class="tx"><q>Coming to this retreat, I realized it’s a whole lot more than just real estate. I no longer see the tunnel. I just see the light.</q><div><b>Willard &amp; Marie</b><small>Business owners · VentureU Medellín</small></div></div></article>
-      <article class="sc rv" style="--i:3"><div class="im"><img src="/assets/img/t-alvin-jackson-medellin.jpg" alt="Alvin Jackson" loading="lazy"><span class="e">Entrepreneurship</span></div><div class="tx"><q>On the promise, way over delivered.</q><div><b>Alvin Jackson</b><small>VentureU Medellín</small></div></div></article>
+      <article class="sc rv" style="--i:0"><div class="im"><img src="/assets/img/t-johnny-jackson.jpg" alt="Johnny Jackson" loading="lazy"><button class="play" type="button" data-video="/assets/video/johnny-jackson.mp4" aria-label="Play Johnny Jackson's video testimonial"><i><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></i><small>Video</small></button><span>Real estate mentorship</span></div><div class="tx"><q>His program will have you confident in your abilities to execute real estate deals.</q><div><b>Johnny Jackson</b><small>One-on-One student · three years</small></div></div></article>
+      <article class="sc rv" style="--i:1"><div class="im"><img src="/assets/img/t-brandon-hines.jpg" alt="Brandon Hines" loading="lazy"><button class="play" type="button" data-video="/assets/video/brandon-hines.mp4" aria-label="Play Brandon Hines's video testimonial"><i><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></i><small>Video</small></button><span>Real estate mentorship</span></div><div class="tx"><q>Fast forward a couple years. I’m a landlord. I own multiple properties.</q><div><b>Brandon Hines</b><small>Mentorship student</small></div></div></article>
+      <article class="sc rv" style="--i:2"><div class="im"><img src="/assets/img/t-willard-marie-medellin.jpg" alt="Willard and Marie" loading="lazy"><span class="e">VentureU retreat</span></div><div class="tx"><q>Coming to this retreat, I realized it’s a whole lot more than just real estate. I no longer see the tunnel. I just see the light.</q><div><b>Willard &amp; Marie</b><small>Business owners · VentureU Medellín</small></div></div></article>
+      <article class="sc rv" style="--i:3"><div class="im"><img src="/assets/img/t-alvin-jackson-medellin.jpg" alt="Alvin Jackson" loading="lazy"><span class="e">VentureU retreat</span></div><div class="tx"><q>On the promise, way over delivered.</q><div><b>Alvin Jackson</b><small>VentureU Medellín</small></div></div></article>
     </div>
-    <p class="st-fine rv">Individual experiences, not typical results or a guarantee. <a href="/mentorship/#stories">Watch more student stories</a>.</p>
+    <p class="st-fine rv">Each story is labeled with the program or event the person took part in. Individual experiences, not typical results or a guarantee. <a href="/mentorship/#stories">Watch more student stories</a>.</p>
   </div>
 </section>
 
 <!-- 8. Live experiences -->
 <section class="s dark" id="events" aria-labelledby="ev-h">
   <div class="wrap">
-    <div class="s-h rv"><span class="kick">Live experiences</span><h2 class="h2" id="ev-h">Learn in the room. Build with the people in it.</h2></div>
+    <div class="s-h rv"><span class="kick">Upcoming experiences</span><h2 class="h2" id="ev-h">Learn in the room. Build with the people in it.</h2><p class="lede">Mentorship classes are live and online. These are optional in-person workshops and retreats.</p></div>
     <div class="ev-g">
       <a class="ev rv" style="--i:0" href="/atlanta/" data-ev="ev_atlanta"><img src="/assets/atlanta/atl-3160.jpg" alt="Attendees working at tables during a 4DPA workshop in Atlanta" width="1400" height="1050" loading="lazy">
-        <div class="tx"><span class="dt">Feb 19–21, 2027 · Atlanta</span><h3>Atlanta Real Estate &amp; Entrepreneur Weekend</h3><p>A Friday investor meet and greet, then two days of hands-on training.</p><div class="chips"><span>Day 1 · Real estate</span><span>Day 2 · Entrepreneurship</span></div><span class="go">See the weekend &rarr;</span></div></a>
+        <div class="tx"><span class="dt">Feb 19–21, 2027 · Atlanta, Georgia</span><h3>Atlanta Real Estate &amp; Entrepreneur Weekend</h3><p>Our 5th Atlanta workshop: a Friday investor meet and greet, then two days of hands-on training. An optional in-person event, separate from mentorship classes.</p><div class="chips"><span>Day 1 · Real estate</span><span>Day 2 · Entrepreneurship</span></div><span class="go">See the weekend &rarr;</span></div></a>
       <a class="ev rv" style="--i:1" href="/ventureu/" data-ev="ev_ventureu"><img src="/assets/home/medellin.jpg" alt="Odis D. James III with attendees at the VentureU retreat in Medellín" width="1600" height="900" loading="lazy">
-        <div class="tx"><span class="dt">April 7–11, 2027 · Medellín, Colombia</span><h3>VentureU International Business Retreat</h3><p>Five days of hands-on business building, limited to 50 attendees. All sessions in English.</p><div class="chips"><span>Entrepreneurship</span><span>Networking</span></div><span class="go">See VentureU &rarr;</span></div></a>
+        <div class="tx"><span class="dt">April 7–11, 2027 · Medellín, Colombia</span><h3>VentureU International Business Retreat</h3><p>Five days of hands-on business building, limited to 50 attendees. All sessions in English. Recommended travel April 6–12.</p><div class="chips"><span>Entrepreneurship</span><span>Networking</span></div><span class="go">See VentureU &rarr;</span></div></a>
     </div>
-    <p style="margin-top:20px" class="rv"><a class="tlink" href="/events/">All workshops &amp; events <span aria-hidden="true">&rarr;</span></a></p>
+    <p style="margin-top:var(--cta-gap)" class="rv"><a class="tlink" href="/events/">All workshops &amp; events <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
 <!-- 9. Free resources + app -->
 <section class="s light ivory2" id="free" aria-labelledby="rs-h">
   <div class="wrap">
-    <div class="s-h rv"><span class="eyb">Free resources</span><h2 class="h2" id="rs-h">Start free, wherever you're starting.</h2></div>
+    <div class="s-h rv"><span class="eyb">Books · Guides · Courses · The 4DPA App</span><h2 class="h2" id="rs-h">Start free, wherever you're starting.</h2></div>
     <div class="rs-g">
       <article class="rs rv" style="--i:0"><div class="cv"><img src="/assets/books/covers/g-guide-cover-480.jpg" alt="The 4 Data Points guide cover" loading="lazy"></div><span class="k">Real estate</span><h3>The 4 Data Points Guide</h3><p>Know if a deal is worth it before you spend a dollar: the four questions Odis asks about every property.</p><div class="sp"></div><button class="btn btn-ink" type="button" id="guide-btn" aria-expanded="false" aria-controls="guide-pop" data-ev="rs_guide">Get the Free Investing Guide</button></article>
       <article class="rs rv" style="--i:1"><div class="cv"><img src="/assets/books/covers/g-blueprint-480.jpg" alt="The Business Blueprint cover" loading="lazy"></div><span class="k">Entrepreneurship</span><h3>The Business Blueprint</h3><p>The 8 areas every business owner must master before you file, fund or form.</p><div class="sp"></div><a class="btn btn-ink" href="/blueprint/" data-ev="rs_blueprint">Get the Free Business Blueprint</a></article>
-      <article class="rs pd rv" style="--i:2"><div class="cv"><span class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3.1-7 7-7s7 3 7 7"/></svg></span></div><span class="k">Personal development</span><h3>The Self-Image Workshop</h3><p>In one hour, see how your self-image shapes your decisions and income, and what to do about it.</p><div class="sp"></div><a class="btn btn-ink" href="/ascendu/" data-ev="rs_workshop">See the Workshop</a></article>
+      <article class="rs pd rv" style="--i:2"><div class="cv"><span class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3.1-7 7-7s7 3 7 7"/></svg></span></div><span class="k">Personal development &amp; leadership</span><h3>The Self-Image Workshop</h3><p>In one hour, see how your self-image shapes your decisions and income, and what to do about it.</p><div class="sp"></div><a class="btn btn-ink" href="/ascendu/" data-ev="rs_workshop">See the Workshop</a></article>
     </div>
     <div class="guide-pop" id="guide-pop"><div class="form-slot" data-short="1" data-interest="4 Data Points guide" data-next="/guides/thanks/" data-heading="Email me the free guide" data-button="Send Me the Guide"></div></div>
-    <div class="app-b rv"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>The free 4 Data Points Academy app</b><span>Starter courses, deal analyzers and a free copy of Starting From Zero. More free guides are in <a href="/books/" style="color:#fff">Books &amp; Guides</a>.</span></div><a class="btn btn-ch" href="https://forms.4datapoints.com/app" data-ev="rs_app">Get the Free App</a></div>
-  </div>
-</section>
-
-<!-- 10. Founder + books -->
-<section class="s" id="founder" aria-labelledby="fd-h">
-  <div class="wrap fd-g">
-    <figure class="fd-ph rv"><img src="/assets/mentorship/odis-navy.jpg" alt="Odis D. James III" width="700" height="1050" loading="lazy"></figure>
-    <div>
-      <span class="kick rv">Meet the founder</span>
-      <h2 class="h2 rv" id="fd-h">He grew up in the room where deals get made.</h2>
-      <p class="b rv">Odis D. James III went to real estate investment meetings with his father as a child. After serving in the U.S. Navy, he started as a leasing consultant in 2001, earned his license in 2002 and worked up to the corporate level of the multifamily industry. Along the way he ran a mortgage brokerage, built a national notary signing agent company and built a seven-figure company that started with $585.</p>
-      <p class="b rv">He started 4 Data Points Academy because too many people were being taught by people who had never done it. Today he teaches real estate investing, entrepreneurship and personal development, and has written seven books on all three.</p>
+    <div class="app-b rv"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>The free 4 Data Points Academy app</b><span>Starter courses, deal analyzers and a free copy of Starting From Zero.</span></div><div class="stores"><a href="https://apps.apple.com/app/id6797618313" rel="noopener" data-ev="rs_app_ios">App Store</a><a href="https://play.google.com/store/apps/details?id=com.fourdatapointsacademy.platform" rel="noopener" data-ev="rs_app_android">Google Play</a></div></div>
+    <div class="shelf">
+      <div class="rv"><span class="eyb">The library</span><h3 style="margin-top:12px">Seven original books on investing, business and leadership.</h3><p>Field manuals for residential and multifamily investors, plus books on entrepreneurship, faith and decision-making. Free guides for each division are in <a href="/books/">Books &amp; Guides</a>.</p><p style="margin-top:14px"><a class="tlink" href="/books/" data-ev="rs_library">Browse Books &amp; Guides <span aria-hidden="true">&rarr;</span></a></p></div>
       <div class="bk rv" aria-label="Books by Odis D. James III">
         <a href="/books/"><img src="/assets/books/covers/res-300.jpg" alt="The Real Estate Investor's Field Manual, Residential" loading="lazy"></a>
         <a href="/books/"><img src="/assets/books/covers/mf-300.jpg" alt="The Real Estate Investor's Field Manual, Multifamily Commercial" loading="lazy"></a>
@@ -611,7 +703,22 @@ body{background:var(--ob)}
         <a href="/books/"><img src="/assets/books/covers/sfz-300.jpg" alt="Starting From Zero" loading="lazy"></a>
         <a href="/books/"><img src="/assets/books/covers/teen-300.jpg" alt="The Real Estate Investor's Field Manual: Teen Edition" loading="lazy"></a>
       </div>
-      <div class="fd-cta rv"><a class="btn btn-ghost" href="/about/">Read Odis's Story</a><a class="btn btn-ghost" href="/books/">Browse the Library</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Meet the founder -->
+<section class="s" id="founder" aria-labelledby="fd-h">
+  <div class="wrap fd-g">
+    <figure class="fd-ph rv"><img src="/assets/mentorship/odis-navy.jpg" alt="Odis D. James III, Founder and CEO of 4 Data Points Academy" width="700" height="1050" loading="lazy"></figure>
+    <div>
+      <span class="kick rv">Meet the Founder &amp; CEO</span>
+      <h2 class="h2 rv" id="fd-h">Built on experience. Driven by purpose.</h2>
+      <p class="fd-roles rv">Investor · Licensed broker · Entrepreneur · Author · Mentor</p>
+      <p class="b rv">Odis D. James III grew up going to real estate investment meetings with his father, Odis D. James Jr., who has been licensed since 1971. After serving in the U.S. Navy, he started as a leasing consultant in 2001, earned his license in 2002 and rose to the corporate level of the multifamily industry, with roles at Greystar, Alliance Residential and Lennar. Along the way he spent about 13 years in mortgage brokerage and built a seven-figure company that started with $585.</p>
+      <p class="b rv">He started 4 Data Points Academy because too many people were being taught by people who had never done it. Today 4DPA runs three divisions, with AscendU led by Dr. Alfred E. Smith and Empire systems built by our build team.</p>
+      <ul class="fd-facts rv"><li>$650M in multifamily commercial real estate experience</li><li>2,860 multifamily units overseen</li><li>$1B+ in loans funded as a mortgage broker</li><li>Licensed broker in California and Georgia</li><li>Second-generation real estate professional</li><li>Seven original published books</li></ul>
+      <div class="fd-cta rv"><a class="btn btn-ghost" href="/about/">Read Odis's Story</a><a class="btn btn-ghost" href="/talk/">Talk to Odis</a></div>
     </div>
   </div>
 </section>
@@ -620,11 +727,11 @@ body{background:var(--ob)}
 <section class="s fin light" aria-labelledby="fin-h">
   <div class="wrap">
     <span class="eyb rv">Where do you want to start?</span>
-    <h2 class="h2 rv" id="fin-h" style="margin-inline:auto">Pick a path. We'll help you take the next step.</h2>
-    <nav class="pw" aria-label="Choose your path">
+    <h2 class="h2 rv" id="fin-h" style="margin-inline:auto">Choose a path, or schedule a call.</h2>
+    <nav class="pw" aria-label="Choose your path" style="margin-top:clamp(32px,2vw + 24px,48px)">
       <a class="pc rv" style="--i:0" href="/real-estate-investing/" data-ev="fin_real_estate"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-8h6v8"/></svg><div class="tx"><span class="n">01</span><h3>Real Estate Investing</h3><p>Mentorship, workshops, land trusts and financing referrals.</p></div><span class="go"><span class="l">Explore Real Estate</span> <span aria-hidden="true">&rarr;</span></span></a>
       <a class="pc rv" style="--i:1" href="/entrepreneurship/" data-ev="fin_entrepreneurship"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="22" height="16" rx="2"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path d="M5 17h22"/></svg><div class="tx"><span class="n">02</span><h3>Entrepreneurship</h3><p>Business strategy, done-for-you systems, courses and retreats.</p></div><span class="go"><span class="l">Explore Entrepreneurship</span> <span aria-hidden="true">&rarr;</span></span></a>
-      <a class="pc pd rv" style="--i:2" href="/ascendu/" data-ev="fin_personal_development"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="9" r="4"/><path d="M8 27c0-5 3.6-9 8-9s8 4 8 9"/></svg><div class="tx"><span class="n">03</span><h3>Personal Development</h3><p>Self-image, mindset and leadership training.</p></div><span class="go"><span class="l">Explore Personal Development</span> <span aria-hidden="true">&rarr;</span></span></a>
+      <a class="pc pd rv" style="--i:2" href="/ascendu/" data-ev="fin_personal_development"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="9" r="4"/><path d="M8 27c0-5 3.6-9 8-9s8 4 8 9"/></svg><div class="tx"><span class="n">03</span><h3>Personal Development &amp; Leadership</h3><p>Self-image, mindset and leadership training through AscendU.</p></div><span class="go"><span class="l">Explore Personal Development</span> <span aria-hidden="true">&rarr;</span></span></a>
     </nav>
     <p class="fin-t rv">Not sure? <a href="/talk/" data-ev="fin_talk">Book a free 30-minute call with Odis</a> or call or text <a href="tel:+17027108030">702-710-8030</a>.</p>
   </div>
@@ -636,7 +743,7 @@ body{background:var(--ob)}
     <div><a href="/" aria-label="4 Data Points Academy home"><img class="hf-logo" src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54" loading="lazy"></a>
       <p class="ad">A wealth-building education and business development company. We help aspiring and established investors and entrepreneurs develop themselves, build businesses and acquire real estate.</p>
       <p class="ad">4 Data Points Academy, Inc.<br>3225 McLeod Drive, Suite 100<br>Las Vegas, NV 89121<br><a href="tel:+17027108030">702-710-8030</a> · <a href="mailto:info@4datapoints.com">info@4datapoints.com</a></p><p class="hf-soc"><a href="https://www.facebook.com/4DataPointsAcademy" target="_blank" rel="noopener me" aria-label="4 Data Points Academy on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a><a href="https://www.instagram.com/datapointsofficial/" target="_blank" rel="noopener me" aria-label="4 Data Points Academy on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 3c-2.4 0-2.7 0-3.7.1-3.3.1-5.1 1.9-5.2 5.2C3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.3 1.9 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.7 3 14.4 3 12 3zm0 1.6c2.4 0 2.6 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1z"/></svg></a><a href="https://www.tiktok.com/@4datapoints" target="_blank" rel="noopener me" aria-label="4 Data Points Academy on TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M16.6 3h-3v12.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 1 0 4.8 5.6V9a7.2 7.2 0 0 0 4.2 1.3V7.3A4.2 4.2 0 0 1 16.6 3z"/></svg></a><a href="https://www.linkedin.com/company/4datapoints/" target="_blank" rel="noopener me" aria-label="4 Data Points Academy on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6.9 8.8H3.8V20h3.1V8.8zM5.3 3.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13.6c0-3-.7-5.1-4.1-5.1-1.6 0-2.7.9-3.2 1.7V8.8H10V20h3.1v-5.5c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.2v-6.4z"/></svg></a><a href="https://www.youtube.com/@4DataPoints" target="_blank" rel="noopener me" aria-label="4 Data Points Academy on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></p></div>
-    <div><h4>Real Estate</h4><ul><li><a href="/mentorship/">Investing Mentorship</a></li><li><a href="/mentorship/#tier-jumpstart">Jumpstart Business Premier</a></li><li><a href="/multifamily/">Multifamily Workshop</a></li><li><a href="/land-trust/">Land Trusts</a></li><li><a href="/trustee-llc/">Trustee LLC</a></li><li><a href="/financing/">Investor Financing</a></li></ul></div><div><h4>Entrepreneurship</h4><ul><li><a href="/entrepreneurship/">Entrepreneurship Overview</a></li><li><a href="/empire/">Empire</a></li><li><a href="/empire/assessment/">Free Business Assessment</a></li><li><a href="/entrepreneurship/#foundations">Entrepreneur Foundations</a></li><li><a href="/ventureu/">VentureU Retreat</a></li><li><a href="/financing/">Business Financing</a></li></ul></div><div><h4>Grow</h4><ul><li><a href="/ascendu/">Self-Image Workshop</a></li><li><a href="/events/">Events</a></li><li><a href="/books/">Books &amp; Guides</a></li><li><a href="https://forms.4datapoints.com/app">The App</a></li><li><a href="https://blog.4datapoints.com/articles">Blog</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about/">About Odis</a></li><li><a href="/talk/">Talk to Odis</a></li><li><a href="/contact/">Contact</a></li><li><a href="/partner/">Referral Partners</a></li><li><a href="https://portal.4datapoints.com/">Student Portal</a></li></ul></div>
+    <div><h4>Real Estate</h4><ul><li><a href="/mentorship/">Investing Mentorship</a></li><li><a href="/mentorship/#tier-jumpstart">Jumpstart Business Premier</a></li><li><a href="/multifamily/">Multifamily Workshop</a></li><li><a href="/land-trust/">Land Trusts</a></li><li><a href="/trustee-llc/">Trustee LLC</a></li><li><a href="/financing/">Investor Financing</a></li></ul></div><div><h4>Entrepreneurship</h4><ul><li><a href="/entrepreneurship/">Entrepreneurship Overview</a></li><li><a href="/empire/">Empire</a></li><li><a href="/empire/assessment/">Free Business Assessment</a></li><li><a href="/entrepreneurship/#foundations">Entrepreneur Foundations</a></li><li><a href="/ventureu/">VentureU Retreat</a></li><li><a href="/financing/">Business Financing</a></li></ul></div><div><h4>Leadership &amp; Resources</h4><ul><li><a href="/ascendu/">AscendU · Self-Image Workshop</a></li><li><a href="/events/">Events</a></li><li><a href="/books/">Books &amp; Guides</a></li><li><a href="https://forms.4datapoints.com/app">The App</a></li><li><a href="https://blog.4datapoints.com/articles">Blog</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about/">About Odis</a></li><li><a href="/talk/">Talk to Odis</a></li><li><a href="/contact/">Contact</a></li><li><a href="/partner/">Referral Partners</a></li><li><a href="https://portal.4datapoints.com/">Student Portal</a></li></ul></div>
   </div>
   <p class="hf-disc">4 Data Points Academy provides education. Nothing on this site is investment, legal, tax or financial advice. Real estate investing and starting a business involve risk, including loss of money. Student results and examples shown are not typical and are not a promise or guarantee of income or results; your results depend on your effort, experience, market and decisions. Odis D. James III is a licensed real estate broker in California and Georgia; 4DPA programs are educational and do not create a broker-client relationship. Land trust and trustee LLC services are document preparation, not legal advice.<br><br>© 2026 4 Data Points Academy, Inc. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms of Service</a> · <a href="/sms-terms/">Text Messaging Terms</a> · <a href="/refund-policy/">Refund Policy</a></p>
 </div></footer>
@@ -690,6 +797,9 @@ body{background:var(--ob)}
 
   /* reveals */
   if('IntersectionObserver' in window&&!R){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(function(el){io.observe(el)})}else $$('.rv').forEach(function(el){el.classList.add('in')});
+
+  /* story videos: load only when played */
+  $$('.sc .play').forEach(function(b){b.addEventListener('click',function(){var im=b.parentNode,vd=document.createElement('video');vd.src=b.dataset.video;vd.controls=true;vd.playsInline=true;vd.setAttribute('aria-label',b.getAttribute('aria-label').replace('Play ',''));im.appendChild(vd);b.remove();vd.play().catch(function(){});vd.focus()})});
 
   /* guide form reveal (existing funnel: website-lead → /guides/thanks/) */
   var gb=$('#guide-btn'), gp=$('#guide-pop');

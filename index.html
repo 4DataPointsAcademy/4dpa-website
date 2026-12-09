@@ -473,8 +473,8 @@ body{background:var(--ob)}
   <div class="hh-media" aria-hidden="true">
     <picture><source media="(max-width:700px), (max-width:1024px) and (orientation:portrait)" srcset="/assets/home/film-hq/poster-mob.webp?v=hq" type="image/webp"><source srcset="/assets/home/film-hq/poster-desk.webp" type="image/webp"><img src="/assets/home/film-hq/poster-desk.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
     <video id="hh-vid" muted loop playsinline preload="none"
-      data-desk-webm="/assets/home/film-hq/hero-desk.webm?v=silver1" data-desk-mp4="/assets/home/film-hq/hero-desk.mp4?v=silver1"
-      data-mob-webm="/assets/home/film-hq/hero-mob.webm?v=hq" data-mob-mp4="/assets/home/film-hq/hero-mob.mp4?v=hq"></video>
+      data-desk-webm="/assets/home/film-hq/hero-desk.webm?v=yuv1" data-desk-mp4="/assets/home/film-hq/hero-desk.mp4?v=silver1"
+      data-mob-webm="/assets/home/film-hq/hero-mob.webm?v=yuv1" data-mob-mp4="/assets/home/film-hq/hero-mob.mp4?v=hq"></video>
   </div>
   <div class="hh-shade"></div>
   <div class="wrap">
@@ -785,11 +785,17 @@ body{background:var(--ob)}
   var userPaused=false;
   if(v&&!R&&!SAVE){addEventListener('load',function(){
       var mob=matchMedia('(max-width:700px), (max-width:1024px) and (orientation:portrait)').matches, k=mob?'mob':'desk';
-      var webm=v.canPlayType('video/webm; codecs="vp9"');
+      var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      var webm=!ios&&v.canPlayType('video/webm; codecs="vp09.00.10.08"')==='probably';
+      var started=false;
+      function toMp4(){if(started||v.src.indexOf('.mp4')>0)return;v.src=v.dataset[k+'Mp4'];go()}
+      function showPlay(){ctl.hidden=false;ctl.setAttribute('aria-label','Play background video');ctl.innerHTML=PLAY;userPaused=true}
+      function go(){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError')showPlay()})}
       v.src=webm?v.dataset[k+'Webm']:v.dataset[k+'Mp4'];
-      v.addEventListener('error',function(){if(webm&&v.src.indexOf('.webm')>0){v.src=v.dataset[k+'Mp4'];v.play().catch(function(){})}},{once:true});
-      v.addEventListener('playing',function(){v.classList.add('on');ctl.hidden=false},{once:true});
-      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      v.addEventListener('error',toMp4);
+      v.addEventListener('playing',function(){started=true;userPaused=false;v.classList.add('on');ctl.hidden=false;ctl.setAttribute('aria-label','Pause background video');ctl.innerHTML=PAUSE},{once:true});
+      setTimeout(function(){if(!started&&!userPaused&&v.readyState<3)toMp4()},6000);
+      go();
     });
     ctl.addEventListener('click',function(){if(v.paused){userPaused=false;v.play();ctl.setAttribute('aria-label','Pause background video');ctl.innerHTML=PAUSE}else{userPaused=true;v.pause();ctl.setAttribute('aria-label','Play background video');ctl.innerHTML=PLAY}});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(!v.src)return;if(e.isIntersecting){if(!userPaused)v.play().catch(function(){})}else v.pause()})}).observe(v)}

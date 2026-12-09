@@ -1,58 +1,317 @@
 {
   "_note": "Master Navigation Registry for 4datapoints.com. Edit labels and links here, then run: python3 tools/hq_build.py. Do not hand-edit the header/footer inside pages.",
-  "cta": {"label": "Talk to Odis", "href": "/talk/"},
+  "cta": {
+    "label": "Talk to Odis",
+    "href": "/talk/"
+  },
   "menus": [
-    {"id": "re", "label": "Real Estate", "items": [
-      {"ov": true, "label": "Real Estate Investing", "sub": "Learn to evaluate deals, acquire assets and build a portfolio.", "href": "/real-estate-investing/", "mob": "Real Estate Investing"},
-      {"label": "Real Estate Investing Mentorship", "sub": "Group, One-on-One and Jumpstart Business Premier", "href": "/mentorship/", "mob": "Investing Mentorship"},
-      {"label": "Jumpstart Business Premier", "sub": "Mentorship plus Empire business strategy and systems", "href": "/mentorship/#tier-jumpstart"},
-      {"label": "Multifamily Workshop On Demand", "sub": "Apartment buildings with 5+ units, at your own pace", "href": "/multifamily/"},
-      {"label": "Land Trust Document Preparation", "sub": "Hold title privately, prepared per property", "href": "/land-trust/"},
-      {"label": "Trustee LLC Formation", "sub": "A company to serve as your land trust trustee", "href": "/trustee-llc/"},
-      {"label": "Investor Financing Referrals", "sub": "Business-purpose financing for investment property", "href": "/financing/"}
-    ]},
-    {"id": "en", "label": "Entrepreneurship", "items": [
-      {"ov": true, "label": "Entrepreneurship", "sub": "Strategize, launch, systemize and grow your business.", "href": "/entrepreneurship/", "mob": "Entrepreneurship Overview"},
-      {"label": "Business Strategy & Done-for-You Systems", "sub": "Empire: we plan it with you, then build it for you", "href": "/empire/", "mob": "Empire"},
-      {"label": "Free Business Assessment", "sub": "Find where your business is stuck", "href": "/empire/assessment/"},
-      {"label": "Entrepreneur Foundations Course", "sub": "Business foundations, step by step", "href": "/entrepreneurship/#foundations", "mob": "Entrepreneur Foundations"},
-      {"label": "Jumpstart Business Premier", "sub": "Real estate mentorship plus Empire", "href": "/mentorship/#tier-jumpstart"},
-      {"label": "VentureU Business Retreat", "sub": "Medellín, Colombia · April 7–11, 2027", "href": "/ventureu/"},
-      {"label": "Business Financing Referrals", "sub": "Capital for business purposes, reviewed by Odis", "href": "/financing/"}
-    ]},
-    {"id": "pd", "label": "Personal Development", "items": [
-      {"ov": true, "label": "Personal Development & Leadership", "sub": "Strengthen your self-image, mindset and ability to execute.", "href": "/ascendu/", "mob": "AscendU Overview"},
-      {"label": "Self-Image Workshop", "sub": "AscendU · Change Your Image, Change Your Income", "href": "/ascendu/#programs"},
-      {"label": "Books on Mindset & Leadership", "sub": "One Decision From Glory, No Guardrails and more", "href": "/books/"}
-    ]},
-    {"id": "ev", "label": "Events", "items": [
-      {"label": "Atlanta Weekend", "sub": "Feb 19–21, 2027 · Real estate & entrepreneurship", "href": "/atlanta/"},
-      {"label": "VentureU Business Retreat", "sub": "Medellín, Colombia · April 7–11, 2027", "href": "/ventureu/"},
-      {"label": "All Workshops & Events", "sub": "Past events and what's next", "href": "/events/"}
-    ]},
-    {"id": "rs", "label": "Resources", "items": [
-      {"label": "Books & Free Guides", "sub": "Seven books and free downloadable guides", "href": "/books/"},
-      {"label": "The Free 4DPA App", "sub": "Starter courses, deal analyzers and a free book", "href": "https://forms.4datapoints.com/app"},
-      {"label": "Blog", "sub": "Articles on investing and business", "href": "https://blog.4datapoints.com/articles"},
-      {"label": "Student Portal", "sub": "For enrolled students", "href": "https://portal.4datapoints.com/"}
-    ]},
-    {"id": "ab", "label": "About", "items": [
-      {"label": "About Odis D. James III", "sub": "Founder, licensed broker, seven-time author", "href": "/about/", "mob": "About Odis"},
-      {"label": "Talk to Odis", "sub": "A free 30-minute call", "href": "/talk/"},
-      {"label": "Referral Partners", "sub": "Earn by referring mentorship students", "href": "/partner/"},
-      {"label": "Contact", "sub": "702-710-8030 · info@4datapoints.com", "href": "/contact/"}
-    ]}
+    {
+      "id": "re",
+      "label": "Real Estate",
+      "items": [
+        {
+          "ov": true,
+          "label": "Real Estate Investing",
+          "sub": "Learn to evaluate deals, acquire assets and build a portfolio.",
+          "href": "/real-estate-investing/",
+          "mob": "Real Estate Investing"
+        },
+        {
+          "label": "Real Estate Investing Mentorship",
+          "sub": "Group, One-on-One and Jumpstart Business Premier",
+          "href": "/mentorship/",
+          "mob": "Investing Mentorship"
+        },
+        {
+          "label": "Jumpstart Business Premier",
+          "sub": "Mentorship plus Empire business strategy and systems",
+          "href": "/mentorship/#tier-jumpstart"
+        },
+        {
+          "label": "Multifamily Workshop On Demand",
+          "sub": "Apartment buildings with 5+ units, at your own pace",
+          "href": "/multifamily/"
+        },
+        {
+          "label": "Land Trust Document Preparation",
+          "sub": "Hold title privately, prepared per property",
+          "href": "/land-trust/"
+        },
+        {
+          "label": "Trustee LLC Formation",
+          "sub": "A company to serve as your land trust trustee",
+          "href": "/trustee-llc/"
+        },
+        {
+          "label": "Investor Financing Referrals",
+          "sub": "Business-purpose financing for investment property",
+          "href": "/financing/"
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "label": "Entrepreneurship",
+      "items": [
+        {
+          "ov": true,
+          "label": "Entrepreneurship",
+          "sub": "Strategize, launch, systemize and grow your business.",
+          "href": "/entrepreneurship/",
+          "mob": "Entrepreneurship Overview"
+        },
+        {
+          "label": "Business Strategy & Done-for-You Systems",
+          "sub": "Empire: we plan it with you, then build it for you",
+          "href": "/empire/",
+          "mob": "Empire"
+        },
+        {
+          "label": "Free Business Assessment",
+          "sub": "Find where your business is stuck",
+          "href": "/empire/assessment/"
+        },
+        {
+          "label": "Entrepreneur Foundations Course",
+          "sub": "Business foundations, step by step",
+          "href": "/entrepreneurship/#foundations",
+          "mob": "Entrepreneur Foundations"
+        },
+        {
+          "label": "Jumpstart Business Premier",
+          "sub": "Real estate mentorship plus Empire",
+          "href": "/mentorship/#tier-jumpstart"
+        },
+        {
+          "label": "VentureU Business Retreat",
+          "sub": "Medellín, Colombia · April 7–11, 2027",
+          "href": "/ventureu/"
+        },
+        {
+          "label": "Business Financing Referrals",
+          "sub": "Capital for business purposes, reviewed by Odis",
+          "href": "/financing/"
+        }
+      ]
+    },
+    {
+      "id": "pd",
+      "label": "Personal Development",
+      "items": [
+        {
+          "ov": true,
+          "label": "Personal Development & Leadership",
+          "sub": "Strengthen your self-image, mindset and ability to execute.",
+          "href": "/ascendu/",
+          "mob": "AscendU Overview",
+          "preview_href": "/personal-development/"
+        },
+        {
+          "label": "Self-Image Workshop",
+          "sub": "AscendU · Change Your Image, Change Your Income",
+          "href": "/ascendu/#programs"
+        },
+        {
+          "label": "Books on Mindset & Leadership",
+          "sub": "One Decision From Glory, No Guardrails and more",
+          "href": "/books/"
+        }
+      ]
+    },
+    {
+      "id": "ev",
+      "label": "Events",
+      "items": [
+        {
+          "label": "Atlanta Weekend",
+          "sub": "Feb 19–21, 2027 · Real estate & entrepreneurship",
+          "href": "/atlanta/"
+        },
+        {
+          "label": "VentureU Business Retreat",
+          "sub": "Medellín, Colombia · April 7–11, 2027",
+          "href": "/ventureu/"
+        },
+        {
+          "label": "All Workshops & Events",
+          "sub": "Past events and what's next",
+          "href": "/events/"
+        }
+      ]
+    },
+    {
+      "id": "rs",
+      "label": "Resources",
+      "items": [
+        {
+          "label": "Books & Free Guides",
+          "sub": "Seven books and free downloadable guides",
+          "href": "/books/"
+        },
+        {
+          "label": "The Free 4DPA App",
+          "sub": "Starter courses, deal analyzers and a free book",
+          "href": "https://forms.4datapoints.com/app"
+        },
+        {
+          "label": "Blog",
+          "sub": "Articles on investing and business",
+          "href": "https://blog.4datapoints.com/articles"
+        },
+        {
+          "label": "Student Portal",
+          "sub": "For enrolled students",
+          "href": "https://portal.4datapoints.com/"
+        }
+      ]
+    },
+    {
+      "id": "ab",
+      "label": "About",
+      "items": [
+        {
+          "label": "About Odis D. James III",
+          "sub": "Founder, licensed broker, seven-time author",
+          "href": "/about/",
+          "mob": "About Odis"
+        },
+        {
+          "label": "Talk to Odis",
+          "sub": "A free 30-minute call",
+          "href": "/talk/"
+        },
+        {
+          "label": "Referral Partners",
+          "sub": "Earn by referring mentorship students",
+          "href": "/partner/"
+        },
+        {
+          "label": "Contact",
+          "sub": "702-710-8030 · info@4datapoints.com",
+          "href": "/contact/"
+        }
+      ]
+    }
   ],
   "footer": [
-    {"h": "Real Estate", "links": [["Investing Mentorship", "/mentorship/"], ["Jumpstart Business Premier", "/mentorship/#tier-jumpstart"], ["Multifamily Workshop", "/multifamily/"], ["Land Trusts", "/land-trust/"], ["Trustee LLC", "/trustee-llc/"], ["Investor Financing", "/financing/"]]},
-    {"h": "Entrepreneurship", "links": [["Entrepreneurship Overview", "/entrepreneurship/"], ["Empire", "/empire/"], ["Free Business Assessment", "/empire/assessment/"], ["Entrepreneur Foundations", "/entrepreneurship/#foundations"], ["VentureU Retreat", "/ventureu/"], ["Business Financing", "/financing/"]]},
-    {"h": "Grow", "links": [["Self-Image Workshop", "/ascendu/"], ["Events", "/events/"], ["Books & Guides", "/books/"], ["The App", "https://forms.4datapoints.com/app"], ["Blog", "https://blog.4datapoints.com/articles"]]},
-    {"h": "Company", "links": [["About Odis", "/about/"], ["Talk to Odis", "/talk/"], ["Contact", "/contact/"], ["Referral Partners", "/partner/"], ["Student Portal", "https://portal.4datapoints.com/"]]}
+    {
+      "h": "Real Estate",
+      "links": [
+        [
+          "Investing Mentorship",
+          "/mentorship/"
+        ],
+        [
+          "Jumpstart Business Premier",
+          "/mentorship/#tier-jumpstart"
+        ],
+        [
+          "Multifamily Workshop",
+          "/multifamily/"
+        ],
+        [
+          "Land Trusts",
+          "/land-trust/"
+        ],
+        [
+          "Trustee LLC",
+          "/trustee-llc/"
+        ],
+        [
+          "Investor Financing",
+          "/financing/"
+        ]
+      ]
+    },
+    {
+      "h": "Entrepreneurship",
+      "links": [
+        [
+          "Entrepreneurship Overview",
+          "/entrepreneurship/"
+        ],
+        [
+          "Empire",
+          "/empire/"
+        ],
+        [
+          "Free Business Assessment",
+          "/empire/assessment/"
+        ],
+        [
+          "Entrepreneur Foundations",
+          "/entrepreneurship/#foundations"
+        ],
+        [
+          "VentureU Retreat",
+          "/ventureu/"
+        ],
+        [
+          "Business Financing",
+          "/financing/"
+        ]
+      ]
+    },
+    {
+      "h": "Grow",
+      "links": [
+        [
+          "Self-Image Workshop",
+          "/ascendu/"
+        ],
+        [
+          "Events",
+          "/events/"
+        ],
+        [
+          "Books & Guides",
+          "/books/"
+        ],
+        [
+          "The App",
+          "https://forms.4datapoints.com/app"
+        ],
+        [
+          "Blog",
+          "https://blog.4datapoints.com/articles"
+        ]
+      ]
+    },
+    {
+      "h": "Company",
+      "links": [
+        [
+          "About Odis",
+          "/about/"
+        ],
+        [
+          "Talk to Odis",
+          "/talk/"
+        ],
+        [
+          "Contact",
+          "/contact/"
+        ],
+        [
+          "Referral Partners",
+          "/partner/"
+        ],
+        [
+          "Student Portal",
+          "https://portal.4datapoints.com/"
+        ]
+      ]
+    }
   ],
   "company": {
     "about": "A wealth-building education and business development company. We help aspiring and established investors and entrepreneurs develop themselves, build businesses and acquire real estate.",
     "name": "4 Data Points Academy, Inc.",
-    "address": ["3225 McLeod Drive, Suite 100", "Las Vegas, NV 89121"],
-    "phone": "702-710-8030", "tel": "+17027108030", "email": "info@4datapoints.com"
+    "address": [
+      "3225 McLeod Drive, Suite 100",
+      "Las Vegas, NV 89121"
+    ],
+    "phone": "702-710-8030",
+    "tel": "+17027108030",
+    "email": "info@4datapoints.com"
   }
 }

@@ -11,6 +11,8 @@ items are regenerated from the same registry, so every page shows the same navig
 import json, os, re, sys, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAV = json.load(open(os.path.join(ROOT, 'assets/hq/nav.json')))
+MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
+H = lambda it: it.get('preview_href', it['href']) if MODE == 'preview' else it['href']
 V = '20261208'
 E = lambda s: html.escape(s, quote=True)
 CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
@@ -32,7 +34,7 @@ FIXES = {
 def menu_items():
     out = []
     for m in NAV['menus']:
-        links = ''.join('<a%s href="%s"><b>%s</b><small>%s</small></a>' % (' class="ov"' if it.get('ov') else '', E(it['href']), E(it['label']), E(it['sub'])) for it in m['items'])
+        links = ''.join('<a%s href="%s"><b>%s</b><small>%s</small></a>' % (' class="ov"' if it.get('ov') else '', E(H(it)), E(it['label']), E(it['sub'])) for it in m['items'])
         out.append('<li><button class="hn-t" aria-expanded="false" aria-controls="dd-%s">%s %s</button>\n        <div class="hn-dd" id="dd-%s">%s</div></li>' % (m['id'], E(m['label']), CHEV, m['id'], links))
     return '<ul class="hn-menu">\n      ' + '\n      '.join(out) + '\n    </ul>'
 
@@ -40,7 +42,7 @@ def menu_items():
 def mobile_items(btn_class):
     out = []
     for m in NAV['menus']:
-        links = ''.join('<a href="%s">%s</a>' % (E(it['href']), E(it.get('mob', it['label']))) for it in m['items'])
+        links = ''.join('<a href="%s">%s</a>' % (E(H(it)), E(it.get('mob', it['label']))) for it in m['items'])
         out.append('<details><summary>%s</summary><div>%s</div></details>' % (E(m['label']), links))
     out.append('<a class="%s" href="%s">%s</a>' % (btn_class, E(NAV['cta']['href']), E(NAV['cta']['label'])))
     return '\n    '.join(out)
@@ -68,6 +70,7 @@ def footer():
 
 def head_links(s):
     s = re.sub(r'\s*<link[^>]+assets/hq/(shell|legacy)\.css[^>]*>', '', s)
+    s = re.sub(r'\s*<link rel="preload" href="/assets/mentorship/fonts/manrope\.woff2"[^>]*>', '', s)
     add = '\n<link rel="preload" href="/assets/mentorship/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/hq/shell.css?v=%s">' % V
     return add, s
 
@@ -91,7 +94,12 @@ def apply_shell(s, legacy=True):
         s, n = re.subn(r'<footer[^>]*>.*?</footer>', lambda m: footer(), s, count=1, flags=re.S)
         if not n:
             s = s.replace('</body>', footer() + '\n</body>', 1)
-    s = re.sub(r'<body([^>]*)>', lambda m: '<body%s>' % (re.sub(r'class="([^"]*)"', lambda c: 'class="%s hq-shell"' % c.group(1).replace(' hq-shell', ''), m.group(1)) if 'class=' in m.group(1) else m.group(1) + ' class="hq-shell"'), s, count=1)
+    def _body(m):
+        a = m.group(1)
+        if 'class=' in a:
+            return '<body%s>' % re.sub(r'class="([^"]*)"', lambda c: 'class="%s"' % ' '.join([x for x in c.group(1).split() if x != 'hq-shell'] + ['hq-shell']), a)
+        return '<body%s class="hq-shell">' % a
+    s = re.sub(r'<body([^>]*)>', _body, s, count=1)
     s = re.sub(r'\s*<script src="/assets/hq/shell\.js[^"]*" defer></script>', '', s)
     s = s.replace('</body>', '<script src="/assets/hq/shell.js?v=%s" defer></script>\n</body>' % V, 1)
     return s
@@ -128,6 +136,8 @@ def main(mode):
     built[''] = apply_home(open(os.path.join(ROOT, 'index.html')).read())
     ent = os.path.join(ROOT, 'tools/pages/entrepreneurship.html')
     built['entrepreneurship'] = apply_shell(open(ent).read(), legacy=False)
+    if mode == 'preview':
+        built['personal-development'] = apply_shell(open(os.path.join(ROOT, 'tools/pages/personal-development.html')).read(), legacy=False)
     for p, s in built.items():
         if mode == 'preview':
             out = os.path.join(ROOT, 'preview/v2', p, 'index.html')

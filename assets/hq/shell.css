@@ -51,3 +51,5 @@ body.hq-shell{padding-top:72px}
 .hf .hf-logo{height:46px;width:auto}
 .hf .hf-disc{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:12.5px;line-height:1.6;color:#7C7E84}
 @media (max-width:900px){.hf-g{grid-template-columns:1fr 1fr}.hf-g>div:first-child{grid-column:1/-1}}
+
+.hf .hf-soc{display:flex;gap:10px;margin-top:18px}.hf .hf-soc a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:var(--mut);transition:color .2s,border-color .2s}.hf .hf-soc a:hover{color:#C6A66B;border-color:#C6A66B}

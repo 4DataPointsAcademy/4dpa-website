@@ -313,5 +313,27 @@
     "phone": "702-710-8030",
     "tel": "+17027108030",
     "email": "info@4datapoints.com"
-  }
+  },
+  "social": [
+    [
+      "Facebook",
+      "https://www.facebook.com/4DataPointsAcademy"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/datapointsofficial/"
+    ],
+    [
+      "TikTok",
+      "https://www.tiktok.com/@4datapoints"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/company/4datapoints/"
+    ],
+    [
+      "YouTube",
+      "https://www.youtube.com/@4DataPoints"
+    ]
+  ]
 }

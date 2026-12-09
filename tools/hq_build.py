@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAV = json.load(open(os.path.join(ROOT, 'assets/hq/nav.json')))
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
 H = lambda it: it.get('preview_href', it['href']) if MODE == 'preview' else it['href']
-V = '20261208'
+V = '20261208b'
 E = lambda s: html.escape(s, quote=True)
 CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
@@ -57,15 +57,28 @@ def header():
             '  <div class="hn-mob" id="hn-mob">\n    %s\n  </div>\n</div></header>\n<!--/HQ:HEADER-->') % (E(NAV['cta']['href']), E(NAV['cta']['label']), mobile_items('hq-btn'))
 
 
+SOCIAL_SVG = {
+    'Facebook': '<path d="M13.5 21v-7.5h2.5l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/>',
+    'Instagram': '<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 3c-2.4 0-2.7 0-3.7.1-3.3.1-5.1 1.9-5.2 5.2C3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.3 1.9 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.7 3 14.4 3 12 3zm0 1.6c2.4 0 2.6 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.4 1.3-3.6 3.7-3.7.9-.1 1.2-.1 3.6-.1z"/>',
+    'TikTok': '<path d="M16.6 3h-3v12.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 1 0 4.8 5.6V9a7.2 7.2 0 0 0 4.2 1.3V7.3A4.2 4.2 0 0 1 16.6 3z"/>',
+    'LinkedIn': '<path d="M6.9 8.8H3.8V20h3.1V8.8zM5.3 3.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13.6c0-3-.7-5.1-4.1-5.1-1.6 0-2.7.9-3.2 1.7V8.8H10V20h3.1v-5.5c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.2v-6.4z"/>',
+    'YouTube': '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/>',
+}
+
+
+def social():
+    return '<p class="hf-soc">' + ''.join('<a href="%s" target="_blank" rel="noopener me" aria-label="4 Data Points Academy on %s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">%s</svg></a>' % (E(u), E(n), SOCIAL_SVG[n]) for n, u in NAV.get('social', [])) + '</p>'
+
+
 def footer():
     c = NAV['company']
     cols = ''.join('<div><h4>%s</h4><ul>%s</ul></div>' % (E(col['h']), ''.join('<li><a href="%s">%s</a></li>' % (E(h), E(t)) for t, h in col['links'])) for col in NAV['footer'])
     return ('<!--HQ:FOOTER (generated from assets/hq/nav.json)-->\n<footer class="hf"><div class="wrap">\n  <div class="hf-g">\n'
             '    <div><a href="/" aria-label="4 Data Points Academy home"><img class="hf-logo" src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54" loading="lazy"></a>\n'
-            '      <p class="ad">%s</p>\n      <p class="ad">%s<br>%s<br><a href="tel:%s">%s</a> · <a href="mailto:%s">%s</a></p></div>\n    %s\n  </div>\n'
+            '      <p class="ad">%s</p>\n      <p class="ad">%s<br>%s<br><a href="tel:%s">%s</a> · <a href="mailto:%s">%s</a></p>%s</div>\n    %s\n  </div>\n'
             '  <p class="hf-disc">4 Data Points Academy provides education. Nothing on this site is investment, legal, tax or financial advice. Real estate investing and starting a business involve risk, including loss of money. Student results and examples shown are not typical and are not a promise or guarantee of income or results; your results depend on your effort, experience, market and decisions. Odis D. James III is a licensed real estate broker in California and Georgia; 4DPA programs are educational and do not create a broker-client relationship. Land trust and trustee LLC services are document preparation, not legal advice.<br><br>'
             '© 2026 4 Data Points Academy, Inc. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms of Service</a> · <a href="/sms-terms/">Text Messaging Terms</a> · <a href="/refund-policy/">Refund Policy</a></p>\n'
-            '</div></footer>\n<!--/HQ:FOOTER-->') % (E(c['about']), E(c['name']), '<br>'.join(E(a) for a in c['address']), c['tel'], E(c['phone']), E(c['email']), E(c['email']), cols)
+            '</div></footer>\n<!--/HQ:FOOTER-->') % (E(c['about']), E(c['name']), '<br>'.join(E(a) for a in c['address']), c['tel'], E(c['phone']), E(c['email']), E(c['email']), social(), cols)
 
 
 def head_links(s):

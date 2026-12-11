@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talk to Odis | 4 Data Points Academy</title>
-<meta name="description" content="Tell Odis what you want to talk about: real estate investing mentorship, Empire business systems, AscendU, VentureU retreats or a paid deal consultation. Then pick a time.">
+<meta name="description" content="Book a call with Odis: a free program call about real estate investing mentorship, Empire or the VentureU retreat after a short intake, or a paid deal review or strategy session.">
 <link rel="canonical" href="https://4datapoints.com/talk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="4 Data Points Academy">
 <meta property="og:title" content="Talk to Odis | 4 Data Points Academy">
-<meta property="og:description" content="Tell Odis what you want to talk about: real estate investing mentorship, Empire business systems, AscendU, VentureU retreats or a paid deal consultation. Then pick a time.">
+<meta property="og:description" content="Book a call with Odis: a free program call about real estate investing mentorship, Empire or the VentureU retreat after a short intake, or a paid deal review or strategy session.">
 <meta property="og:url" content="https://4datapoints.com/talk/">
 <meta property="og:image" content="https://4datapoints.com/assets/img/og-site.jpg">
 <meta property="og:image:width" content="1200">
@@ -232,6 +232,35 @@
   .cal iframe { width: 100%; min-height: 720px; border: 0; display: block; }
   .tk .alt { margin-top: 14px; color: var(--cd); font-size: .95rem; }
   .tk .alt a { color: var(--g); font-weight: 600; }
+
+  .topic input[type=radio] { border-radius: 50%; }
+  .topic input[type=radio]:checked::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--o); transform: none; }
+  #intake, #details { display: none; }
+  #intake.show, #details.show { display: block; }
+  .qs { display: grid; gap: 22px; margin-top: 22px; max-width: 760px; }
+  .q { background: rgba(22,20,15,.78); border: 1px solid rgba(201,168,76,.25); border-radius: 14px; padding: 20px 20px 18px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .q > b { display: block; font-size: 1.05rem; line-height: 1.4; color: var(--c); }
+  .q > small { display: block; color: var(--cd); font-size: .88rem; margin-top: 4px; }
+  .q .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .q .opt { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(201,168,76,.4); border-radius: 999px; padding: 9px 14px; font-size: .93rem; color: var(--c); cursor: pointer; background: rgba(255,255,255,.02); }
+  .q .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .q .opt:has(input:checked) { background: var(--g); border-color: var(--g); color: var(--o); font-weight: 700; }
+  .q .opt:has(input:focus-visible) { outline: 2px solid var(--g); outline-offset: 2px; }
+  .q.stack .opts { flex-direction: column; align-items: stretch; }
+  .q.stack .opt { border-radius: 10px; }
+  .q.scale .opts { gap: 6px; }
+  .q.scale .opt { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .q .ends { display: flex; justify-content: space-between; max-width: 520px; color: var(--cd); font-size: .8rem; margin-top: 6px; }
+  .q textarea { width: 100%; margin-top: 12px; min-height: 88px; border-radius: 10px; border: 1px solid rgba(201,168,76,.4); background: rgba(247,242,228,.96); color: #16140F; padding: 12px 14px; font: inherit; font-size: .98rem; resize: vertical; }
+  .q.miss { border-color: #E0705F; }
+  .price-q { border-color: var(--g); }
+  .price-q .tag { display: inline-block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--g); margin-bottom: 6px; }
+  .tk .nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .tk .btn-ghost { background: transparent; color: var(--c); border: 1px solid rgba(247,242,228,.4); }
+  .tk .q-err { display: none; margin-top: 14px; color: #F2A493; font-weight: 600; }
+  .routed { margin-top: 16px; padding: 18px 20px; border-radius: 12px; border: 1px solid rgba(201,168,76,.5); background: rgba(22,20,15,.8); color: var(--c); max-width: 760px; line-height: 1.55; }
+  .routed b { color: var(--g); }
+  .routed a { color: var(--g); font-weight: 600; }
 </style>
 <script src="/assets/track.js?v=2" async></script>
 
@@ -278,27 +307,37 @@
     <div>
       <div class="kick">TALK TO ODIS</div>
       <h1>Let's talk about what you're building.</h1>
-      <p class="lede">Tell me what's on your mind, and I'll point you to the right conversation. Program questions get a free 30-minute call. Deal reviews and strategy sessions are paid consultations.</p>
+      <p class="lede">Tell me what you're working toward. If you're serious about Real Estate Investing Mentorship, Empire or the VentureU retreat, answer a few questions and the call is free. Deal reviews and strategy sessions are paid consultations.</p>
       <a class="down" href="#topics">Get started <span aria-hidden="true">↓</span></a>
     </div>
     <div class="me"><img src="/assets/img/odis-talk.jpg" alt="Odis D. James III, founder of 4 Data Points Academy" width="800" height="1000"></div>
   </div></section>
 
   <section class="tk-step" id="topics" data-scene="2"><div class="wrap">
-    <div class="num">Step 1 of 3</div>
+    <div class="num">Step 1</div>
     <h2>What do you want to talk about?</h2>
-    <p class="lede" style="margin:0">Check everything that applies.</p>
-    <div class="topics" id="topic-list"><div class="grp"><b>Free</b> 30-minute call with Odis</div><label class="topic"><input type="checkbox" name="topics" value="mentorship"><div><b>Real estate investing mentorship</b><span>Group, One-on-One or Jumpstart. Find the right fit to start investing.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="empire"><div><b>Empire business systems</b><span>Done-for-you website, CRM, booking, payments and automation.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="ascendu"><div><b>AscendU</b><span>The Self-Image Workshop and the two-week Intensive.</span><em class="pill">Free call</em></div></label><label class="topic"><input type="checkbox" name="topics" value="ventureu"><div><b>VentureU retreats</b><span>International business retreats with workshops and networking.</span><em class="pill">Free call</em></div></label><div class="grp"><b>Paid</b> consultations, paid when you book</div><label class="topic"><input type="checkbox" name="topics" value="deal"><div><b>Real estate deal review (1–4 units)</b><span>Odis reviews your residential deal: numbers, strategy and funding.</span><em class="pill">$500 · 60 minutes</em></div></label><label class="topic"><input type="checkbox" name="topics" value="multifamily"><div><b>Multifamily commercial deal (5+ units)</b><span>A focused review of your apartment or commercial multifamily deal.</span><em class="pill">$700 · 60 minutes</em></div></label><label class="topic"><input type="checkbox" name="topics" value="strategy"><div><b>Business or real estate strategy session</b><span>One-on-one advice on your specific plan or situation.</span><em class="pill">$500 · 60 minutes</em></div></label><div class="grp"><b>No call needed</b></div><a class="topic" href="/partner/"><input type="checkbox" disabled aria-hidden="true" tabindex="-1" style="opacity:.35"><div><b>Become a Referral Partner →</b><span>Sign up online in about a minute. We send your agreement and personal link automatically.</span><em class="pill">Sign up online</em></div></a></div>
-    <div class="verdict" id="verdict" aria-live="polite">Choose at least one topic.</div>
+    <p class="lede" style="margin:0">Choose one. Program calls are free once you answer a few questions, so Odis can come prepared with a plan for you.</p>
+    <div class="topics" id="topic-list"><div class="grp"><b>Free</b> 30-minute program call, after a short intake</div><label class="topic"><input type="radio" name="path" value="mentorship"><div><b>Real Estate Investing Mentorship</b><span>From flipping your first house to buying apartment buildings with little or no money down.</span><em class="pill">Starts at $5,999 · Free call</em></div></label><label class="topic"><input type="radio" name="path" value="empire"><div><b>Empire business systems</b><span>We plan your business with you, then build the website, CRM, booking, payments and automation for you.</span><em class="pill">Starts at $997 setup + monthly · Free call</em></div></label><label class="topic"><input type="radio" name="path" value="ventureu"><div><b>VentureU Business Retreat</b><span>Medellín, Colombia · April 7–11, 2027. Five days of consultants working on your business.</span><em class="pill">In person from $2,800 · Virtual $599 · Free call</em></div></label><div class="grp"><b>Paid</b> consultations, paid when you book</div><label class="topic"><input type="radio" name="path" value="deal"><div><b>Real estate deal review (1–4 units)</b><span>Odis reviews your residential deal: numbers, strategy and funding.</span><em class="pill">$500 · 60 minutes</em></div></label><label class="topic"><input type="radio" name="path" value="multifamily"><div><b>Multifamily commercial deal (5+ units)</b><span>A focused review of your apartment or commercial multifamily deal.</span><em class="pill">$700 · 60 minutes</em></div></label><label class="topic"><input type="radio" name="path" value="strategy"><div><b>Business or real estate strategy session</b><span>One-on-one advice on your specific plan or situation.</span><em class="pill">$500 · 60 minutes</em></div></label><div class="grp"><b>No call needed</b></div><a class="topic" href="/partner/"><input type="checkbox" disabled aria-hidden="true" tabindex="-1" style="opacity:.35"><div><b>Become a Referral Partner →</b><span>Sign up online in about a minute. We send your agreement and personal link automatically.</span><em class="pill">Sign up online</em></div></a></div>
+    <div class="verdict" id="verdict" aria-live="polite">Choose one to continue.</div>
+    <div class="nav"><button class="btn btn-gold" type="button" id="go1">Continue</button></div>
+  </div></section>
+
+  <section class="tk-step" id="intake" data-scene="3"><div class="wrap">
+    <div class="num">Step 2 · A few questions</div>
+    <h2 id="intake-title">Help me understand where you are.</h2>
+    <p class="lede" style="margin:0">Be honest. The more real your answers, the more useful our call will be.</p>
+    <div class="qs" id="qs"></div>
+    <div class="q-err" id="q-err" role="alert">Please answer the highlighted questions.</div>
+    <div class="nav"><button class="btn btn-gold" type="button" id="go2">Continue</button></div>
   </div></section>
 
   <section class="tk-step" id="details" data-scene="3"><div class="wrap">
-    <div class="num">Step 2 of 3</div>
-    <h2>Tell me a little about you.</h2>
+    <div class="num" id="details-num">Step 3 · Last step</div>
+    <h2>Where should I reach you?</h2>
     <form class="lead-form" id="tk-form" novalidate>
       <div class="row2"><label><span>First name <span class="req">*</span></span><input name="first_name" autocomplete="given-name" required></label><label><span>Last name</span><input name="last_name" autocomplete="family-name"></label></div>
       <div class="row2"><label><span>Email <span class="req">*</span></span><input type="email" name="email" autocomplete="email" required></label><label><span>Mobile phone <span class="req">*</span></span><input type="tel" name="phone" autocomplete="tel" required></label></div>
-      <label><span>What would you like to cover? <span class="hint">(optional)</span></span><textarea name="details" rows="3" placeholder="e.g. I have a duplex under contract and want a second opinion on the numbers."></textarea></label>
+      <label><span id="details-label">Is there anything else I should know before we talk? <span class="hint">(optional)</span></span><textarea name="details" rows="3"></textarea></label>
       <div class="hpf" aria-hidden="true"><label>Leave this field empty<input name="hp" tabindex="-1" autocomplete="off"></label></div>
       <label class="consent"><input type="checkbox" name="sms_customer_care"><span>I agree to receive customer care text messages from 4 Data Points Academy, Inc. about my inquiry, appointments, purchases and account. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.</span></label>
       <label class="consent"><input type="checkbox" name="sms_marketing"><span>I agree to receive marketing text messages from 4 Data Points Academy, Inc. about programs, events and offers. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase.</span></label>
@@ -309,9 +348,10 @@
   </div></section>
 
   <section class="tk-step" id="book" data-scene="3"><div class="wrap">
-    <div class="num">Step 3 of 3</div>
+    <div class="num">Pick a time</div>
     <h2 id="book-title">Pick a time.</h2>
     <p class="lede" id="book-sub" style="margin:0"></p>
+    <div class="routed" id="routed" style="display:none"></div>
     <div class="cal"><iframe id="cal" title="Booking calendar" loading="lazy" scrolling="yes"></iframe></div>
     <p class="alt" id="book-alt"></p>
   </div></section>
@@ -331,32 +371,128 @@
 <script>
 (function () {
   var URL = 'https://qqiqvxtbeswxnzqxcrye.supabase.co/functions/v1/talk-request';
-  var CAL = { free: 'axcHrS3Nh5Avk0tybOLv', residential: 'M9BCcQ7kIWQG6Rm2Wxmh', multifamily: 'NuYNrQBOedefCf7TTG49' };
-  var PAID = { deal: 1, multifamily: 1, strategy: 1 };
+  // The free program calendar is NOT in this page. The server returns it only after a qualifying intake.
+  var PAID = { deal: { cal: 'M9BCcQ7kIWQG6Rm2Wxmh', price: '$500' }, multifamily: { cal: 'NuYNrQBOedefCf7TTG49', price: '$700' }, strategy: { cal: 'M9BCcQ7kIWQG6Rm2Wxmh', price: '$500' } };
+  var PROG = {
+    mentorship: { name: 'Real Estate Investing Mentorship', price: '$5,999', page: '/mentorship/', title: "Let's find your path into real estate." },
+    empire: { name: 'Empire', price: '$997 setup plus a monthly plan', page: '/empire/', title: "Let's look at what's slowing your business down." },
+    ventureu: { name: 'the VentureU retreat', price: '$2,800 in person ($599 virtual)', page: '/ventureu/', title: "Let's see if Medellín is your next move." }
+  };
+  var COMMON_OPEN = [
+    { id: 'why_now', t: 'text', q: 'What made today the day you decided to reach out?', h: "Something happened that made you click. What was it?" },
+    { id: 'serious', t: 'scale', q: 'On a scale of 1–10, how serious are you about changing this in the next 90 days?' }
+  ];
+  var Q = {
+    mentorship: [
+      { id: 'start', t: 'one', stack: 1, q: 'We teach everything from flipping your first house to buying apartment buildings with little or no money down. Where do you want to start?',
+        o: ['Flip my first property', 'Build rental income that pays me every month', 'Buy apartment buildings / multifamily', "Buy property without using my own money (creative financing)", 'I want it all. Show me the path'] },
+      { id: 'blocker', t: 'many', stack: 1, q: "What's really kept you from closing your first (or next) deal?", h: 'Pick all that apply.',
+        o: ["I don't know how to tell a good deal from a bad one", "I'm afraid of making an expensive mistake", "I don't have money for a down payment", "I don't know where to find deals", "I've had no one to guide me step by step", "I've tried other courses or programs and still haven't done a deal"] },
+      { id: 'how_long', t: 'one', q: 'How long have you been thinking about investing in real estate?', o: ['Under 6 months', '1–2 years', '3–5 years', '5+ years'] },
+      { id: 'no_change', t: 'text', q: 'If nothing changes, where will you be financially a year from now?' },
+      { id: 'what_changes', t: 'text', q: 'What would your first (or next) deal change for you and your family?' }
+    ],
+    empire: [
+      { id: 'stage', t: 'one', stack: 1, q: 'Which best describes you right now?',
+        o: ["I have an idea but haven't launched", "I'm in business, but held together with apps, spreadsheets and texts", 'My business is established, but everything runs through me'] },
+      { id: 'leaks', t: 'many', stack: 1, q: 'Where is your business leaking money or time?', h: 'Pick all that apply.',
+        o: ["Leads come in and don't get followed up", "My website doesn't bring in customers (or I don't have one)", "I'm doing everything by hand", "I'm paying for too many tools that don't talk to each other", "I'm chasing payments and appointments", 'I have something to sell online but no system to sell it'] },
+      { id: 'hours', t: 'one', q: 'About how many hours a week do you spend on work a system could do for you?', o: ['Under 5', '5–10', '10–20', '20+'] },
+      { id: 'lost', t: 'text', q: "What's one customer or opportunity you lost because you didn't have a system in place?" },
+      { id: 'time_back', t: 'text', q: 'If your back end ran itself, what would you do with that time?' }
+    ],
+    ventureu: [
+      { id: 'bringing', t: 'one', q: 'Are you bringing an idea or an existing business?', o: ['An idea', 'An existing business'] },
+      { id: 'holding', t: 'many', stack: 1, q: "What's the biggest thing holding your business back right now?", h: 'Pick all that apply.',
+        o: ['No clear plan', 'Not enough customers', 'My systems, legal setup or structure', "I'm stuck doing everything myself", "I don't know what to do next"] },
+      { id: 'how_long', t: 'one', q: 'How long have you been trying to solve that on your own?', o: ['Under 6 months', '6–12 months', '1–2 years', '2+ years'] },
+      { id: 'first_act', t: 'text', q: "Picture leaving Medellín with a written 90-day plan built around your business. What's the first thing you'd act on?" },
+      { id: 'travel', t: 'one', q: 'Can you travel to Medellín April 7–11, 2027?', o: ['Yes', 'Not sure yet', 'No, I would join virtually'] }
+    ]
+  };
+  function closeQ(p) {
+    return { id: 'ready', t: 'one', stack: 1, price: 1, q: PROG[p].name.replace(/^the /, 'The ') + ' starts at ' + PROG[p].price + '. If we agree it’s the right fit, are you ready to invest in yourself at that level?',
+      o: [['yes', "Yes, I'm ready"], ['yes_plan', 'Yes, once I see the plan for me'], ['not_now', 'Not right now']] };
+  }
+
   var list = document.getElementById('topic-list'), verdict = document.getElementById('verdict');
-  function chosen() { return [].slice.call(list.querySelectorAll('input[name=topics]:checked')).map(function (i) { return i.value; }); }
-  function plan(t) {
-    if (!t.length) return null;
-    var paid = t.some(function (x) { return PAID[x]; });
-    var cal = !paid ? CAL.free : (t.indexOf('multifamily') > -1 ? CAL.multifamily : CAL.residential);
-    return { paid: paid, cal: cal, alsoFree: paid && t.some(function (x) { return !PAID[x]; }) };
-  }
+  var intake = document.getElementById('intake'), qs = document.getElementById('qs'), details = document.getElementById('details');
+  function path() { var i = list.querySelector('input[name=path]:checked'); return i ? i.value : ''; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
   function update() {
-    var p = plan(chosen());
-    if (!p) { verdict.innerHTML = 'Choose at least one topic.'; return; }
-    verdict.innerHTML = p.paid
-      ? '<b>Paid consultation, 60 minutes on Google Meet.</b> ' + (chosen().indexOf('multifamily') > -1 ? '$700' : '$500') + ', paid securely when you book your time.' + (p.alsoFree ? ' Your program questions can be covered on the same call.' : '')
-      : '<b>Free 30-minute call with Odis.</b> No cost, no obligation.';
+    var p = path();
+    if (!p) { verdict.innerHTML = 'Choose one to continue.'; return; }
+    verdict.innerHTML = PAID[p]
+      ? '<b>Paid consultation, 60 minutes on Google Meet.</b> ' + PAID[p].price + ', paid securely when you book your time.'
+      : '<b>Free 30-minute call with Odis.</b> First, answer a few quick questions about where you are, so the call is about you.';
   }
-  list.addEventListener('change', update);
-  // Arriving from a program page (e.g. /talk/?topic=mentorship): preselect that topic and go to step 2.
+
+  function render(p) {
+    var all = COMMON_OPEN.concat(Q[p]).concat([closeQ(p)]);
+    document.getElementById('intake-title').textContent = PROG[p].title;
+    qs.innerHTML = all.map(function (x, n) {
+      var head = (x.price ? '<span class="tag">The investment</span>' : '') + '<b>' + esc(x.q) + '</b>' + (x.h ? '<small>' + esc(x.h) + '</small>' : '');
+      var body = '';
+      if (x.t === 'text') body = '<textarea name="' + x.id + '" rows="3"></textarea>';
+      else if (x.t === 'scale') {
+        var b = ''; for (var i = 1; i <= 10; i++) b += '<label class="opt"><input type="radio" name="' + x.id + '" value="' + i + '">' + i + '</label>';
+        body = '<div class="opts">' + b + '</div><div class="ends"><span>Just curious</span><span>All in</span></div>';
+      } else {
+        body = '<div class="opts">' + x.o.map(function (o) {
+          var v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o;
+          return '<label class="opt"><input type="' + (x.t === 'many' ? 'checkbox' : 'radio') + '" name="' + x.id + '" value="' + esc(v) + '">' + esc(l) + '</label>';
+        }).join('') + '</div>';
+      }
+      return '<div class="q' + (x.stack ? ' stack' : '') + (x.t === 'scale' ? ' scale' : '') + (x.price ? ' price-q' : '') + '" data-id="' + x.id + '" data-n="' + n + '">' + head + body + '</div>';
+    }).join('');
+    qs._defs = all;
+  }
+
+  function collect() {
+    var defs = qs._defs || [], out = { answers: [], missing: [] };
+    defs.forEach(function (x) {
+      var el = qs.querySelector('[data-id="' + x.id + '"]'), val;
+      if (x.t === 'text') val = (el.querySelector('textarea').value || '').trim();
+      else if (x.t === 'many') val = [].slice.call(el.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+      else { var c = el.querySelector('input:checked'); val = c ? c.value : ''; }
+      var empty = Array.isArray(val) ? !val.length : (x.t === 'text' ? val.length < 2 : !val);
+      el.classList.toggle('miss', empty);
+      if (empty) { out.missing.push(el); return; }
+      if (x.id === 'serious') out.seriousness = val;
+      if (x.id === 'ready') { out.ready = val; val = x.o.filter(function (o) { return o[0] === val; })[0][1]; }
+      out.answers.push({ q: x.q, a: val });
+    });
+    return out;
+  }
+
+  function show(el) { el.classList.add('show'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  list.addEventListener('change', function () {
+    update(); intake.classList.remove('show'); details.classList.remove('show'); document.getElementById('book').classList.remove('show');
+  });
+  document.getElementById('go1').addEventListener('click', function () {
+    var p = path();
+    if (!p) { verdict.innerHTML = '<b>Please choose one first.</b>'; return; }
+    if (PAID[p]) { document.getElementById('details-num').textContent = 'Step 2 · Last step'; show(details); return; }
+    document.getElementById('details-num').textContent = 'Step 3 · Last step';
+    if (qs._for !== p) { render(p); qs._for = p; }
+    show(intake);
+  });
+  document.getElementById('go2').addEventListener('click', function () {
+    var r = collect(), err = document.getElementById('q-err');
+    if (r.missing.length) { err.style.display = 'block'; r.missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    err.style.display = 'none'; show(details);
+  });
+  qs.addEventListener('change', function (e) { var q = e.target.closest('.q'); if (q) q.classList.remove('miss'); });
+  qs.addEventListener('input', function (e) { var q = e.target.closest('.q'); if (q) q.classList.remove('miss'); });
+
+  // Arriving from a program page (e.g. /talk/?topic=mentorship): preselect it.
   try {
     var pre = new URLSearchParams(location.search).get('topic');
-    var box = pre && list.querySelector('input[name=topics][value="' + pre.replace(/[^a-z]/g, '') + '"]');
+    var box = pre && list.querySelector('input[name=path][value="' + pre.replace(/[^a-z]/g, '') + '"]');
     if (box) { box.checked = true; update(); }
   } catch (e) {}
 
-  // Background changes as you scroll through the steps
   var bgs = [].slice.call(document.querySelectorAll('.tk-bg [data-bg]'));
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
@@ -369,32 +505,44 @@
   function v(n) { return String((f.elements[n] && f.elements[n].value) || '').trim(); }
   function fail(m, el) { err.textContent = m; err.style.display = 'block'; if (el) el.focus(); }
   f.addEventListener('submit', function (e) {
-    // This page handles its own submit (save to CRM, then show the calendar).
-    // Stop the site-wide lead-form handler in site.js from also posting and redirecting to /thank-you/.
+    // This page handles its own submit. Stop the site-wide lead-form handler in site.js from also posting.
     e.preventDefault(); e.stopPropagation(); err.style.display = 'none';
-    var t = chosen(), p = plan(t), E = f.elements;
-    if (!p) { document.getElementById('topics').scrollIntoView({ behavior: 'smooth' }); verdict.innerHTML = '<b>Please choose at least one topic first.</b>'; return; }
+    var p = path(), E = f.elements;
+    if (!p) { document.getElementById('topics').scrollIntoView({ behavior: 'smooth' }); return; }
+    var r = PAID[p] ? { answers: [] } : collect();
+    if (r.missing && r.missing.length) { document.getElementById('q-err').style.display = 'block'; r.missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!v('first_name')) return fail('Please enter your first name.', E.first_name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return fail('Please enter a valid email.', E.email);
     if (v('phone').replace(/\D/g, '').length < 10) return fail('Please enter your mobile phone number.', E.phone);
     btn.disabled = true; btn.textContent = 'One moment...';
-    var payload = { first_name: v('first_name'), last_name: v('last_name'), email: v('email'), phone: v('phone'), topics: t, details: v('details'),
+    var payload = { first_name: v('first_name'), last_name: v('last_name'), email: v('email'), phone: v('phone'), path: p,
+      answers: r.answers, seriousness: r.seriousness, ready: r.ready, details: v('details'),
       sms_customer_care: E.sms_customer_care.checked, sms_marketing: E.sms_marketing.checked, page: location.pathname, hp: v('hp') };
-    function showCal() {
-      var q = new URLSearchParams({ first_name: payload.first_name, last_name: payload.last_name, email: payload.email, phone: payload.phone });
-      document.getElementById('cal').src = 'https://link.4datapoints.com/widget/booking/' + p.cal + '?' + q.toString();
-      document.getElementById('book-title').textContent = p.paid ? 'Pick a time for your consultation.' : 'Pick a time for your free call.';
-      document.getElementById('book-sub').textContent = p.paid ? 'Choose a time below. Payment is collected securely when you book.' : 'Choose a 30-minute time that works for you. I look forward to talking with you.';
-      document.getElementById('book-alt').innerHTML = 'Prefer to talk now? Call or text <span style="white-space:nowrap">702-710-8030</span>.';
-      var b = document.getElementById('book'); b.classList.add('show'); b.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      btn.disabled = false; btn.textContent = 'Update and Show Calendar';
-    }
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
-        if (r.status === 400 || r.status === 429) { btn.disabled = false; btn.textContent = 'Continue to Scheduling'; return fail(d.message || 'Please check your details.'); }
-        showCal();
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) {
+        btn.disabled = false; btn.textContent = 'Continue to Scheduling';
+        if (!res.ok || !d.ok || !d.cal) return fail(d.message || 'Something went wrong. Please try again, or call or text 702-710-8030.');
+        var q = new URLSearchParams({ first_name: payload.first_name, last_name: payload.last_name, email: payload.email, phone: payload.phone });
+        document.getElementById('cal').src = 'https://link.4datapoints.com/widget/booking/' + d.cal + '?' + q.toString();
+        var routed = document.getElementById('routed'), title = document.getElementById('book-title'), sub = document.getElementById('book-sub');
+        routed.style.display = 'none';
+        if (d.route === 'free') {
+          title.textContent = 'Pick a time for your free call.';
+          sub.textContent = "Thank you for your honest answers. I'll read them before we talk, so we can spend our 30 minutes on your plan.";
+        } else if (PAID[p]) {
+          title.textContent = 'Pick a time for your consultation.';
+          sub.textContent = 'Choose a time below. Payment is collected securely when you book.';
+        } else {
+          title.textContent = 'Your best next step.';
+          sub.textContent = '';
+          routed.style.display = 'block';
+          routed.innerHTML = 'Thank you for being honest. Free program calls are for people who are ready to get started now, so that isn’t the right next step yet.<br><br>' +
+            'If you want my direct advice on your situation today, book a <b>60-minute strategy session ($500)</b> below. When you’re ready, you can also learn more about <a href="' + PROG[p].page + '">' + esc(PROG[p].name) + '</a> and come back anytime.';
+        }
+        document.getElementById('book-alt').innerHTML = 'Questions? Call or text <span style="white-space:nowrap">702-710-8030</span>.';
+        show(document.getElementById('book'));
       }); })
-      .catch(function () { showCal(); }); // never block booking if saving the request fails
+      .catch(function () { btn.disabled = false; btn.textContent = 'Continue to Scheduling'; fail('We could not reach the server. Please try again, or call or text 702-710-8030.'); });
   });
 })();
 </script>

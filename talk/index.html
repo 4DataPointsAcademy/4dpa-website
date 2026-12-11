@@ -490,7 +490,11 @@
   try {
     var pre = new URLSearchParams(location.search).get('topic');
     var box = pre && list.querySelector('input[name=path][value="' + pre.replace(/[^a-z]/g, '') + '"]');
-    if (box) { box.checked = true; update(); }
+    if (box) {
+      box.checked = true; update();
+      // Came from a program page's "Book a free call" button: open the intake right away.
+      if (/^#(details|intake)$/.test(location.hash)) setTimeout(function () { document.getElementById('go1').click(); }, 50);
+    }
   } catch (e) {}
 
   var bgs = [].slice.call(document.querySelectorAll('.tk-bg [data-bg]'));

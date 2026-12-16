@@ -6,7 +6,7 @@ var LEAD={day:'Your Day Pass for the 4 Data Points Academy Atlanta Real Estate &
 var DATES={day:'Your pass covers the day you picked at checkout (Saturday, Day 1: Real Estate, or Sunday, Day 2: Entrepreneurship), plus the Friday night Investor Meet &amp; Greet. Want both days? Upgrade to the Weekend Pass at go.4datapoints.com/atlanta-weekend.',
  weekend:'You’re in for all three: Friday night Investor Meet &amp; Greet, Saturday’s Real Estate day and Sunday’s Entrepreneurship day.',
  vip:'You’re in for all three: Friday night Investor Meet &amp; Greet, Saturday’s Real Estate day and Sunday’s Entrepreneurship day, with front-row seats both days.'}[K];
-var NOTE = K==='vip' ? '<div class="vip"><b>VIP guests:</b> your hard copies of <i>The Real Estate Investor’s Field Manual</i> and <i>No Guardrails</i> are handed to you at the event, and you’re invited to the Saturday-night after-party in Odis’s Presidential Suite. Your 30-minute group deal review on Zoom happens the week after, and your Multifamily Workshop On Demand and 3 months of Investor Plus come by email. Enroll in Mentorship or Empire within 30 days and your $249 comes back as a credit.</div>' : '';
+var NOTE = K==='vip' ? '<div class="vip"><b>VIP guests:</b> your hard copies of <i>The Real Estate Investor’s Field Manual</i> and <i>No Guardrails</i> are handed to you at the event, and you’re invited to the Private VIP Networking Reception Saturday night in Odis’s Presidential Suite. Your 30-minute group deal review on Zoom happens the week after, and your Multifamily Workshop On Demand and 3 months of Investor Plus come by email. Enroll in Mentorship or Empire within 30 days and your $249 comes back as a credit.</div>' : '';
 var html = '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">'
 + '<style>'
 + '.atlk *{box-sizing:border-box;margin:0;padding:0}'
@@ -41,7 +41,7 @@ var html = '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@40
 + '<div class="step"><div class="num">3</div><div><b>Plan your trip to Atlanta</b><p>Friday night is the Investor Meet &amp; Greet. Saturday, registration opens at 9:00 and Day 1: Real Estate runs 10:00–4:00. Sunday 10:00–3:30 is Day 2: Entrepreneurship. The workshop is at the Renaissance Atlanta Midtown Hotel, 866 West Peachtree Street NW, Atlanta, GA 30308.</p></div></div>'
 + '<div class="step"><div class="num">4</div><div><b>Bring a friend</b><p>Know an investor who should be in the room? Send them to 4datapoints.com/atlanta before seats run out.</p></div></div>'
 + NOTE
-+ '<div class="venue"><b>Atlanta · February 19–21, 2027</b><br>If you can’t make it, your payment rolls over to the next 4 Data Points Academy workshop or is refunded on request.</div>'
++ '<div class="venue"><b>Atlanta · February 19–21, 2027</b><br>Tickets are non-refundable. If you can’t make it, your payment becomes a credit toward a future 4 Data Points Academy event.</div>'
 + '</div></div>';
 var me = document.currentScript;
 var box = document.createElement('div');

@@ -75,7 +75,7 @@ def home():
     for slug, href, ev, h, p, l in (
         ('real-estate', '/real-estate-investing/', 'path_real_estate', 'Real Estate Investing', 'Learn to run the numbers, buy the property and build the portfolio.', 'Explore Real Estate'),
         ('entrepreneurship', '/entrepreneurship/', 'path_entrepreneurship', 'Entrepreneurship', 'Plan the business, then get the systems built to run it.', 'Explore Entrepreneurship'),
-        ('personal-development', '/ascendu/', 'path_personal_development', 'Personal Development &amp; Leadership', 'Change how you see yourself, and how you lead.', 'Explore Leadership')):
+        ('personal-development', '/personal-development/', 'path_personal_development', 'Personal Development &amp; Leadership', 'Change how you see yourself, and how you lead.', 'Explore Leadership')):
         d += ('<a href="%s" data-ev="%s"><picture><source srcset="/assets/home/divisions/%s.webp" type="image/webp"><img src="/assets/home/divisions/%s.jpg" alt="" width="1100" height="1470" loading="lazy"></picture>'
               '<div class="t"><h3>%s</h3><p>%s</p><span class="l">%s</span></div></a>\n' % (href, ev, slug, slug, h, p, l))
     s = s[:a] + '</div>\n<nav class="dv" id="paths" aria-labelledby="paths-h">\n' + d + '</nav>\n<div class="wrap"><p class="dv-n">Images are illustrative.</p>' + s[b:]
@@ -125,7 +125,18 @@ html body.hq-shell h1,html body.hq-shell h2,html body.hq-shell h3{letter-spacing
 html body.hq-shell h1{font-weight:800}html body.hq-shell h2{font-weight:700}
 html body.hq-shell .chapter h2{font-weight:600;letter-spacing:-.01em}
 @media (min-width:1000px){html body.hq-shell .copy h1{font-size:clamp(38px,3.7vw,64px);line-height:1.05;letter-spacing:-.04em}}
+html body.hq-shell dialog.bio:not([open]){display:none}
+html body.hq-shell dialog.bio[open]{display:block;position:fixed;inset:0;margin:auto;grid-template-columns:none;gap:0}
+html body.hq-shell .intro .pt{border-left:0;padding-left:0}
 </style>''' % (SANS, SANS)
+
+def trim(s, keep_steps=True):
+    """Keep the page's first small label (the hero); drop the rest, and drop 01/02/03 where the order means nothing."""
+    n = [0]
+    def f(m):
+        n[0] += 1; return m.group(0) if n[0] == 1 else ''
+    s = re.sub(r'<span class="(?:eyebrow|kick)">[^<]*</span>', f, s)
+    return re.sub(r'<article class="card"><span class="n">0\d</span>', '<article class="card">', s)
 
 def ds(page, cta):
     s = rd(page + '/index.html')
@@ -135,7 +146,7 @@ def ds(page, cta):
     s = sub1(s, '<div class="hn-r"><a class="hq-btn" href="/talk/">Talk to Odis</a>', '<div class="hn-r"><a class="hq-btn" href="%s">%s</a>' % cta)
     s = re.sub(r"(var b=document\.getElementById\('burger'\),n=document\.getElementById\('dsnav'\);)", r'\1if(!b||!n)return;', s)
     s = s.replace('family=Cinzel:wght@500;600;700&', '')
-    return s.replace('</head>', DS_CSS + '\n</head>', 1)
+    return trim(s).replace('</head>', DS_CSS + '\n</head>', 1)
 
 def talk():
     s = hq.apply_shell(rd('talk/index.html')).replace('A free 30-minute call', CALLS)
@@ -153,13 +164,33 @@ def events():
 .thumb::after{left:34px!important;top:auto!important;bottom:10px!important;right:auto!important}
 </style>'''
     s = re.sub(r'<div class="sub-hero lite">.*?</div></div>', lambda m: hero, s, count=1, flags=re.S)
-    return s.replace('</head>', css + '\n</head>', 1)
+    return trim(s).replace('</head>', css + '\n</head>', 1)
 
 def pdev():
-    return hq.apply_shell(rd('tools/pages/personal-development.html'), legacy=False).replace('A free 30-minute call', CALLS)
+    s = trim(hq.apply_shell(rd('tools/pages/personal-development.html'), legacy=False).replace('A free 30-minute call', CALLS))
+    s = re.sub(r'\s*<span class="ar"[^>]*>(?:→|&rarr;)</span>', '', s)
+    # she stands clear of the headline, and on phones the text starts below her face
+    s = sub1(s, '.ph-hero img.bg{', '.ph-hero img.bg{transform:scaleX(-1);')
+    return s.replace('</head>', '<style>@media (max-width:640px){.ph-hero .kick{display:none}.ph-hero .wrap{padding-top:240px}.ph-hero img.bg{height:78%;object-position:24% 0}.ph-hero::after{background:linear-gradient(180deg,rgba(16,17,18,.1) 0%,rgba(16,17,18,.2) 20%,rgba(16,17,18,.9) 46%,#101112 78%)}}</style>\n</head>', 1)
+
+ATL_CSS = '''<style>
+/* Refresh, Dec 16 2026: website design rules */
+.vid .pl{left:14px;top:auto;bottom:14px;width:46px;height:46px;margin:0}
+.vid .pl:after{border-width:8px 0 8px 13px;margin-left:4px}
+@media (min-width:701px){.hero::after{background:linear-gradient(90deg,rgba(16,17,18,.9) 0%,rgba(16,17,18,.66) 42%,rgba(16,17,18,.1) 74%),linear-gradient(180deg,rgba(16,17,18,.4) 0%,rgba(16,17,18,0) 30%,var(--ob) 100%)}}
+@media (max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(16,17,18,.5) 0%,rgba(16,17,18,.3) 16%,rgba(16,17,18,.86) 34%,rgba(16,17,18,.93) 80%,var(--ob) 100%)}}
+</style>'''
+def atlanta():
+    s = rd('preview/atlanta/index.html')
+    s = re.sub(r'<meta name="robots"[^>]*>\n?', '', s)
+    s = re.sub(r'\s*<span class="kick">[^<]*</span>', '', s)
+    s = re.sub(r'(<article class="rv">)<span>0\d</span>', r'\1', s)
+    s = s.replace('Reserve Your Seat — From $99', 'Reserve Your Seat from $99').replace('Reserve — From $99', 'Reserve from $99')
+    s = sub1(s, 'Real attendees, real deals on the table, and a room full of people building something.', 'A room full of people working through deals and building something.')
+    return s.replace('</head>', ATL_CSS + '\n</head>', 1)
 
 PAGES = {'': home, 'ascendu': lambda: ds('ascendu', ('#programs', 'See Programs')), 'land-trust': lambda: ds('land-trust', LT),
-         'ventureu': lambda: ds('ventureu', VU), 'talk': talk, 'events': events, 'personal-development': pdev}
+         'ventureu': lambda: ds('ventureu', VU), 'talk': talk, 'events': events, 'personal-development': pdev, 'atlanta': atlanta}
 def cta(page):
     h = rd(page + '/index.html'); h = h[h.index('id="dsnav"'):]; h = h[:h.index('</nav>')]
     m = re.findall(r'<a class="btn[^"]*"[^>]*?href="([^"]+)"[^>]*>(.*?)</a>', h, flags=re.S)[-1]

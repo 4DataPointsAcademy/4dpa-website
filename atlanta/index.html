@@ -52,7 +52,7 @@ p{margin:0}
 .head{margin-bottom:clamp(36px,4vw,56px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--hf);text-decoration:none;border:1px solid transparent;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
 .btn:active{transform:scale(.98)}
-.btn-gold{background:var(--ch);color:var(--ob)}.btn-gold:hover{background:var(--ch2)}
+.btn-gold{background:var(--ch);color:var(--ob)}.btn-xl{min-height:58px;padding:0 30px;font-size:17px;box-shadow:0 10px 30px rgba(198,166,107,.25)}.btn-gold:hover{background:var(--ch2)}
 .btn-line{border-color:rgba(255,255,255,.55);color:var(--wh)}.btn-line:hover{border-color:var(--wh);background:rgba(255,255,255,.06)}
 .btn-dark{background:var(--ob);color:var(--wh)}.btn-dark:hover{background:#2a2c30}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -70,8 +70,8 @@ p{margin:0}
 @media (max-width:700px),(max-width:1024px) and (orientation:portrait){.hero .vlg{display:none}.hero .vsm{display:block}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,18,.55) 0%,rgba(16,17,18,.35) 35%,rgba(16,17,18,.92) 82%,var(--ob) 100%)}
 .hero-copy{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:clamp(48px,7vw,88px);display:grid;gap:20px}
-.hero .intro{font:600 clamp(1rem,.9rem + .4vw,1.2rem)/1.3 var(--hf);color:var(--ch)}
-.hero h1{font-size:clamp(2.3rem,1.3rem + 4vw,4.4rem);line-height:1.03;letter-spacing:-.04em;max-width:16ch}
+.hero .intro{font:600 clamp(1rem,.9rem + .4vw,1.2rem)/1.3 var(--hf);color:var(--ch);text-shadow:0 1px 12px rgba(0,0,0,.85)}
+.hero h1{font-size:clamp(2.05rem,1.2rem + 3.4vw,3.9rem);line-height:1.05;letter-spacing:-.035em;max-width:19ch}
 .hero .sub{font-size:clamp(1.05rem,.95rem + .4vw,1.25rem);line-height:1.55;color:#E4E1DA;max-width:52ch}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;padding:0;list-style:none}
 .facts li{font:600 13px/1 var(--hf);letter-spacing:.04em;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(16,17,18,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -95,9 +95,41 @@ p{margin:0}
 .gal .a{grid-column:span 2;grid-row:span 2}.gal .b{grid-column:span 2}.gal .e,.gal .f{grid-column:span 2}
 @media (max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal .a{grid-column:span 2;grid-row:span 2}.gal .b,.gal .e,.gal .f{grid-column:span 2}}
 
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quotes figure{margin:0;background:var(--ob2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:16px}
+.quotes blockquote{margin:0;font-size:16px;line-height:1.65;color:#E4E1DA}
+.quotes figcaption{margin-top:auto;font:700 15px/1.3 var(--hf);color:var(--ch)}
+.quotes figcaption span{display:block;font:400 13px/1.4 var(--bf);color:var(--mut);margin-top:2px}
+.quotes figure.feat{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(20px,3vw,40px)}
+.quotes figure.feat blockquote{font-size:clamp(18px,1.8vw,22px)}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:calc(var(--r) - 4px);overflow:hidden;background:#000;cursor:pointer}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid img{transition:transform .5s ease,opacity .3s}
+.vid:hover img{transform:scale(1.03)}
+.vid .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ch);box-shadow:0 8px 28px rgba(0,0,0,.45);display:grid;place-items:center;transition:transform .2s}
+.vid:hover .pl{transform:scale(1.08)}
+.vid .pl:after{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #101112}
+.vid .len{position:absolute;right:10px;bottom:10px;font:700 12px/1 var(--hf);letter-spacing:.04em;color:#fff;background:rgba(16,17,18,.72);padding:6px 8px;border-radius:999px}
+.vid.on .pl,.vid.on .len{display:none}
+.vid:focus-visible{outline:3px solid var(--ch);outline-offset:3px}
+@media (max-width:960px){.quotes figure.feat{grid-template-columns:1fr}}
+.qnote{margin-top:18px;font-size:13px;color:var(--mut)}
+@media (max-width:960px){.quotes{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.quotes{grid-template-columns:1fr}}
+
+/* Audience */
+.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.aud article{background:var(--ob2);border:1px solid var(--line);color:#fff;border-radius:var(--r);padding:clamp(22px,2.4vw,30px);display:grid;gap:10px;align-content:start}
+.aud span{font:700 13px/1 var(--hf);letter-spacing:.12em;color:var(--ch)}
+.aud h3{font-size:1.18rem;line-height:1.3}
+.aud p{color:#D5D3CE;font-size:15.5px;line-height:1.6}
+@media (max-width:1000px){.aud{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.aud{grid-template-columns:1fr}}
+
 /* Itinerary */
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.day{background:var(--ob2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column;gap:14px}
+.day{background:var(--ob2);border:1px solid var(--line);color:#fff;border-radius:var(--r);padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column;gap:14px}
 .day .when{font:600 13px/1.3 var(--hf);letter-spacing:.12em;text-transform:uppercase;color:var(--ch)}
 .day h3{font-size:clamp(1.35rem,1.1rem + .6vw,1.6rem);line-height:1.2}
 .day p.d{color:#D5D3CE;font-size:16px}
@@ -140,7 +172,7 @@ details.more p{margin-bottom:10px;font-size:15px}
 .amt{display:flex;align-items:baseline;gap:12px}
 .amt span{font:700 2.6rem/1 var(--hf);letter-spacing:-.03em}
 .amt s{color:#5E6167;font-size:1.05rem}
-.amt em{font-style:normal;font-size:13px;color:var(--ink2)}
+.amt em{font-style:normal;font-size:13px;color:var(--ink2)}.amt em.save{font:700 12px/1 var(--hf);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:rgba(198,166,107,.18);color:var(--chd)}.seat.vip .amt em.save{color:var(--ch)}
 .seat .note{font-size:15px;color:var(--ink2)}
 .seat ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15.5px;line-height:1.5}
 .seat li{position:relative;padding-left:26px}
@@ -178,6 +210,10 @@ details.more p{margin-bottom:10px;font-size:15px}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 20px;color:var(--ink2);font-size:16px}
 
+
+/* Waitlist */
+.wl-form{min-width:0}@media (max-width:600px){.wl-form iframe{height:1040px !important}}.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:860px){.wl{grid-template-columns:1fr}}
 
 /* Final */
 .final{position:relative;overflow:hidden;text-align:center}
@@ -250,6 +286,13 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 @media (prefers-reduced-motion:reduce){dialog.bio[open]{animation:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<style>
+/* Refresh, Dec 16 2026: website design rules */
+.vid .pl{left:14px;top:auto;bottom:14px;width:46px;height:46px;margin:0}
+.vid .pl:after{border-width:8px 0 8px 13px;margin-left:4px}
+@media (min-width:701px){.hero::after{background:linear-gradient(90deg,rgba(16,17,18,.9) 0%,rgba(16,17,18,.66) 42%,rgba(16,17,18,.1) 74%),linear-gradient(180deg,rgba(16,17,18,.4) 0%,rgba(16,17,18,0) 30%,var(--ob) 100%)}}
+@media (max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(16,17,18,.5) 0%,rgba(16,17,18,.3) 16%,rgba(16,17,18,.86) 34%,rgba(16,17,18,.93) 80%,var(--ob) 100%)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -262,18 +305,18 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
     <a class="reserve" href="#seats">Reserve Your Seat</a>
   </div></header>
   <div class="wrap hero-copy" id="main">
-    <p class="intro">Atlanta, we're coming back.</p>
-    <h1>Build a Business. Invest in Real Estate. Build Wealth.</h1>
-    <p class="sub">Two days of hands-on training in real estate investing, entrepreneurship and building the systems behind a successful business.</p>
+    <p class="intro">Atlanta, we're coming back for our 5th workshop.</p>
+    <h1>Learn to Invest in Real Estate. Build a Business. Create Your Own Opportunities.</h1>
+    <p class="sub">Two days of hands-on real estate investing and entrepreneurship training, plus a Friday evening networking experience.</p>
     <ul class="facts">
       <li>Atlanta, Georgia</li>
       <li>February 19–21, 2027</li>
-      <li><b>5th</b> Atlanta workshop</li>
-      <li>Pre-registration from <b>$99</b></li>
+      <li>In-person training</li>
+      <li>Tickets from <b>$99</b></li>
     </ul>
     <div class="row" style="margin-top:6px">
-      <a class="btn btn-gold" href="#seats">Reserve Your Seat</a>
-      <a class="btn btn-line" href="#weekend">Explore the Weekend</a>
+      <a class="btn btn-gold btn-xl" href="#seats">Reserve Your Seat from $99</a>
+      <a class="btn btn-line" href="#waitlist">Join the Free Waitlist</a>
     </div>
       </div>
 </section>
@@ -281,10 +324,10 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 <section class="cred" aria-label="Founder and event credentials">
   <div class="wrap">
     <div class="grid">
-      <div class="stat"><b>5th</b><span>Atlanta workshop</span></div>
       <div class="stat"><b>$650M</b><span>Multifamily commercial real estate experience*</span></div>
-      <div class="stat"><b>7</b><span>Original published books*</span></div>
-      <div class="stat"><b>2 Days</b><span>Hands-on training</span></div>
+      <div class="stat"><b>25+ yrs</b><span>Real estate industry experience</span></div>
+      <div class="stat"><b>7</b><span>Original published books</span></div>
+      <div class="stat"><b>5th</b><span>Atlanta workshop</span></div>
     </div>
     <p class="note">*Founder Odis D. James III oversaw about $650 million in multifamily commercial assets during his corporate career. These are assets he managed for his employers, not assets he or 4 Data Points Academy owns. He is the author of seven original books.</p>
   </div>
@@ -293,9 +336,8 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 <section class="sec light" aria-labelledby="proof-h">
   <div class="wrap">
     <div class="head rv">
-      <span class="kick">Atlanta showed up</span>
       <h2 class="h2" id="proof-h">Four Atlanta workshops. This is what they looked like.</h2>
-      <p class="lede">Real attendees, real deals on the table, and a room full of people building something. These photos are from our past Atlanta events.</p>
+      <p class="lede">A room full of people working through deals and building something. These photos are from our past Atlanta events.</p>
     </div>
     <div class="gal rv">
       <figure class="a"><img src="/assets/atlanta/atl-3161.jpg" alt="Attendees working through deal analysis at a past Atlanta workshop" loading="lazy"></figure>
@@ -308,12 +350,47 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
   </div>
 </section>
 
-<section class="sec" id="weekend" aria-labelledby="wk-h">
+
+<section class="sec" id="voices" aria-labelledby="vo-h">
   <div class="wrap">
     <div class="head rv">
-      <span class="kick">The weekend</span>
+      <h2 class="h2" id="vo-h">What past Atlanta attendees said.</h2>
+      <p class="lede">Tap any video to hear it straight from past attendees, recorded at our previous Atlanta workshops.</p>
+    </div>
+    <div class="quotes">
+      <figure class="rv feat"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/tracy.mp4" aria-label="Play Tracy W.'s video testimonial (1:00)"><img src="/assets/atlanta/testimonials/tracy.jpg" alt="Tracy W. at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">1:00</span></button><div style="display:flex;flex-direction:column;gap:16px"><blockquote>“There's a lot of misinformation out there about LLCs, about investing, about proper setup and business structure. Today, these guys really clarified it in just a one-day session.”</blockquote><figcaption>Tracy W.<span>Real estate agent, Tennessee &amp; Georgia</span></figcaption></div></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/ray.mp4" aria-label="Play Ray's video testimonial (0:43)"><img src="/assets/atlanta/testimonials/ray.jpg" alt="Ray at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:43</span></button><blockquote>“This is the first time I've ever been to a business seminar. I learned so much about the structuring of business, how to scale and having the right people around you.”</blockquote><figcaption>Ray<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/zach.mp4" aria-label="Play Zach's video testimonial (0:41)"><img src="/assets/atlanta/testimonials/zach.jpg" alt="Zach at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:41</span></button><blockquote>“I came because I've been stuck in analysis paralysis. After meeting everybody here, I'm definitely ready to take some action.”</blockquote><figcaption>Zach<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/dangelo.mp4" aria-label="Play D&#39;Angelo S.'s video testimonial (0:47)"><img src="/assets/atlanta/testimonials/dangelo.jpg" alt="D&#39;Angelo S. at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:47</span></button><blockquote>“A great seminar from beginning to end. We touched on real estate, business structuring and multifamily. There's a lot of value in these seminars.”</blockquote><figcaption>D'Angelo S.<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/lisa.mp4" aria-label="Play Lisa T.'s video testimonial (0:45)"><img src="/assets/atlanta/testimonials/lisa.jpg" alt="Lisa T. at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:45</span></button><blockquote>“I had a wonderful time learning more about financing, creative financing, business structure and being a business leader in real estate.”</blockquote><figcaption>Lisa T.<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/marquia.mp4" aria-label="Play Marquia's video testimonial (0:31)"><img src="/assets/atlanta/testimonials/marquia.jpg" alt="Marquia at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:31</span></button><blockquote>“I'm a real estate agent trying to become a real estate investor, to build financial stability and generational wealth. I had an awesome experience.”</blockquote><figcaption>Marquia<span>Past Atlanta attendee</span></figcaption></figure>
+      <figure class="rv"><button type="button" class="vid" data-src="/assets/atlanta/testimonials/deborah.mp4" aria-label="Play Deborah's video testimonial (0:34)"><img src="/assets/atlanta/testimonials/deborah.jpg" alt="Deborah at a past Atlanta workshop" loading="lazy" width="960" height="540"><span class="pl" aria-hidden="true"></span><span class="len">0:34</span></button><blockquote>Hear Deborah share what she took away from her weekend with 4 Data Points Academy in Atlanta.</blockquote><figcaption>Deborah<span>Past Atlanta attendee</span></figcaption></figure>
+    </div>
+    <p class="qnote rv">Individual experiences. Results vary and are not guaranteed.</p>
+  </div>
+</section>
+
+<section class="sec light" id="for-you" aria-labelledby="fy-h">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="h2" id="fy-h">This weekend is for you if…</h2>
+      <p class="lede">No prior experience required. Day 1 starts with the fundamentals and builds to multifamily, and Day 2 meets you wherever your business is today.</p>
+    </div>
+    <div class="aud">
+      <article class="rv"><h3>You want to start investing in real estate</h3><p>Learn how to judge a deal by the numbers before you ever make an offer, so your first property is a decision, not a gamble.</p></article>
+      <article class="rv"><h3>You already own property</h3><p>Sharpen your analysis, move toward multifamily and learn the financing and acquisition strategies that help you grow.</p></article>
+      <article class="rv"><h3>You want to start a business</h3><p>Get a clear picture of the eight areas every owner must master and leave with a 90-day plan to go from idea to operating.</p></article>
+      <article class="rv"><h3>You already run a business</h3><p>Find your biggest gap and see the structure, systems and technology that let your business run without you.</p></article>
+    </div>
+    <div class="row rv" style="margin-top:32px"><a class="btn btn-gold" href="#seats">Reserve Your Seat from $99</a></div>
+  </div>
+</section>
+
+<section class="sec ivory2" id="weekend" aria-labelledby="wk-h">
+  <div class="wrap">
+    <div class="head rv">
       <h2 class="h2" id="wk-h">Friday night, then two full days of training.</h2>
-      <p class="lede">Come for one day or both. Every seat includes the Friday night Meet &amp; Greet.</p>
+      <p class="lede">Come for one day or both. Every seat includes the Friday night Meet &amp; Greet. Dewayne Williams (business structure, asset protection and capital) and Dr. Alfred E. Smith (personal development and leadership) teach alongside Odis on both days.</p>
     </div>
     <div class="days">
       <article class="day rv">
@@ -336,6 +413,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
           <li>Residential and multifamily deal analysis</li>
           <li>NOI, rent rolls and cap rates on 5+ unit deals</li>
           <li>Creative financing and acquisition strategies</li>
+          <li>Live deal analysis: working real properties through the numbers together</li>
           <li>The mistakes that cost investors money, and how to avoid them</li>
         </ul>
         <p class="out"><b>You leave with</b>A repeatable way to evaluate any deal before you make an offer.</p>
@@ -348,6 +426,8 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
           <li>Score your business on each area and find your biggest gap</li>
           <li>The systems, processes and technology that let a business run without you</li>
           <li>Where automation fits and where it doesn't</li>
+          <li>Business structure and asset protection</li>
+          <li>Personal development and leadership</li>
         </ul>
         <p class="out"><b>You leave with</b>Your next 90 days mapped out in a business action plan.</p>
       </article>
@@ -358,15 +438,14 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 <section class="sec light" id="speakers" aria-labelledby="spk-h">
   <div class="wrap">
     <div class="head rv">
-      <span class="kick">Your speakers</span>
       <h2 class="h2" id="spk-h">Learn from people who build, invest and operate.</h2>
     </div>
     <div class="spk-grid">
-      <article class="host-card rv"><div class="hc-ph"><img src="/assets/mentorship/odis-4x5.jpg" alt="Odis D. James III, Founder and CEO of 4 Data Points Academy" loading="lazy" style="object-position:50% 20%"></div><div class="hc-bd"><span class="hc-role">Host &amp; Lead Instructor</span><h3>Odis D. James III</h3><p class="hc-title">Founder &amp; CEO, 4 Data Points Academy</p><p class="hc-short">Odis D. James III is the Founder and CEO of 4 Data Points Academy, a second-generation real estate broker licensed in California and Georgia, and an accomplished real estate investor, entrepreneur and mentor. With more than 25 years of real estate experience, $650 million in multifamily commercial real estate experience and a corporate background overseeing 2,860 multifamily units, Odis brings institutional-level expertise to practical real estate education. A seven-time published author and U.S. Navy veteran, he developed the Four Data Points Framework to help investors evaluate opportunities, make informed decisions and build wealth through real estate and entrepreneurship.</p><ul class="hc-chips" aria-label="Featured credentials"><li><b>$650M</b><span>Multifamily commercial real estate experience</span></li><li><b>25+ yrs</b><span>Real estate experience</span></li><li><b>2,860</b><span>Multifamily units overseen</span></li><li><b>CA &amp; GA</b><span>Licensed real estate broker</span></li></ul><button type="button" class="hc-btn" data-open-bio aria-haspopup="dialog" aria-controls="odis-bio">Read Full Biography</button></div></article>
+      <article class="host-card rv"><div class="hc-ph"><img src="/assets/mentorship/odis-4x5.jpg" alt="Odis D. James III, Founder and CEO of 4 Data Points Academy" loading="lazy" style="object-position:50% 20%"></div><div class="hc-bd"><span class="hc-role">Host &amp; Lead Instructor · Real Estate Investing &amp; Business Strategy</span><h3>Odis D. James III</h3><p class="hc-title">Founder &amp; CEO, 4 Data Points Academy</p><p class="hc-short">Odis D. James III is the Founder and CEO of 4 Data Points Academy, a second-generation real estate broker licensed in California and Georgia, and an accomplished real estate investor, entrepreneur and mentor. With more than 25 years of real estate experience, $650 million in multifamily commercial real estate experience and a corporate background overseeing 2,860 multifamily units, Odis brings institutional-level expertise to practical real estate education. A seven-time published author and U.S. Navy veteran, he developed the Four Data Points Framework to help investors evaluate opportunities, make informed decisions and build wealth through real estate and entrepreneurship.</p><ul class="hc-chips" aria-label="Featured credentials"><li><b>$650M</b><span>Multifamily commercial real estate experience</span></li><li><b>25+ yrs</b><span>Real estate experience</span></li><li><b>2,860</b><span>Multifamily units overseen</span></li><li><b>CA &amp; GA</b><span>Licensed real estate broker</span></li></ul><button type="button" class="hc-btn" data-open-bio aria-haspopup="dialog" aria-controls="odis-bio">Read Full Biography</button></div></article>
       <article class="spk rv">
         <div class="ph"><img src="/assets/atlanta/spk-dewayne.jpg" alt="Dewayne Williams" loading="lazy" style="object-position:50% 20%"></div>
         <div class="bd">
-          <span class="tag">Legal structure · Both days</span>
+          <span class="tag">Business Structure, Asset Protection &amp; Capital · Both days</span>
           <h3>Dewayne Williams</h3>
           <p>Business owner, Forbes Books author and contributor to Forbes.com and Entrepreneur.com. Founder and CEO of MAC Enterprise Consulting.</p>
           <details class="more"><summary>Read full bio</summary>
@@ -381,7 +460,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
       <article class="spk rv">
         <div class="ph"><img src="/assets/img/alfred-smith.jpg" alt="Dr. Alfred E. Smith" loading="lazy" style="object-position:50% 20%"></div>
         <div class="bd">
-          <span class="tag">Personal development</span>
+          <span class="tag">Personal Development, Leadership &amp; Self-Image · Both days</span>
           <h3>Dr. Alfred E. Smith</h3>
           <p>Speaker, author and consultant with over 35 years of leadership in ministry and a PhD in Organizational Leadership and Management. Creator of The Self-Image Method and head of AscendU.</p>
           <details class="more"><summary>Read full bio</summary>
@@ -399,7 +478,6 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 <section class="sec ivory2" aria-labelledby="out-h">
   <div class="wrap">
     <div class="head rv">
-      <span class="kick">What you walk away with</span>
       <h2 class="h2" id="out-h">Practical tools you use the Monday after.</h2>
     </div>
     <div class="outs rv">
@@ -416,33 +494,32 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 <section class="sec light" id="seats" aria-labelledby="seat-h">
   <div class="wrap">
     <div class="head rv">
-      <span class="kick">Choose your seat</span>
-      <h2 class="h2" id="seat-h">Pre-registration pricing.</h2>
-      <p class="lede">Every seat includes the Friday Meet &amp; Greet. Payment is completed on our secure checkout.</p>
+      <h2 class="h2" id="seat-h">Pre-registration pricing. Pick your seat.</h2>
+      <p class="lede">Pre-registration pricing ends <b>February 1, 2027</b>. Every seat includes the Friday Meet &amp; Greet. Payment is completed on our secure checkout.</p>
     </div>
     <div class="seats">
       <article class="seat rv">
         <h3>Day Pass</h3>
-        <p class="amt"><span>$99</span><s>$149</s><em>pre-registration</em></p>
-        <p class="note">Pick your day at checkout: Real Estate (Saturday) or Entrepreneurship (Sunday).</p>
+        <p class="amt"><span>$99</span><s>$149</s><em class="save">Save $50</em></p>
+        <p class="note">One training day. Pick Real Estate (Saturday) or Entrepreneurship (Sunday) at checkout.</p>
         <ul><li>Friday Investor Meet &amp; Greet</li><li>Your choice of one training day</li><li>Workshop materials</li></ul>
         <a class="btn btn-dark" href="https://go.4datapoints.com/atlanta-preregister">Reserve a Day Pass – $99</a>
       </article>
       <article class="seat best rv">
         <span class="pill">Best value</span>
         <h3>Weekend Pass</h3>
-        <p class="amt"><span>$149</span><s>$249</s><em>pre-registration</em></p>
-        <p class="note">Both days for $50 more than one.</p>
+        <p class="amt"><span>$149</span><s>$249</s><em class="save">Save $100</em></p>
+        <p class="note">Both training days for just $50 more than one.</p>
         <ul><li>Friday Investor Meet &amp; Greet</li><li>Day 1: Real Estate Investing</li><li>Day 2: Entrepreneurship</li><li>Workshop materials</li></ul>
         <a class="btn btn-gold" href="https://go.4datapoints.com/atlanta-weekend">Reserve the Weekend – $149</a>
       </article>
       <article class="seat vip rv">
         <span class="pill">Exclusive VIP Networking</span>
         <h3>VIP Experience</h3>
-        <p class="amt"><span>$249</span><s>$399</s><em>pre-registration</em></p>
+        <p class="amt"><span>$249</span><s>$399</s><em class="save">Save $150</em></p>
         <div class="credit"><b>Get your $249 back</b><span>as a credit toward Mentorship or Empire if you enroll within 30 days after the event.</span></div>
         <p class="note">Everything in the Weekend Pass, plus:</p>
-        <ul><li>Reserved front-row seats both days</li><li>Hard copies of <em>The Real Estate Investor's Field Manual</em> and <em>No Guardrails</em></li><li>Saturday VIP after-party in Odis's Presidential Suite, food &amp; cocktails</li><li>30-minute group deal review with Odis on Google Meet the week after</li><li>Multifamily Commercial Workshop On Demand + 3 months of Investor Plus in the 4DPA app</li></ul>
+        <ul><li>Reserved front-row seats both days</li><li>Hard copies of <em>The Real Estate Investor's Field Manual</em> and <em>No Guardrails</em></li><li>Private VIP Networking Reception Saturday night in Odis's Presidential Suite, with food &amp; cocktails</li><li>30-minute group deal review with Odis on Google Meet the week after</li><li>Multifamily Commercial Workshop On Demand + 3 months of Investor Plus in the 4DPA app</li></ul>
         <a class="btn btn-gold" href="https://go.4datapoints.com/atlanta-vip">Reserve VIP – $249</a>
       </article>
     </div>
@@ -454,7 +531,6 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
   <img class="bg" src="/assets/atlanta/atl-1725.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="rv">
-      <span class="kick">Venue &amp; schedule</span>
       <h2 id="ven-h">Renaissance Atlanta Midtown Hotel</h2>
       <address>866 West Peachtree Street NW<br>Atlanta, GA 30308</address>
             <p class="lede">In the heart of Midtown, two blocks from the Midtown MARTA station and easy to reach from anywhere in metro Atlanta.</p>
@@ -470,13 +546,16 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 <section class="sec light" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="head rv">
-      <span class="kick">Questions</span>
       <h2 class="h2" id="faq-h">Frequently asked questions</h2>
     </div>
     <div class="faq rv">
-      <details><summary>What's the difference between the passes?</summary><p>The Day Pass covers one training day of your choice, Saturday or Sunday. The Weekend Pass covers both days. VIP adds front-row seats, two books, the Saturday VIP after-party, a group deal review on Google Meet, on-demand training and the $249 credit. Every pass includes the Friday Meet &amp; Greet.</p></details>
+      <details><summary>Do I need real estate or business experience?</summary><p>No. Day 1 starts with the fundamentals of evaluating a deal and builds from there, and Day 2 works for both new and established business owners.</p></details>
+      <details><summary>What's the difference between the passes?</summary><p>The Day Pass covers one training day of your choice, Saturday or Sunday. The Weekend Pass covers both days. VIP adds reserved front-row seats, two books, the Private VIP Networking Reception on Saturday night, a group deal review on Google Meet, on-demand training and the $249 credit. Every pass includes the Friday Meet &amp; Greet.</p></details>
       <details><summary>Do I have to attend the Friday Meet &amp; Greet?</summary><p>No. It's optional and included with every seat.</p></details>
       <details><summary>What time does each day start and end?</summary><p>On Saturday, registration opens at 9:00 a.m. and the workshop runs 10:00 a.m.–4:00 p.m. Sunday runs 10:00 a.m.–3:30 p.m. The Meet &amp; Greet is Friday evening; registered guests get the details by email.</p></details>
+      <details><summary>Are meals included?</summary><p>Lunch isn't provided during the training days, and there are plenty of restaurants within walking distance in Midtown. VIP guests get food and cocktails at the Private VIP Networking Reception on Saturday night.</p></details>
+      <details><summary>Where should I stay, and is there parking?</summary><p>The workshop is at the Renaissance Atlanta Midtown Hotel, 866 West Peachtree Street NW, two blocks from the Midtown MARTA station. Rooms are booked separately with the hotel. Parking is available at the hotel for a fee set by the hotel.</p></details>
+      <details><summary>When does pre-registration pricing end?</summary><p>February 1, 2027. After that, tickets go to the regular prices: Day Pass $149, Weekend Pass $249 and VIP $399.</p></details>
       <details><summary>How does the VIP $249 credit work?</summary><p>If you enroll in Mentorship or Empire within 30 days after the event, the $249 you paid for VIP is applied as a credit. We send it as a coupon code.</p></details>
       <details><summary>What if I can't make it?</summary><p>Your payment becomes a credit toward a future 4DPA event. All sales are final, so there are no refunds. See our <a href="/refund-policy/">refund policy</a> for details.</p></details>
       <details><summary>Who do I contact with questions?</summary><p>Call or text <a href="tel:+17027108030">702-710-8030</a> or email <a href="mailto:info@4datapoints.com">info@4datapoints.com</a>.</p></details>
@@ -484,13 +563,26 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
   </div>
 </section>
 
+
+<section class="sec ivory2" id="waitlist" aria-labelledby="wl-h">
+  <div class="wrap wl">
+    <div class="rv">
+      <h2 class="h2" id="wl-h">Join the free waitlist.</h2>
+      <p class="lede">Get the schedule, venue details and ticket updates by email. No payment, no commitment.</p>
+      <p class="lede" style="font-size:15px">Ready now? <a href="#seats" style="color:var(--chd);font-weight:600">Reserve your seat from $99</a>.</p>
+    </div>
+    <div class="wl-form rv">
+      <iframe src="https://link.4datapoints.com/widget/form/xOZinOZ7VtTjEPCgEp83" title="Atlanta Workshop Feb 2027 Waitlist" loading="lazy" style="width:100%;height:660px;border:none;border-radius:12px;background:#fff;display:block"></iframe>
+    </div>
+  </div>
+</section>
+
 <section class="final sec" aria-labelledby="fin-h">
   <img src="/assets/atlanta/atl-3152.jpg" alt="" loading="lazy">
   <div class="wrap rv">
-    <span class="kick">Atlanta · February 19–21, 2027</span>
     <h2 id="fin-h">Your seat for the 5th Atlanta workshop is waiting.</h2>
-    <p style="color:#E4E1DA">Day Pass $99 · Weekend $149 · VIP $249</p>
-    <div class="row" style="justify-content:center"><a class="btn btn-gold" href="#seats">Reserve Your Seat</a></div>
+    <p style="color:#E4E1DA">Day Pass $99 · Weekend $149 · VIP $249 · Pre-registration pricing ends February 1, 2027</p>
+    <div class="row" style="justify-content:center"><a class="btn btn-gold btn-xl" href="#seats">Reserve Your Seat from $99</a></div>
     <p class="contact">Questions? Call or text <a href="tel:+17027108030">702-710-8030</a>.</p>
   </div>
 </section>
@@ -506,7 +598,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 <nav class="mbar" aria-label="Quick actions">
   <a class="sm" href="tel:+17027108030" aria-label="Call 702-710-8030">Call</a>
   <a class="sm" href="sms:+17027108030" aria-label="Text 702-710-8030">Text</a>
-  <a class="main" href="#seats">Reserve Your Seat</a>
+  <a class="main" href="#seats">Reserve from $99</a>
 </nav>
 
 <script src="/assets/track.js?v=2" async></script>
@@ -527,7 +619,7 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
 })();
 </script>
 <dialog class="bio" id="odis-bio" aria-labelledby="odis-bio-h"><div class="bio-in"><aside class="bio-side"><img src="/assets/mentorship/odis-4x5.jpg" alt="Odis D. James III, Founder and CEO of 4 Data Points Academy" loading="lazy" style="object-position:50% 20%"><h4>Featured credentials</h4><ul><li>$650M in Multifamily Commercial Real Estate Experience</li><li>More Than 25 Years of Real Estate Experience</li><li>2,860 Multifamily Units Overseen</li><li>Approximately 13 Years of Mortgage Brokerage Experience</li><li>California &amp; Georgia Licensed Real Estate Broker</li><li>Seven Original Published Books</li><li>$1B+ in Loans Funded as a Mortgage Broker</li><li>United States Navy Veteran</li></ul></aside><div class="bio-main"><button type="button" class="bio-x" data-close-bio aria-label="Close biography">&times;</button><span class="hc-role">Host &amp; Lead Instructor</span><h2 id="odis-bio-h">Odis D. James III</h2><p class="bio-title">Founder &amp; CEO, 4 Data Points Academy | Real Estate Investor | Licensed Real Estate Broker | Entrepreneur | Published Author &amp; Mentor</p><p class="bio-stmt">Learn the numbers. Understand the strategy. Build the business. Create the wealth.</p><p>Odis D. James III is the Founder and Chief Executive Officer of 4 Data Points Academy, a real estate investing, entrepreneurship, personal development and leadership education organization dedicated to equipping individuals with the knowledge, strategies and resources necessary to build wealth and sustainable businesses.</p><p>With more than 25 years of real estate experience and $650 million in multifamily commercial real estate experience, Odis brings institutional-level real estate expertise, practical investing experience, executive leadership and entrepreneurial strategy to his students and mentorship clients.</p><p>A second-generation real estate broker, Odis comes from a family whose involvement in real estate dates back to 1971. He is a licensed real estate broker in California and Georgia and previously spent approximately 13 years in mortgage brokerage, developing extensive knowledge of real estate financing, lending strategies, acquisitions and creative deal structuring.</p><p>His professional career includes leadership roles with some of the nation's most recognized real estate organizations, including Greystar, Alliance Residential and Lennar.</p><p>Throughout his corporate multifamily career, Odis has:</p><ul><li>Overseen 2,860 multifamily units.</li><li>Supervised approximately 75 employees.</li><li>Managed approximately $80 million in annual revenues.</li><li>Overseen annual capital improvement programs ranging from $15 million to $18 million.</li><li>Developed extensive experience in maximizing net operating income, controlling operating expenses, improving asset performance and managing large-scale rehabilitation projects.</li></ul><p>His professional expertise spans residential and multifamily investing, acquisition analysis, financing, asset operations, property rehabilitation, income optimization and operational management.</p><h4>Real Estate Investing Through the Numbers</h4><p>As an investor, Odis has applied the same principles he teaches to build his own investment portfolio. His entrepreneurial journey includes generating his first million dollars from an initial expenditure of just $585.</p><p>That experience helped shape his belief that successful real estate investing begins with education, strategic thinking and an understanding of the numbers — not necessarily substantial starting capital.</p><p>He developed the proprietary Four Data Points Framework, a practical methodology for evaluating investment opportunities based on four fundamental criteria:</p><ol><li>Cost to Buy</li><li>Cost to Rehab</li><li>After-Repair Value (ARV)</li><li>Income Potential</li></ol><p>Through this framework, Odis teaches aspiring and experienced investors how to evaluate opportunities, identify potential risks, structure transactions and make informed investment decisions.</p><p>His teaching approach emphasizes practical application, financial analysis and developing the confidence to evaluate deals independently.</p><h4>Beyond Real Estate Investing</h4><p>Odis understands that building wealth requires more than acquiring real estate. It also requires business acumen, effective leadership, operational infrastructure and disciplined execution.</p><p>Under his leadership, 4 Data Points Academy has expanded into three core areas:</p><p><strong>Real Estate Investing &amp; Mentorship:</strong> Comprehensive education covering residential and multifamily investing, financing, deal analysis, investment strategies and ongoing mentorship.</p><p><strong>Entrepreneurship &amp; Business Development:</strong> Helping entrepreneurs develop business strategies, establish operational infrastructure and implement systems and processes that support sustainable growth.</p><p><strong>Personal Development &amp; Leadership:</strong> Helping individuals develop the mindset, discipline, self-awareness and leadership capabilities necessary for long-term personal and professional success.</p><p>Through the Academy's Empire initiative, Odis and his team work directly with entrepreneurs to strategize, develop and build the operational infrastructure behind their businesses.</p><p>He also leads VentureU, the Academy's international business retreat initiative, providing immersive business education and networking experiences for entrepreneurs and investors.</p><h4>Published Author, Educator &amp; Mentor</h4><p>Odis is the author of seven original published books, with nine published editions, including two Spanish-language editions.</p><p>As a speaker and educator, he hosts in-person workshops throughout the United States, providing individuals with practical education in real estate investing, entrepreneurship and wealth-building strategies.</p><p>A United States Navy veteran who served as a Radioman, Odis incorporates discipline, accountability, strategic thinking and leadership into his approach to education and mentorship.</p><p>His mission is to bridge the gap between education and execution by helping individuals become informed investors, capable entrepreneurs and effective leaders.</p><p>Through 4 Data Points Academy, Odis is committed to helping individuals move beyond simply learning about real estate and entrepreneurship and begin applying the knowledge necessary to build businesses, acquire assets and establish generational wealth.</p><p style="font-size:13px;color:#8E9096;margin-top:8px">The $650 million figure reflects multifamily commercial real estate Odis managed during his corporate career. It does not represent his personal net worth, personal real estate holdings, or assets owned or managed by 4 Data Points Academy.</p><div class="bio-cta"><a href="#seats">Reserve your seat</a><button type="button" data-close-bio>Close</button></div></div></div></dialog>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Odis D. James III", "jobTitle": "Founder & CEO, 4 Data Points Academy", "worksFor": {"@type": "Organization", "name": "4 Data Points Academy", "url": "https://4datapoints.com/"}, "image": "https://4datapoints.com/assets/mentorship/odis-4x5.jpg", "description": "Founder and CEO of 4 Data Points Academy; second-generation real estate broker licensed in California and Georgia; $650 million in multifamily commercial real estate experience; seven-time published author; U.S. Navy veteran.", "url": "https://4datapoints.com/about/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Odis D. James III", "jobTitle": "Founder & CEO, 4 Data Points Academy", "worksFor": {"@type": "Organization", "name": "4 Data Points Academy", "url": "https://4datapoints.com/"}, "image": "https://4datapoints.com/assets/mentorship/odis-4x5.jpg", "description": "Founder and CEO of 4 Data Points Academy; 25+ years of real estate experience; second-generation real estate broker licensed in California and Georgia; $650 million in multifamily commercial real estate experience; seven-time published author; U.S. Navy veteran.", "url": "https://4datapoints.com/about/"}</script>
 <script>
 (function(){
   var d=document.getElementById('odis-bio'); if(!d) return; var opener=null;
@@ -538,6 +630,36 @@ dialog.bio[open]{animation:bioin .22s cubic-bezier(.22,.61,.36,1)}
   d.addEventListener('close',function(){ if(opener) opener.focus(); });
   d.querySelectorAll('.bio-cta a').forEach(function(a){a.addEventListener('click',function(){close();});});
 })();
+</script>
+<script>
+(function(){
+  /* Carry UTM/click IDs from the landing URL to the checkout links */
+  var q=new URLSearchParams(location.search), keep=new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(q.get(k))keep.set(k,q.get(k));});
+  var names={'atlanta-preregister':'Atlanta Day Pass','atlanta-weekend':'Atlanta Weekend Pass','atlanta-vip':'Atlanta VIP'};
+  document.querySelectorAll('a[href*="go.4datapoints.com/atlanta-"]').forEach(function(a){
+    if([...keep].length){var u=new URL(a.href);keep.forEach(function(v,k){u.searchParams.set(k,v)});a.href=u.toString();}
+    a.addEventListener('click',function(){
+      var slug=(new URL(a.href)).pathname.replace(/\//g,''), nm=names[slug]||slug;
+      try{ if(window.fbq) fbq('track','InitiateCheckout',{content_name:nm}); if(window.gtag) gtag('event','begin_checkout',{items:[{item_name:nm}]}); }catch(e){}
+    });
+  });
+  document.querySelectorAll('a[href^="tel:"],a[href^="sms:"]').forEach(function(a){
+    a.addEventListener('click',function(){var t=a.href.indexOf('tel:')===0?'phone_click':'text_click';try{ if(window.gtag) gtag('event',t,{page:'atlanta'}); if(window.fbq) fbq('track','Contact',{method:t}); }catch(e){}});
+  });
+  window.addEventListener('message',function(e){ /* GoHighLevel form iframe reports submission */
+    if(typeof e.data==='object'&&e.data&&String(e.origin).indexOf('4datapoints.com')>-1&&/submit/i.test(JSON.stringify(e.data))){ if(!window.__atlWl){window.__atlWl=1; if(window.dpaLead) dpaLead('Atlanta waitlist');} }
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.vid').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.vid.on video').forEach(function(v){v.pause()});
+  var v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+  var w=document.createElement('div');w.className='vid on';w.appendChild(v);b.replaceWith(w);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+  v.addEventListener('play',function(){document.querySelectorAll('.vid.on video').forEach(function(o){if(o!==v)o.pause()})});
+  try{if(window.fbq)fbq('trackCustom','TestimonialPlay',{name:b.getAttribute('aria-label')});if(window.gtag)gtag('event','testimonial_play',{video:b.dataset.src})}catch(e){}
+})});
 </script>
 </body>
 </html>

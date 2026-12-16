@@ -102,9 +102,8 @@
           "ov": true,
           "label": "Personal Development & Leadership",
           "sub": "Strengthen your self-image, mindset and ability to execute.",
-          "href": "/ascendu/",
-          "mob": "AscendU Overview",
-          "preview_href": "/personal-development/"
+          "href": "/personal-development/",
+          "mob": "Personal Development Overview"
         },
         {
           "label": "Self-Image Workshop",
@@ -177,7 +176,7 @@
         },
         {
           "label": "Talk to Odis",
-          "sub": "A free 30-minute call",
+          "sub": "Free program calls, paid consultations",
           "href": "/talk/"
         },
         {

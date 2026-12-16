@@ -6,7 +6,7 @@ var LEAD={day:'Your Day Pass for the 4 Data Points Academy Atlanta Real Estate &
 var DATES={day:'Your pass covers the day you picked at checkout (Saturday, Day 1: Real Estate, or Sunday, Day 2: Entrepreneurship), plus the Friday night Investor Meet &amp; Greet. Want both days? Upgrade to the Weekend Pass at go.4datapoints.com/atlanta-weekend.',
  weekend:'You’re in for all three: Friday night Investor Meet &amp; Greet, Saturday’s Real Estate day and Sunday’s Entrepreneurship day.',
  vip:'You’re in for all three: Friday night Investor Meet &amp; Greet, Saturday’s Real Estate day and Sunday’s Entrepreneurship day, with front-row seats both days.'}[K];
-var NOTE = K==='vip' ? '<div class="vip"><b>VIP guests:</b> your hard copies of <i>The Real Estate Investor’s Field Manual</i> and <i>No Guardrails</i> are handed to you at the event, and you’re invited to the Private VIP Networking Reception Saturday night in Odis’s Presidential Suite. Your 30-minute group deal review on Zoom happens the week after, and your Multifamily Workshop On Demand and 3 months of Investor Plus come by email. Enroll in Mentorship or Empire within 30 days and your $249 comes back as a credit.</div>' : '';
+var NOTE = K==='vip' ? '<div class="vip"><b>VIP guests:</b> your hard copies of <i>The Real Estate Investor’s Field Manual</i> and <i>No Guardrails</i> are handed to you at the event, and you’re invited to the Private VIP Networking Reception Saturday night in Odis’s Presidential Suite. Your 30-minute group deal review on Google Meet happens the week after, and your Multifamily Workshop On Demand and 3 months of Investor Plus come by email. Enroll in Mentorship or Empire within 30 days and your $249 comes back as a credit.</div>' : '';
 var html = '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">'
 + '<style>'
 + '.atlk *{box-sizing:border-box;margin:0;padding:0}'
@@ -34,7 +34,7 @@ var html = '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@40
 + '<div class="eyebrow">Registration Confirmed</div>'
 + '<h1>You’re in. See you in Atlanta.</h1>'
 + '<p class="lead">'+LEAD+'</p>'
-+ '<img class="hero" src="https://qqiqvxtbeswxnzqxcrye.supabase.co/storage/v1/object/public/marketing-assets/atlanta-feb-2027/atl_hero_desktop.jpg" alt="4 Data Points Academy Atlanta workshop">'
++ '<img class="hero" src="https://4datapoints.com/assets/atlanta/checkout-banner.jpg" alt="4 Data Points Academy Atlanta workshop">'
 + '<h2>Your next steps</h2>'
 + '<div class="step"><div class="num">1</div><div><b>Check your email and texts</b><p>Your receipt and registration confirmation are on the way. Add us to your contacts so nothing lands in spam.</p></div></div>'
 + '<div class="step"><div class="num">2</div><div><b>Save the dates: Fri–Sun, February 19–21, 2027</b><p>'+DATES+'</p></div></div>'

@@ -251,6 +251,7 @@
   .q.scale .opts { gap: 6px; }
   .q.scale .opt { width: 44px; height: 44px; padding: 0; justify-content: center; }
   .q .ends { display: flex; justify-content: space-between; max-width: 520px; color: var(--cd); font-size: .8rem; margin-top: 6px; }
+  .q input[type=text] { width: 100%; margin-top: 12px; border-radius: 10px; border: 1px solid rgba(201,168,76,.4); background: rgba(247,242,228,.96); color: #16140F; padding: 12px 14px; font: inherit; font-size: .98rem; }
   .q textarea { width: 100%; margin-top: 12px; min-height: 88px; border-radius: 10px; border: 1px solid rgba(201,168,76,.4); background: rgba(247,242,228,.96); color: #16140F; padding: 12px 14px; font: inherit; font-size: .98rem; resize: vertical; }
   .q.miss { border-color: #E0705F; }
   .price-q { border-color: var(--g); }
@@ -394,12 +395,13 @@
     ],
     empire: [
       { id: 'stage', t: 'one', stack: 1, q: 'Which best describes you right now?',
-        o: ["I have an idea but haven't launched", "I'm in business, but held together with apps, spreadsheets and texts", 'My business is established, but everything runs through me'] },
+        o: ["I have an idea but haven't launched", "I have the ideas, but no time to build the systems", "I'm in business, but held together with apps, spreadsheets and texts", 'My business is established, but everything runs through me'] },
       { id: 'leaks', t: 'many', stack: 1, q: 'Where is your business leaking money or time?', h: 'Pick all that apply.',
-        o: ["Leads come in and don't get followed up", "My website doesn't bring in customers (or I don't have one)", "I'm doing everything by hand", "I'm paying for too many tools that don't talk to each other", "I'm chasing payments and appointments", 'I have something to sell online but no system to sell it'] },
+        o: ["Leads come in and don't get followed up", "My website doesn't bring in customers (or I don't have one)", "I'm doing everything by hand", "I'm paying for too many tools that don't talk to each other", "I'm chasing payments and appointments", 'I have something to sell online but no system to sell it', "I know I need AI, but I don't have time to learn it"] },
       { id: 'hours', t: 'one', q: 'About how many hours a week do you spend on work a system could do for you?', o: ['Under 5', '5–10', '10–20', '20+'] },
       { id: 'lost', t: 'text', q: "What's one customer or opportunity you lost because you didn't have a system in place?" },
-      { id: 'time_back', t: 'text', q: 'If your back end ran itself, what would you do with that time?' }
+      { id: 'time_back', t: 'text', q: 'If your back end ran itself, what would you do with that time?' },
+      { id: 'web', t: 'text', opt: 1, q: 'Your website or Instagram (optional)', h: 'So Odis can look at your business before your call.' }
     ],
     ventureu: [
       { id: 'bringing', t: 'one', q: 'Are you bringing an idea or an existing business?', o: ['An idea', 'An existing business'] },
@@ -414,6 +416,10 @@
     return { id: 'ready', t: 'one', stack: 1, price: 1, q: PROG[p].name.replace(/^the /, 'The ') + ' starts at ' + PROG[p].price + '. If we agree it’s the right fit, are you ready to invest in yourself at that level?',
       o: [['yes', "Yes, I'm ready"], ['yes_plan', 'Yes, once I see the plan for me'], ['not_now', 'Not right now']] };
   }
+
+  // Where the visitor came from (e.g. an Instagram story link with utm_source / utm_campaign).
+  var SRC = '';
+  try { var u = new URLSearchParams(location.search); SRC = [u.get('utm_source'), u.get('utm_campaign')].filter(Boolean).join(' / ').replace(/[^\w\s\/.-]/g, '').slice(0, 80); } catch (e) {}
 
   var list = document.getElementById('topic-list'), verdict = document.getElementById('verdict');
   var intake = document.getElementById('intake'), qs = document.getElementById('qs'), details = document.getElementById('details');
@@ -434,7 +440,7 @@
     qs.innerHTML = all.map(function (x, n) {
       var head = (x.price ? '<span class="tag">The investment</span>' : '') + '<b>' + esc(x.q) + '</b>' + (x.h ? '<small>' + esc(x.h) + '</small>' : '');
       var body = '';
-      if (x.t === 'text') body = '<textarea name="' + x.id + '" rows="3"></textarea>';
+      if (x.t === 'text') body = x.opt ? '<input type="text" name="' + x.id + '" placeholder="yourwebsite.com or @yourhandle">' : '<textarea name="' + x.id + '" rows="3"></textarea>';
       else if (x.t === 'scale') {
         var b = ''; for (var i = 1; i <= 10; i++) b += '<label class="opt"><input type="radio" name="' + x.id + '" value="' + i + '">' + i + '</label>';
         body = '<div class="opts">' + b + '</div><div class="ends"><span>Just curious</span><span>All in</span></div>';
@@ -453,10 +459,11 @@
     var defs = qs._defs || [], out = { answers: [], missing: [] };
     defs.forEach(function (x) {
       var el = qs.querySelector('[data-id="' + x.id + '"]'), val;
-      if (x.t === 'text') val = (el.querySelector('textarea').value || '').trim();
+      if (x.t === 'text') val = (el.querySelector('textarea,input').value || '').trim();
       else if (x.t === 'many') val = [].slice.call(el.querySelectorAll('input:checked')).map(function (i) { return i.value; });
       else { var c = el.querySelector('input:checked'); val = c ? c.value : ''; }
       var empty = Array.isArray(val) ? !val.length : (x.t === 'text' ? val.length < 2 : !val);
+      if (empty && x.opt) return;
       el.classList.toggle('miss', empty);
       if (empty) { out.missing.push(el); return; }
       if (x.id === 'serious') out.seriousness = val;
@@ -521,7 +528,7 @@
     btn.disabled = true; btn.textContent = 'One moment...';
     var payload = { first_name: v('first_name'), last_name: v('last_name'), email: v('email'), phone: v('phone'), path: p,
       answers: r.answers, seriousness: r.seriousness, ready: r.ready, details: v('details'),
-      sms_customer_care: E.sms_customer_care.checked, sms_marketing: E.sms_marketing.checked, page: location.pathname, hp: v('hp') };
+      sms_customer_care: E.sms_customer_care.checked, sms_marketing: E.sms_marketing.checked, page: location.pathname, hp: v('hp'), src: SRC };
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) {
         btn.disabled = false; btn.textContent = 'Continue to Scheduling';
@@ -541,7 +548,8 @@
           sub.textContent = '';
           routed.style.display = 'block';
           routed.innerHTML = 'Thank you for being honest. Free program calls are for people who are ready to get started now, so that isn’t the right next step yet.<br><br>' +
-            'If you want my direct advice on your situation today, book a <b>60-minute strategy session ($500)</b> below. When you’re ready, you can also learn more about <a href="' + PROG[p].page + '">' + esc(PROG[p].name) + '</a> and come back anytime.';
+            'If you want my direct advice on your situation today, book a <b>60-minute strategy session ($500)</b> below. When you’re ready, you can also learn more about <a href="' + PROG[p].page + '">' + esc(PROG[p].name) + '</a> and come back anytime.' +
+            (p === 'empire' ? '<br><br><b>Not ready for a call yet?</b> Start with my free <a href="/books/?guide=bp">Business Blueprint guide</a> and find where your business is stuck.' : '');
         }
         document.getElementById('book-alt').innerHTML = 'Questions? Call or text <span style="white-space:nowrap">702-710-8030</span>.';
         show(document.getElementById('book'));

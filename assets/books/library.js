@@ -1,4 +1,4 @@
-/* 4DPA Books & Guides: nav, category filter, book details, free guide requests, library tour, mobile shortcut bar, conversion events. */
+/* 4DPA Books & Guides: nav, category filter, book details, free guide requests, library film, mobile shortcut bar, conversion events. */
 (function () {
   document.body.classList.remove('no-js');
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -53,7 +53,7 @@
   function closeDlg(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
   $$('dialog').forEach(function (d) {
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) closeDlg(d); });
-    d.addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); if (d.id === 'tour') { var v = $('#tour-vid'); v.pause(); } });
+    d.addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); });
   });
 
   // Book details
@@ -90,7 +90,6 @@
     if (bk) { e.preventDefault(); showBook(bk.dataset.book); return; }
     var g = e.target.closest('[data-get]');
     if (g) { e.preventDefault(); openGuide(g.dataset.get); return; }
-    if (e.target.closest('[data-tour]')) { e.preventDefault(); openTour(); }
   });
   var bio = $('#bio-more');
   if (bio) bio.addEventListener('toggle', function () { if (bio.open) ev('author_bio_open', {}); });
@@ -168,13 +167,56 @@
     });
   });
 
-  // Library tour: loads only when asked for
-  var tour = $('#tour'), tv = $('#tour-vid');
-  function openTour() {
-    if (!tv.src) { var m = matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)').matches; tv.src = m ? tv.dataset.srcM : tv.dataset.src; }
-    openDlg(tour); if (!REDUCED) { var p = tv.play(); if (p && p.catch) p.catch(function () {}); }
-    ev('library_tour_open', {});
-  }
+  // Library film: plays once by itself, muted, then rests on the photo of the seven books.
+  // Reduced motion, or a browser that blocks autoplay, gets the photo and a Watch button.
+  (function () {
+    var v = $('#lh-film'), b = $('#film-btn'), sec = $('.lh');
+    if (!v || !b) return;
+    var stopped = false, ended = false, shots = [[0, 'doors'], [3.7, 'hall'], [7, 'shelf'], [10, 'rooms'], [13, 'books']];
+    function label(t) { b.textContent = t; }
+    function shot() {
+      var t = v.currentTime, n = 'doors';
+      shots.forEach(function (x) { if (t >= x[0]) n = x[1]; });
+      if (v.dataset.shot !== n) v.dataset.shot = n;
+    }
+    function load() {
+      if (v.src) return;
+      var m = matchMedia('(max-width:700px)').matches;
+      v.src = m ? v.dataset.srcM : v.dataset.src;
+    }
+    function play() {
+      load(); v.hidden = false; v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        fallback();
+      });
+    }
+    function fallback() { v.hidden = true; stopped = true; label('Watch the library tour (0:19)'); }
+    v.dataset.shot = 'doors';
+    v.addEventListener('timeupdate', shot);
+    v.addEventListener('seeked', shot);
+    v.addEventListener('playing', function () { v.classList.remove('done'); label('Pause the video'); });
+    v.addEventListener('error', fallback);
+    v.addEventListener('ended', function () { ended = true; v.classList.add('done'); label('Replay the library tour'); });
+    b.addEventListener('click', function () {
+      if (!v.paused && !v.ended) { stopped = true; v.pause(); label('Play the video'); return; }
+      ev('library_tour_open', {});
+      stopped = false;
+      if (ended) { ended = false; v.currentTime = 0; }
+      play();
+      if (sec.getBoundingClientRect().top < -40) sec.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+    });
+    if (REDUCED) { stopped = true; return; }
+    label('Pause the video');
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    // Waits for the film to be on screen, and rests while it is scrolled away
+    new IntersectionObserver(function (es) {
+      var seen = es[es.length - 1].isIntersecting;
+      if (stopped || ended) return;
+      if (seen) play(); else if (!v.paused) v.pause();
+    }, { threshold: 0.2 }).observe(v);
+  })();
 
   // Mobile shortcut bar: shows after the hero, hides near the guides section and the footer
   var bar = $('#lbar'), hero = $('.lh'), foot = $('.vfoot');

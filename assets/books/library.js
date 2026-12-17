@@ -167,22 +167,15 @@
     });
   });
 
-  // Library film: plays once by itself, muted, then rests on the photo of the seven books.
+  // Library film: plays once by itself, muted, then rests on its closing shot of the seven books.
   // Reduced motion, or a browser that blocks autoplay, gets the photo and a Watch button.
   (function () {
     var v = $('#lh-film'), b = $('#film-btn'), sec = $('.lh');
     if (!v || !b) return;
-    var stopped = false, ended = false, shots = [[0, 'doors'], [3.7, 'hall'], [7, 'shelf'], [10, 'rooms'], [13, 'books']];
+    var stopped = false, ended = false;
     function label(t) { b.textContent = t; }
-    function shot() {
-      var t = v.currentTime, n = 'doors';
-      shots.forEach(function (x) { if (t >= x[0]) n = x[1]; });
-      if (v.dataset.shot !== n) v.dataset.shot = n;
-    }
     function load() {
-      if (v.src) return;
-      var m = matchMedia('(max-width:700px)').matches;
-      v.src = m ? v.dataset.srcM : v.dataset.src;
+      if (!v.src) v.src = v.dataset.film || v.dataset.src;
     }
     function play() {
       load(); v.hidden = false; v.muted = true;
@@ -192,13 +185,10 @@
         fallback();
       });
     }
-    function fallback() { v.hidden = true; stopped = true; label('Watch the library tour (0:19)'); }
-    v.dataset.shot = 'doors';
-    v.addEventListener('timeupdate', shot);
-    v.addEventListener('seeked', shot);
-    v.addEventListener('playing', function () { v.classList.remove('done'); label('Pause the video'); });
+    function fallback() { v.hidden = true; stopped = true; label('Watch the library tour'); }
+    v.addEventListener('playing', function () { label('Pause the video'); });
     v.addEventListener('error', fallback);
-    v.addEventListener('ended', function () { ended = true; v.classList.add('done'); label('Replay the library tour'); });
+    v.addEventListener('ended', function () { ended = true; label('Replay the library tour'); });
     b.addEventListener('click', function () {
       if (!v.paused && !v.ended) { stopped = true; v.pause(); label('Play the video'); return; }
       ev('library_tour_open', {});

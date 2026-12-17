@@ -4,5 +4,6 @@ Disallow: /thank-you/
 Disallow: /account-deletion/confirm/
 Disallow: /demo/
 Disallow: /support/
+Disallow: /plans/
 
 Sitemap: https://4datapoints.com/sitemap.xml

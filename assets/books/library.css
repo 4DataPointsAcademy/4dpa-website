@@ -135,7 +135,7 @@
 .lg-feat li span{font-size:13.5px;color:var(--mut)}
 .lg-feat .btns{margin-top:26px}
 @media (max-width:760px){.lg-feat{grid-template-columns:1fr}.lg-feat .cv{max-width:240px}.lg-feat ul{grid-template-columns:repeat(3,1fr);gap:10px 14px}}
-.lg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,24px)}
+.lg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,24px)}
 @media (max-width:980px){.lg-grid{grid-template-columns:1fr}}
 .lg{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--ob2);min-width:0}
 .lg .cv img{width:100%;aspect-ratio:935/1210;object-fit:cover;border-radius:4px;box-shadow:0 14px 28px rgba(0,0,0,.45)}

@@ -48,6 +48,14 @@ body{background:var(--ob)}
 .pc.feat p{color:rgba(255,255,255,.72)}
 .pc.feat .tg,.pc.feat .go span{color:var(--ch)}
 .pc.feat .go{color:var(--wh)}
+.pc.bmw{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding:0;overflow:hidden}
+.bmw-ph{position:relative;min-height:320px}
+.bmw-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 40%;transition:transform .6s ease}
+.pc.bmw:hover .bmw-ph img{transform:scale(1.03)}
+.bmw-tx{display:flex;flex-direction:column;padding:clamp(28px,3.4vw,48px)}
+.pc.bmw h3{font-size:clamp(1.7rem,1.2rem + 1.2vw,2.4rem)}
+.bmw-px{margin-top:18px;font:600 15px/1.4 var(--hf);color:var(--ch)}
+@media (max-width:760px){.pc.bmw{grid-template-columns:1fr}.bmw-ph{min-height:220px}}
 @media (max-width:980px){.paths{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.paths{grid-template-columns:1fr}}
 .fd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
@@ -97,10 +105,10 @@ body{background:var(--ob)}
   <div class="wrap">
     <span class="kick">Entrepreneurship · Division overview</span>
     <h1>Start it. Systemize it. <em>Scale it.</em></h1>
-    <p class="lede">We strategize your business with you, then build the back-end infrastructure and systems it runs on. For the nine-to-five worker ready to build something of their own, and the owner who's tired of running everything by hand.</p>
+    <p class="lede">Learn to build your business with Odis every week in Business Mentorship, or have our team build the back-end systems it runs on with Empire. For the nine-to-five worker ready to build something of their own, and the owner who's tired of running everything by hand.</p>
     <div class="btns">
-      <a class="btn btn-ch" href="/empire/assessment/" data-ev="ent_hero_assessment">Get a Free Business Assessment <span class="ar">→</span></a>
-      <a class="btn btn-ghost" href="#paths">See Every Option</a>
+      <a class="btn btn-ch" href="/business-mentorship/" data-ev="ent_hero_bm">Explore Business Mentorship <span class="ar">→</span></a>
+      <a class="btn btn-ghost" href="/empire/assessment/" data-ev="ent_hero_assessment">Get a Free Business Assessment</a>
     </div>
     <p class="crumbs"><a href="/">4 Data Points Academy</a> / Entrepreneurship</p>
   </div>
@@ -110,13 +118,14 @@ body{background:var(--ob)}
   <div class="wrap">
     <div class="sec-head split">
       <div><span class="kick">Everything in this division</span><h2 class="h2">Pick the starting point that fits where you are.</h2></div>
-      <p class="lede">Learn the foundations, get a straight answer on where your business is stuck, or have the whole back end built for you. Every path runs on the same eight areas.</p>
+      <p class="lede">Build it with Odis every week, learn the foundations, get a straight answer on where your business is stuck, or have the whole back end built for you. Every path runs on the same eight areas.</p>
     </div>
     <div class="paths">
-      <a class="pc feat" href="/empire/"><span class="tg">Strategy &amp; done-for-you systems</span><h3>Empire</h3><p>We plan the business with you, then build the website, CRM, booking, payments, follow-up and automation it runs on. Packages from Cornerstone to Builder, plus the Digital Product System.</p><span class="go">Explore Empire <span>→</span></span></a>
+      <a class="pc feat bmw" href="/business-mentorship/" data-ev="ent_paths_bm"><span class="bmw-ph"><img src="/assets/business-mentorship/card-open.jpg" alt="A business owner flipping the sign on her shop door to Open" width="1200" height="675" loading="lazy"></span><span class="bmw-tx"><span class="tg">New · Weekly live mentorship with Odis</span><h3>4DPA Business Mentorship</h3><p>A live class and group hot seat every Monday, 4:30 to 6:00 PM Pacific, that takes your business from idea to launch to growth. Twelve lessons, a workbook for each, and Odis in the room every week. First class: Monday, January 25, 2027.</p><span class="bmw-px">Group $4,997 · One-on-One $9,997 · Jumpstart $15,999</span><span class="go">Explore Business Mentorship <span>→</span></span></span></a>
+      <a class="pc" href="/empire/"><span class="tg">Strategy &amp; done-for-you systems</span><h3>Empire</h3><p>We plan the business with you, then build the website, CRM, booking, payments, follow-up and automation it runs on. Packages from Cornerstone to Builder, plus the Digital Product System.</p><span class="go">Explore Empire <span>→</span></span></a>
       <a class="pc" href="/empire/assessment/"><span class="tg">Free · start here</span><h3>Free Business Assessment</h3><p>Tell us about your business. Odis reviews it personally and replies within two business days with where it's stuck and what to fix first.</p><span class="go">Start the assessment <span>→</span></span></a>
       <a class="pc" href="#foundations"><span class="tg">Course</span><h3>Entrepreneur Foundations</h3><p>Offers, sales, marketing, operations and the financials every owner needs, step by step and at your own pace.</p><span class="go">How to get the course <span>→</span></span></a>
-      <a class="pc" href="/mentorship/#tier-jumpstart"><span class="tg">Mentorship + Empire</span><h3>Jumpstart Business Premier</h3><p>Real estate investing mentorship combined with Empire business strategy and infrastructure, for investors building a real company.</p><span class="go">See Jumpstart <span>→</span></span></a>
+      <a class="pc" href="/business-mentorship/#programs"><span class="tg">Mentorship + Empire</span><h3>Jumpstart Business Premier</h3><p>One-on-One business mentorship with the Empire Cornerstone setup and a year of consulting with Odis. Includes the Real Estate Investing Mentorship too.</p><span class="go">See Jumpstart <span>→</span></span></a>
       <a class="pc" href="/ventureu/"><span class="tg">Retreat · April 7–11, 2027</span><h3>VentureU Business Retreat</h3><p>Five days of hands-on business building in Medellín, Colombia, in person or live online.</p><span class="go">See the retreat <span>→</span></span></a>
       <a class="pc" href="/financing/"><span class="tg">Capital</span><h3>Business Financing Referrals</h3><p>Request business-purpose financing. Odis reviews each request and routes it to the right lending partner.</p><span class="go">Request financing <span>→</span></span></a>
     </div>
@@ -186,10 +195,10 @@ body{background:var(--ob)}
   <div class="wrap">
     <span class="kick">Not sure where to start?</span>
     <h2 class="h2">Find out where your business is stuck.</h2>
-    <p class="lede">The free business assessment takes a few minutes. Odis reviews it and tells you the right next step, whether that's a course, Empire or something else.</p>
+    <p class="lede">The free business assessment takes a few minutes. Odis reviews it and tells you the right next step, whether that's Business Mentorship, Empire, a course or something else.</p>
     <div class="btns">
       <a class="btn btn-ch" href="/empire/assessment/" data-ev="ent_cta_assessment">Get a Free Business Assessment <span class="ar">→</span></a>
-      <a class="btn btn-ghost" href="/talk/">Talk to Odis</a>
+      <a class="btn btn-ghost" href="/business-mentorship/" data-ev="ent_cta_bm">Explore Business Mentorship</a>
     </div>
   </div>
 </section>

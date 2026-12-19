@@ -61,6 +61,11 @@
           "mob": "Entrepreneurship Overview"
         },
         {
+          "label": "Business Mentorship",
+          "sub": "Weekly live classes and group hot seat with Odis",
+          "href": "/business-mentorship/"
+        },
+        {
           "label": "Business Strategy & Done-for-You Systems",
           "sub": "Empire: we plan it with you, then build it for you",
           "href": "/empire/",
@@ -228,6 +233,10 @@
         [
           "Entrepreneurship Overview",
           "/entrepreneurship/"
+        ],
+        [
+          "Business Mentorship",
+          "/business-mentorship/"
         ],
         [
           "Empire",

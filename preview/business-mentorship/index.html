@@ -32,6 +32,30 @@
 .bm-cur h3{margin:0 0 6px;font:700 17px/1.3 Manrope,sans-serif}
 .bm-cur p{margin:0;font-size:15px;line-height:1.5;opacity:.8}
 .tier a[aria-disabled]{opacity:.55;pointer-events:none}
+.bm-say{background:#101112;color:#fff;padding:clamp(96px,14vw,190px) 0}
+.say{margin:0;font:700 clamp(1.9rem,1rem + 3.1vw,3.7rem)/1.14 Manrope,sans-serif;letter-spacing:-.03em;max-width:24ch}
+.say em{font-style:normal;color:#C6A66B}
+.say .w{opacity:.16;transition:opacity .3s ease}
+.say .w.lit{opacity:1}
+.cj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.cj-l{position:sticky;top:110px}
+.cj-meter{display:flex;align-items:baseline;gap:10px;margin-top:36px;font-family:Manrope,sans-serif}
+.cj-meter b{font-size:clamp(64px,7.5vw,112px);line-height:.9;color:#9a7b3f;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cj-meter span{font-size:22px;opacity:.45}
+.cj-meter em{font-style:normal;margin-left:auto;font:600 13px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7A5F2C}
+.cj-bar{height:3px;background:rgba(16,17,18,.1);border-radius:3px;margin-top:16px;overflow:hidden}
+.cj-bar i{display:block;height:100%;width:8.33%;background:#C6A66B;transition:width .35s ease}
+.bm-cur.cj-r{grid-template-columns:1fr;position:relative;padding-left:30px}
+.cj-r:before,.cj-r:after{content:'';position:absolute;left:7px;top:10px;width:2px;border-radius:2px}
+.cj-r:before{bottom:10px;background:rgba(16,17,18,.1)}
+.cj-r:after{height:var(--p,0%);max-height:calc(100% - 20px);background:#C6A66B}
+.cj-r li{position:relative;transition:border-color .4s ease,box-shadow .4s ease,opacity .4s ease}
+.cj-r li:before{content:'';position:absolute;left:-29px;top:26px;width:12px;height:12px;border-radius:50%;background:#F5F2EB;border:2px solid rgba(16,17,18,.22);transition:background .4s ease,border-color .4s ease}
+.cj-live li{opacity:.5}
+.cj-live li.on{opacity:1;border-color:#C6A66B;box-shadow:0 12px 30px -20px rgba(122,95,44,.55)}
+.cj-r li.on:before{background:#C6A66B;border-color:#C6A66B}
+.vend img{will-change:transform}
+@media (max-width:900px){.cj{grid-template-columns:1fr}.cj-l{position:static}.cj-meter,.cj-bar{display:none}}
 </style>
 </head>
 <body class="no-js">
@@ -78,10 +102,13 @@
   </div>
   <p class="vc-line"><span>Founder, 4 Data Points Academy</span><span>U.S. Navy veteran</span><span>Licensed broker, CA &amp; GA</span></p>
 </div></section>
+<section class="bm-say" aria-label="Why this program"><div class="wrap">
+  <p class="say" id="say">Most businesses don’t fail for lack of ideas. They stall because nobody walks the owner through <em>the next step.</em> Every Monday, you get the next step, and a room full of people building with you.</p>
+</div></section>
 <section class="sec light" id="how" aria-labelledby="how-h"><div class="wrap">
   <div class="sec-head split">
     <div><span class="kick">How it works</span><h2 class="h2" id="how-h">One night a week. Real progress every week.</h2></div>
-    <p class="lede">Most people don’t fail for lack of ideas. They stall because nobody walks them through the next step. This program gives you the next step, every week.</p>
+    <p class="lede">Each Monday has two parts: a lesson you can put to work that week, and a group check-in where we work through whatever is in your way.</p>
   </div>
   <div class="sched rv">
     <h3><span>Every Monday</span>4:30 to 6:00 PM Pacific</h3>
@@ -99,24 +126,26 @@
     <div class="btns"><a class="btn btn-ink" href="#programs" data-explore="mentor">Explore the Programs <span class="ar" aria-hidden="true">&rarr;</span></a></div>
   </div>
 </div></section>
-<section class="sec light ivory2" id="curriculum" aria-labelledby="cur-h"><div class="wrap">
-  <div class="sec-head split">
-    <div><span class="kick">The curriculum</span><h2 class="h2" id="cur-h">Twelve lessons. Idea to launch.</h2></div>
+<section class="sec light ivory2" id="curriculum" aria-labelledby="cur-h"><div class="wrap cj">
+  <div class="cj-l"><div class="cj-stick">
+    <span class="kick">The curriculum</span><h2 class="h2" id="cur-h">Twelve lessons. Idea to launch.</h2>
     <p class="lede">One lesson a week, each with a slide deck, a workbook and a group check-in. The cycle repeats, so you can revisit any step as your business grows.</p>
-  </div>
-  <ol class="bm-cur">
-    <li class="rv"><b>01</b><div><h3>The idea and the plan</h3><p>Pressure-test the idea, define who you serve and write a plan you can actually follow.</p></div></li>
-    <li class="rv"><b>02</b><div><h3>Legal structure</h3><p>LLC, corporation or something else: pick the structure that fits and set it up correctly.</p></div></li>
-    <li class="rv"><b>03</b><div><h3>Licensing, permits and insurance</h3><p>Find what your industry, city and state require before you open the doors.</p></div></li>
-    <li class="rv"><b>04</b><div><h3>Funding and grants</h3><p>Startup costs, business credit, loans, grants and how to prepare before you ask.</p></div></li>
-    <li class="rv"><b>05</b><div><h3>Location and space</h3><p>Home, storefront, shared or virtual: zoning, leases and what the space has to do.</p></div></li>
-    <li class="rv"><b>06</b><div><h3>Offers, pricing and revenue model</h3><p>Package what you sell, price it to profit and plan more than one revenue stream.</p></div></li>
-    <li class="rv"><b>07</b><div><h3>Getting clients</h3><p>Where your first customers come from and a repeatable way to bring in more.</p></div></li>
-    <li class="rv"><b>08</b><div><h3>Brand and community</h3><p>Name, look, message and the community that keeps people coming back.</p></div></li>
-    <li class="rv"><b>09</b><div><h3>Systems and tech</h3><p>Website, CRM, booking, payments and follow-up that run while you work.</p></div></li>
-    <li class="rv"><b>10</b><div><h3>Operations and staffing</h3><p>Processes, contractors and your first hires, so the business doesn’t depend on you alone.</p></div></li>
-    <li class="rv"><b>11</b><div><h3>Money management</h3><p>Bookkeeping, separate accounts, taxes and reading your numbers every month.</p></div></li>
-    <li class="rv"><b>12</b><div><h3>Launch and scale</h3><p>Open, measure, adjust and grow: your 90-day launch plan and what comes after.</p></div></li>
+    <div class="cj-meter" aria-hidden="true"><b id="cj-n">01</b><span>/ 12</span><em id="cj-ph">Plan it</em></div>
+    <div class="cj-bar" aria-hidden="true"><i id="cj-fill"></i></div>
+  </div></div>
+  <ol class="bm-cur cj-r">
+    <li data-ph="Plan it"><b>01</b><div><h3>The idea and the plan</h3><p>Pressure-test the idea, define who you serve and write a plan you can actually follow.</p></div></li>
+    <li data-ph="Plan it"><b>02</b><div><h3>Legal structure</h3><p>LLC, corporation or something else: pick the structure that fits and set it up correctly.</p></div></li>
+    <li data-ph="Plan it"><b>03</b><div><h3>Licensing, permits and insurance</h3><p>Find what your industry, city and state require before you open the doors.</p></div></li>
+    <li data-ph="Plan it"><b>04</b><div><h3>Funding and grants</h3><p>Startup costs, business credit, loans, grants and how to prepare before you ask.</p></div></li>
+    <li data-ph="Build it"><b>05</b><div><h3>Location and space</h3><p>Home, storefront, shared or virtual: zoning, leases and what the space has to do.</p></div></li>
+    <li data-ph="Build it"><b>06</b><div><h3>Offers, pricing and revenue model</h3><p>Package what you sell, price it to profit and plan more than one revenue stream.</p></div></li>
+    <li data-ph="Build it"><b>07</b><div><h3>Getting clients</h3><p>Where your first customers come from and a repeatable way to bring in more.</p></div></li>
+    <li data-ph="Build it"><b>08</b><div><h3>Brand and community</h3><p>Name, look, message and the community that keeps people coming back.</p></div></li>
+    <li data-ph="Run and grow it"><b>09</b><div><h3>Systems and tech</h3><p>Website, CRM, booking, payments and follow-up that run while you work.</p></div></li>
+    <li data-ph="Run and grow it"><b>10</b><div><h3>Operations and staffing</h3><p>Processes, contractors and your first hires, so the business doesn’t depend on you alone.</p></div></li>
+    <li data-ph="Run and grow it"><b>11</b><div><h3>Money management</h3><p>Bookkeeping, separate accounts, taxes and reading your numbers every month.</p></div></li>
+    <li data-ph="Run and grow it"><b>12</b><div><h3>Launch and scale</h3><p>Open, measure, adjust and grow: your 90-day launch plan and what comes after.</p></div></li>
   </ol>
 </div></section>
 <section class="sec" id="stories" aria-labelledby="st-h"><div class="wrap">
@@ -185,5 +214,65 @@
 </div></footer>
 <div class="vsticky" id="vsticky"><a class="btn btn-ch" href="#programs" data-explore="sticky">Explore Programs · from $4,997</a><a class="lnk" href="#curriculum">Curriculum</a></div>
 <script src="/assets/mentorship/v3.js?v=20261127d" defer></script>
+<script>
+(function(){
+  var R = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var say = document.getElementById('say'), words = [];
+  if (say) {
+    (function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(t){
+            if (!t) return;
+            if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.appendChild(s); words.push(s);
+          });
+          n.parentNode.replaceChild(f, n);
+        } else if (n.nodeType === 1) { wrap(n); }
+      });
+    })(say);
+    if (R) words.forEach(function(w){ w.classList.add('lit'); });
+  }
+  var list = document.querySelector('.cj-r'), items = list ? Array.prototype.slice.call(list.children) : [];
+  var nEl = document.getElementById('cj-n'), phEl = document.getElementById('cj-ph'), fill = document.getElementById('cj-fill');
+  if (list && !R) list.classList.add('cj-live');
+  var endImg = document.querySelector('.vend img');
+  function tick(){
+    var vh = innerHeight, r, p;
+    if (say && !R) {
+      r = say.getBoundingClientRect();
+      p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.4)));
+      var k = Math.round(p * words.length);
+      for (var i = 0; i < words.length; i++) words[i].classList.toggle('lit', i < k);
+    }
+    if (list) {
+      r = list.getBoundingClientRect();
+      var line = vh * 0.6;
+      p = Math.max(0, Math.min(1, (line - r.top) / r.height));
+      list.style.setProperty('--p', (p * 100).toFixed(1) + '%');
+      var cur = 0;
+      items.forEach(function(li, i){
+        var b = li.getBoundingClientRect(), on = R || (b.top + b.height / 2 < line);
+        li.classList.toggle('on', on);
+        if (on) cur = i;
+      });
+      if (nEl) {
+        nEl.textContent = (cur < 9 ? '0' : '') + (cur + 1);
+        phEl.textContent = items[cur].getAttribute('data-ph');
+        fill.style.width = ((cur + 1) / items.length * 100).toFixed(1) + '%';
+      }
+    }
+    if (endImg && !R) {
+      r = endImg.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) endImg.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1) + 'px,0) scale(1.14)';
+    }
+  }
+  var q = false;
+  addEventListener('scroll', function(){ if (!q) { q = true; requestAnimationFrame(function(){ q = false; tick(); }); } }, { passive: true });
+  addEventListener('resize', tick);
+  tick();
+})();
+</script>
 </body>
 </html>

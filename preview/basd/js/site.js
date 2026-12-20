@@ -49,7 +49,10 @@ window.BASD_CONFIG = Object.assign({leadEndpoint: '', consultCalendarUrl: '', si
       if (n === 2) {
         const t = typeOf();
         s2.querySelectorAll('[data-for]').forEach(g => { g.hidden = !g.dataset.for.split(' ').includes(t); });
-        const sub = s2.querySelector('[data-submit]'); if (sub) sub.firstChild.textContent = t === 'consulting' ? 'Request a Consultation ' : t === 'multifamily' ? 'Request a Proposal ' : 'Request an Estimate ';
+        const sub = s2.querySelector('[data-submit]');
+        // a page can set its own button text: data-label, or data-label-<category> per chosen category
+        const own = sub && (sub.getAttribute('data-label-' + t) || sub.getAttribute('data-label'));
+        if (sub) sub.firstChild.textContent = own ? own + ' ' : t === 'consulting' ? 'Request a Consultation ' : t === 'multifamily' ? 'Request a Proposal ' : 'Request an Estimate ';
         (s2.querySelector('[data-for]:not([hidden]) input, [data-for]:not([hidden]) select, [data-for]:not([hidden]) textarea') || s2).focus();
       } else s1.querySelector('input').focus();
     };

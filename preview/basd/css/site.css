@@ -36,7 +36,10 @@ p{margin:0 0 1em;max-width:64ch}
 .nav .wrap{display:flex;align-items:center;gap:28px;width:100%}
 .logo img{height:56px;width:auto;transition:height .35s}.nav.solid .logo img{height:46px}
 .links{display:flex;gap:28px;margin:0 0 0 auto;list-style:none;padding:0}
-.links a{color:#fff;text-decoration:none;font:600 16px Manrope;padding:8px 0;border-bottom:2px solid transparent}
+.links a{color:#fff;text-decoration:none;font:600 16px Manrope;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav .btn{white-space:nowrap}
+@media (min-width:1021px) and (max-width:1300px){.links{gap:16px}.links a{font-size:14.5px}.nav .wrap{gap:18px}.logo img{height:46px}.nav .btn{padding:0 16px;font-size:14px}}
+@media (min-width:1021px) and (max-width:1180px){.links{gap:13px}.links a{font-size:14px}.nav .wrap{gap:16px}.nav .btn{padding:0 14px}}
 .links a:hover,.links a[aria-current]{border-color:var(--copper)}
 .nav .btn{min-height:46px;padding:0 20px;font-size:15px}
 .menu{display:none;margin-left:auto;background:none;border:2px solid rgba(255,255,255,.5);color:#fff;width:48px;height:48px;font:700 22px/1 Manrope;cursor:pointer}

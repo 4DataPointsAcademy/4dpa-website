@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+/* 4DPA white-label login page (app.4datapoints.com), v2. Scoped to .hl_login so the rest of the CRM is untouched. */
+.hl_login{min-height:100vh;font-family:Inter,Arial,sans-serif;background:linear-gradient(100deg,rgba(16,17,18,.97) 0%,rgba(16,17,18,.90) 45%,rgba(16,17,18,.62) 100%),url('https://4datapoints.com/assets/empire-implementation/banner.jpg') center/cover no-repeat #101112}
+.hl_login .hl_login--header{position:absolute;top:0;left:0;right:0;z-index:2;background:transparent!important;border:0!important;box-shadow:none!important}
+.hl_login .hl_login--header a{display:none!important}
+.hl_login .hl_login--header .container-fluid{justify-content:flex-end!important}
+.hl_login .language-dropdown-container{opacity:.5;margin:18px 10px 0 0}
+.hl_login .language-label{color:#D8D2C6!important}
+.hl_login .language-dropdown-container select{background:rgba(16,17,18,.6)!important;color:#D8D2C6!important;border-color:#303236!important}
+.hl_login .hl_login--body{background:transparent!important;padding:0!important}
+.hl_login .hl_login--body>.container-fluid{display:grid!important;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto;column-gap:72px;align-content:center;max-width:1120px;min-height:100vh;margin:0 auto;padding:60px 40px!important}
+.hl_login .hl_login--body>.container-fluid::before{grid-column:1;grid-row:1;align-self:end;content:"Your business,\A run from one place.";white-space:pre-line;font-family:'Libre Baskerville',Georgia,serif;font-size:44px;line-height:1.18;color:#F5F2EB;padding-top:190px;background:url('https://files.leadconnectorhq.com/file/6acd7c8504c496731f3f1ea6/4datapoints-logo.png') no-repeat left top/240px auto}
+.hl_login .hl_login--body>.container-fluid::after{grid-column:1;grid-row:2;align-self:start;content:"Leads, messages, calendar and payments, all in your Empire command center.\A\A Need help?  info@4datapoints.com  \00B7  702-710-8030";white-space:pre-line;font-size:17px;line-height:1.6;color:#c9c3b7;max-width:470px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(198,166,107,.45)}
+.hl_login .card{grid-column:2;grid-row:1/span 2;align-self:center;width:100%;background:#F5F2EB!important;border:0!important;border-top:4px solid #C6A66B!important;border-radius:6px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;margin:0!important}
+.hl_login .card-body{padding:40px 40px 32px!important}
+.hl_login .login-card-heading::before{content:"EMPIRE BY 4 DATA POINTS ACADEMY";display:block;font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:.18em;color:#7a5f2c;margin-bottom:12px}
+.hl_login .login-card-heading{text-align:left!important}
+.hl_login .login-card-heading .heading2{font-family:'Libre Baskerville',Georgia,serif!important;font-weight:700!important;font-size:25px!important;color:#101112!important;text-align:left!important}
+.hl_login .hl-text-input-label{color:#303236!important;font-weight:600!important}
+.hl_login .hl-text-input{background:#fff!important;border:1px solid #D8D2C6!important;border-radius:4px!important;height:48px}
+.hl_login .hl-text-input:focus{border-color:#C6A66B!important;box-shadow:0 0 0 3px rgba(198,166,107,.25)!important}
+.hl_login .hl-btn{background:#101112!important;border:1px solid #101112!important;color:#fff!important;height:50px;border-radius:4px!important;font-weight:600!important;letter-spacing:.02em;transition:background .15s,color .15s}
+.hl_login .hl-btn:hover{background:#C6A66B!important;border-color:#C6A66B!important;color:#101112!important}
+.hl_login .forgot-password,.hl_login .foot-note a{color:#7a5f2c!important}
+.hl_login .foot-note{color:#4e5157!important}
+@media (max-width:960px){
+.hl_login .hl_login--body>.container-fluid{grid-template-columns:minmax(0,1fr);row-gap:28px;padding:70px 20px 40px!important;max-width:520px}
+.hl_login .hl_login--body>.container-fluid::before{font-size:30px;padding-top:140px;background-size:180px auto;text-align:center;background-position:center top}
+.hl_login .card{grid-column:1;grid-row:2}
+.hl_login .hl_login--body>.container-fluid::after{grid-column:1;grid-row:3;text-align:center;font-size:15px;margin:0 auto}
+}

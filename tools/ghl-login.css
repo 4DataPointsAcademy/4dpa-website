@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
+/* 4DPA white-label login page (app.4datapoints.com). Scoped to .hl_login so the rest of the CRM is untouched. */
+.hl_login{min-height:100vh;background:#101112 radial-gradient(1100px 520px at 50% -8%,rgba(198,166,107,.22),rgba(16,17,18,0) 70%);font-family:Inter,Arial,sans-serif}
+.hl_login .hl_login--header{background:transparent!important;border:0!important;box-shadow:none!important;padding-top:28px}
+.hl_login .hl_login--header .container-fluid{justify-content:center!important;position:relative}
+.hl_login .hl_login--header a img{height:96px!important;width:auto!important;max-height:none!important;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.hl_login .language-dropdown-container{position:absolute;right:24px;top:50%;transform:translateY(-50%);opacity:.55}
+.hl_login .language-label{color:#D8D2C6!important}
+.hl_login .language-dropdown-container select{background:#1c1d1f!important;color:#D8D2C6!important;border-color:#303236!important}
+.hl_login .hl_login--body{background:transparent!important;padding-top:12px}
+.hl_login .hl_login--body .container-fluid::before{content:"Your business command center";display:block;text-align:center;font-family:'Libre Baskerville',Georgia,serif;font-size:26px;line-height:1.3;color:#F5F2EB;margin:0 auto 22px;max-width:520px}
+.hl_login .card{background:#F5F2EB!important;border:0!important;border-top:4px solid #C6A66B!important;border-radius:6px!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important;max-width:460px;margin:0 auto}
+.hl_login .card-body{padding:36px 40px 30px!important}
+.hl_login .login-card-heading::before{content:"EMPIRE BY 4 DATA POINTS ACADEMY";display:block;text-align:center;font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:.18em;color:#7a5f2c;margin-bottom:12px}
+.hl_login .login-card-heading .heading2{font-family:'Libre Baskerville',Georgia,serif!important;font-weight:700!important;font-size:24px!important;color:#101112!important}
+.hl_login .hl-text-input-label{color:#303236!important;font-weight:600!important}
+.hl_login .hl-text-input{background:#fff!important;border:1px solid #D8D2C6!important;border-radius:4px!important;height:46px}
+.hl_login .hl-text-input:focus{border-color:#C6A66B!important;box-shadow:0 0 0 3px rgba(198,166,107,.25)!important}
+.hl_login .hl-btn{background:#101112!important;border:1px solid #101112!important;color:#fff!important;height:48px;border-radius:4px!important;font-weight:600!important;letter-spacing:.02em}
+.hl_login .hl-btn:hover{background:#C6A66B!important;border-color:#C6A66B!important;color:#101112!important}
+.hl_login .forgot-password,.hl_login .foot-note a{color:#7a5f2c!important}
+.hl_login .foot-note{color:#4e5157!important}
+.hl_login .hl_login--body .container-fluid::after{content:"Need help? info@4datapoints.com  \00B7  702-710-8030";display:block;text-align:center;font-size:13px;color:#a7a196;margin:22px auto 40px}

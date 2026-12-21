@@ -50,3 +50,5 @@ input[type=file]{padding:13px}
 @media (max-width:560px){.fs,.cards{grid-template-columns:minmax(0,1fr)}.q.half{grid-column:1/-1}.cards span{min-height:0}.bar .w{gap:14px}.nav .btn{flex:1;padding:0 14px}.nav .b{flex:0 0 auto}.li .first b::after{display:block;margin:2px 0 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.hero,.bar,.foot,.save{display:none}.us{color:#000;background:none;position:static}.us li span{color:#333}}
+
+.li .lk{margin-top:8px}.li .lk a{color:var(--chd);font-weight:600;text-decoration:underline;text-underline-offset:3px}

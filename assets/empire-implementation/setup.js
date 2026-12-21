@@ -18,7 +18,7 @@
     d.items.forEach(function (i) {
       if (i.who === 'us') { var li = el('li'); li.appendChild(el('b', '', i.t)); li.appendChild(el('span', '', i.d)); return u.appendChild(li); }
       var l = el('li', (i.first ? 'first ' : '') + (done.indexOf(i.id) > -1 ? 'on' : '')), lb = el('label'), c = el('input'), t = el('div'); c.type = 'checkbox'; c.checked = done.indexOf(i.id) > -1;
-      t.appendChild(el('b', '', i.t)); t.appendChild(el('span', '', i.d)); lb.appendChild(c); lb.appendChild(t); l.appendChild(lb); y.appendChild(l);
+      t.appendChild(el('b', '', i.t)); t.appendChild(el('span', '', i.d)); if (i.u) { var k = el('span', 'lk'); i.u.forEach(function (x, j) { if (j) k.appendChild(document.createTextNode('  ·  ')); var an = el('a', '', x[0]); an.href = x[1]; an.target = '_blank'; an.rel = 'noopener'; k.appendChild(an); }); t.appendChild(k); } lb.appendChild(c); lb.appendChild(t); l.appendChild(lb); y.appendChild(l);
       c.addEventListener('change', function () { var want = c.checked; l.classList.toggle('on', want); post({ action: 'toggle', token: token, id: i.id, done: want }).then(function (r) { done = r.done; count(); $('lerr').hidden = true; }).catch(function () { c.checked = !want; l.classList.toggle('on', !want); $('lerr').hidden = false; }); });
     });
     count();

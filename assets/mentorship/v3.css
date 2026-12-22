@@ -150,7 +150,7 @@ p{margin:0}
 .num{display:flex;align-items:center;background:#0c0d0e;border:1px solid var(--gr2);border-radius:10px;padding:0 12px;height:44px;min-width:128px}
 .num span{color:var(--mut);font:500 15px var(--hf)}
 .num input{width:100%;min-width:0;background:transparent;border:0;color:var(--wh);font:600 17px var(--hf);text-align:right;font-variant-numeric:tabular-nums;padding:0 0 0 4px}
-.num input:focus{outline:none}
+.num input:focus{outline:none}.num input:focus-visible{outline:2px solid var(--gold,#C6A66B);outline-offset:2px}
 .num:focus-within{border-color:var(--ch)}
 .fld small{display:block;font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.45}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:10px 0 0;cursor:pointer;--p:50%}

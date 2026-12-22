@@ -74,7 +74,7 @@ html{scroll-padding-top:90px}
 .calc-in .num{display:flex;align-items:center;border:1px solid #cfcab9;border-radius:8px;padding:0 10px;background:#fff}
 .calc-in .num span{color:var(--muted)}
 .calc-in .num input{border:0;width:100%;font:600 16px var(--body);padding:9px 4px;background:transparent;text-align:right;font-variant-numeric:tabular-nums}
-.calc-in .num input:focus{outline:none}
+.calc-in .num input:focus{outline:none}.calc-in .num input:focus-visible{outline:2px solid var(--gold,#C6A66B);outline-offset:2px}
 .calc-in .num:focus-within{outline:2px solid var(--gold);outline-offset:1px}
 .calc-in p{font-size:.86rem;color:var(--muted)}
 .calc-out{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--ink);color:var(--paper);border-radius:var(--r);overflow:hidden}

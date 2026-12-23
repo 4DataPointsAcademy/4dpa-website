@@ -62,6 +62,11 @@
 <style>
   .ea .lead-form .grp:not(.on){display:none}
   .ea .money{position:relative}
+  .ea .lead-form h2.sec{font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:1.15rem;line-height:1.25;color:#16140F;margin:6px 0 0}
+  .ea .lead-form .cond:not(.on){display:none}
+  .ea .lead-form .q{display:grid;gap:8px}
+  .ea .lead-form #g-business .row2>label{grid-template-rows:1fr auto}
+  .ea .lead-form .q>span{font-size:.88rem;font-weight:500}
   .ea .state{padding:20px;border:1px dashed rgba(201,168,76,.5);border-radius:10px;color:var(--cream-dim);line-height:1.6}
 </style>
 <script src="/assets/track.js?v=2" async></script>
@@ -111,7 +116,7 @@
   <section class="ea-body"><div class="wrap ea-grid">
     <aside class="ea-side">
       <ol>
-        <li><span><b>Answer what you know</b>About five minutes. Estimates are fine.</span></li>
+        <li><span><b>Answer what you know</b><span id="howlong">About five minutes.</span> Estimates are fine.</span></li>
         <li><span><b>We prepare your file</b>Odis reviews your answers.</span></li>
         <li><span><b>We match you</b>Your file goes to the lending partner that fits, and they contact you with terms.</span></li>
       </ol>
@@ -120,14 +125,56 @@
     <div>
       <div class="state" id="state">Loading your intake…</div>
       <form class="lead-form" id="in-form" novalidate style="display:none">
-        <fieldset class="grp" id="g-business"><legend>Your business</legend>
-  <div class="row2"><label><span>Industry <span class="req">*</span></span><input name="industry" type="text" placeholder="e.g. trucking, salon, construction"></label><label><span>Time in business <span class="req">*</span></span><select name="time_in_business"><option value="" selected disabled>Choose one</option><option>Not started yet</option><option>Under 1 year</option><option>1 to 2 years</option><option>2 to 5 years</option><option>5+ years</option></select></label></div>
-  <div class="row2"><label><span>Annual revenue <span class="req">*</span></span><input name="annual_revenue" type="text" inputmode="numeric" placeholder="$"></label><label><span>Average monthly bank deposits <span class="req">*</span></span><input name="monthly_deposits" type="text" inputmode="numeric" placeholder="$"></label></div>
-  <div style="display:grid;gap:8px"><span style="font-size:.88rem;font-weight:500">What will the money be used for? <span class="req">*</span> <span class="hint">Choose all that apply</span></span><div class="chips"><label class="chip"><input type="checkbox" name="use_of_funds" value="Working capital"><span>Working capital</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Equipment"><span>Equipment</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Expansion"><span>Expansion</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Buying a business"><span>Buying a business</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Payroll"><span>Payroll</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Inventory"><span>Inventory</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Refinance debt"><span>Refinance debt</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Other"><span>Other</span></label></div></div>
-  <div class="row2"><label><span>Type of financing wanted <span class="req">*</span></span><select name="product"><option value="" selected disabled>Choose one</option><option>Line of credit</option><option>Term loan</option><option>SBA loan</option><option>Equipment financing</option><option>Not sure</option></select></label><label><span>Existing business debt (balance) <span class="hint">(optional)</span></span><input name="existing_debt" type="text" inputmode="numeric" placeholder="$"></label></div>
-  <div class="row2"><label><span>Any open merchant cash advances? <span class="req">*</span></span><select name="has_mca"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label><label><span>Does the business have an EIN? <span class="req">*</span></span><select name="has_ein"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label></div>
-  <div class="row2"><label><span>Collateral available <span class="hint">(optional)</span></span><input name="collateral" type="text" placeholder="e.g. equipment, real estate, receivables"></label><label><span>Business website <span class="hint">(optional)</span></span><input name="business_website" type="text" placeholder="https://"></label></div>
-  <label><span>Anything else a lender should know? <span class="hint">(optional)</span></span><textarea name="notes" rows="4"></textarea></label>
+        <fieldset class="grp" id="g-business">
+  <h2 class="sec">The business</h2>
+  <div class="row2"><label><span>Legal business name <span class="req">*</span></span><input name="legal_name" type="text" maxlength="200" placeholder="As it appears on your tax return"></label><label><span>Name you do business under (DBA) <span class="hint">(optional)</span></span><input name="dba" type="text" maxlength="200" placeholder="If different"></label></div>
+  <div class="row2"><label><span>Business address <span class="req">*</span></span><input name="business_address" type="text" maxlength="200" placeholder="Street, city, state, ZIP"></label><label><span>Where do you operate? <span class="req">*</span></span><select name="location_type"><option value="" selected disabled>Choose one</option><option>Rented space</option><option>Space I own</option><option>From home</option><option>Mobile or on job sites</option><option>Online only</option><option>No location yet</option></select></label></div>
+  <label><span>Industry <span class="req">*</span></span><input name="industry" type="text" maxlength="200" placeholder="e.g. trucking, salon, construction"></label>
+  <label><span>What does the business do, and who pays you? <span class="req">*</span></span><textarea name="what_you_do" rows="3" maxlength="3000" placeholder="A few sentences: what you sell, who your customers are, how you get paid."></textarea></label>
+  <div class="row2"><label><span>Time in business <span class="req">*</span></span><select name="time_in_business"><option value="" selected disabled>Choose one</option><option>Not started yet</option><option>Under 6 months</option><option>6 to 12 months</option><option>1 to 2 years</option><option>2 to 5 years</option><option>5+ years</option></select></label><label><span>Date it was formed or started <span class="hint">(optional)</span></span><input type="date" name="start_date"></label></div>
+  <div class="row2"><label><span>Does the business have an EIN? <span class="req">*</span></span><select name="has_ein"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label><label><span>Does it have its own business bank account? <span class="req">*</span></span><select name="business_account"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label></div>
+  <div class="row2"><label><span>Number of employees <span class="hint">(optional)</span></span><input name="employees" type="text" inputmode="numeric" placeholder="0 if none"></label><label><span>Business website <span class="hint">(optional)</span></span><input name="business_website" type="text" maxlength="200" placeholder="https://"></label></div>
+  <div class="sep"></div>
+  <h2 class="sec">Ownership</h2>
+  <div class="row2"><label><span>What percent do you own? <span class="req">*</span></span><input name="ownership_pct" type="text" inputmode="numeric" placeholder="e.g. 100"></label><label><span>Your experience in this industry <span class="req">*</span></span><select name="experience"><option value="" selected disabled>Choose one</option><option>None yet</option><option>Under 2 years</option><option>2 to 5 years</option><option>5 to 10 years</option><option>10+ years</option></select></label></div>
+  <label><span>Other owners <span class="hint">(optional)</span></span><textarea name="other_owners" rows="3" maxlength="3000" placeholder="Name, percent owned and credit score range for each one. Leave blank if you own it all."></textarea></label>
+  <label><span>Will every owner with 20% or more sign a personal guarantee if a lender asks? <span class="req">*</span></span><select name="guarantee"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option><option>Need to talk about it</option></select></label>
+  <div class="sep"></div>
+  <h2 class="sec">Sales and cash flow</h2>
+  <div class="row2"><label><span>Sales in the last 12 months <span class="req">*</span></span><input name="annual_revenue" type="text" inputmode="numeric" placeholder="$ (0 if none yet)"></label><label><span>Sales on your last business tax return <span class="hint">(optional)</span></span><input name="prior_year_revenue" type="text" inputmode="numeric" placeholder="$"></label></div>
+  <div class="row2"><label><span>Did the business make a profit last year? <span class="req">*</span></span><select name="profit_status"><option value="" selected disabled>Choose one</option><option>Made a profit</option><option>Broke even</option><option>Had a loss</option><option>Not open last year</option></select></label><label><span>About how much was the profit or loss? <span class="hint">(optional)</span></span><input name="net_profit" type="text" inputmode="numeric" placeholder="$"></label></div>
+  <div class="row2"><label><span>Average monthly deposits into the business account <span class="req">*</span></span><input name="monthly_deposits" type="text" inputmode="numeric" placeholder="$ (0 if none yet)"></label><label><span>Balance you usually keep in the account <span class="req">*</span></span><input name="avg_daily_balance" type="text" inputmode="numeric" placeholder="$"></label></div>
+  <div class="row2"><label><span>Overdrafts or returned payments in the last 3 months <span class="req">*</span></span><select name="overdrafts"><option value="" selected disabled>Choose one</option><option>None</option><option>1 to 3</option><option>4 to 6</option><option>7 or more</option><option>No business account yet</option></select></label><label><span>Monthly credit and debit card sales <span class="hint">(optional)</span></span><input name="card_sales" type="text" inputmode="numeric" placeholder="$"></label></div>
+  <label><span>Unpaid invoices customers owe you <span class="hint">(optional)</span></span><input name="receivables" type="text" inputmode="numeric" placeholder="$"></label>
+  <div class="sep"></div>
+  <h2 class="sec">What you already owe</h2>
+  <div class="row2"><label><span>Total business debt <span class="req">*</span></span><input name="existing_debt" type="text" inputmode="numeric" placeholder="$ (0 if none)"></label><label><span>Total monthly payments on that debt <span class="req">*</span></span><input name="debt_payments" type="text" inputmode="numeric" placeholder="$ (0 if none)"></label></div>
+  <label><span>List each loan, card or line <span class="hint">(optional)</span></span><textarea name="debt_list" rows="3" maxlength="3000" placeholder="One per line: lender, balance, monthly payment, what secures it. Example: Chase truck loan, $18,000, $540, the truck"></textarea></label>
+  <label><span>Any open merchant cash advances? <span class="req">*</span></span><select name="has_mca"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label>
+  <label class="cond" data-when="has_mca"><span>For each advance: company, balance left, and daily or weekly payment <span class="req">*</span></span><textarea name="mca_details" rows="3" maxlength="3000" placeholder="e.g. ABC Funding, $12,000 left, $180 a day"></textarea></label>
+  <div class="sep"></div>
+  <h2 class="sec">The money you need</h2>
+  <div class="row2"><label><span>Type of financing you want <span class="req">*</span></span><select name="product"><option value="" selected disabled>Choose one</option><option>Line of credit</option><option>Term loan</option><option>SBA loan</option><option>Equipment financing</option><option>Invoice financing</option><option>Business acquisition loan</option><option>Startup financing</option><option>Not sure</option></select></label><label><span>Smallest amount that would still work <span class="hint">(optional)</span></span><input name="minimum_amount" type="text" inputmode="numeric" placeholder="$"></label></div>
+  <div class="q" role="group" aria-label="What will the money be used for?"><span>What will the money be used for? <span class="req">*</span> <span class="hint">Choose all that apply</span></span><div class="chips"><label class="chip"><input type="checkbox" name="use_of_funds" value="Working capital"><span>Working capital</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Equipment"><span>Equipment</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Expansion"><span>Expansion</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Buying a business"><span>Buying a business</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Payroll"><span>Payroll</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Inventory"><span>Inventory</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Marketing"><span>Marketing</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Build-out or repairs"><span>Build-out or repairs</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Refinance debt"><span>Refinance debt</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Startup costs"><span>Startup costs</span></label><label class="chip"><input type="checkbox" name="use_of_funds" value="Other"><span>Other</span></label></div></div>
+  <label><span>Break it down in dollars <span class="req">*</span></span><textarea name="use_breakdown" rows="3" maxlength="3000" placeholder="e.g. $30,000 truck, $12,000 inventory, $8,000 three months of payroll"></textarea></label>
+  <label><span>How will the business pay it back? <span class="req">*</span></span><textarea name="repayment_plan" rows="3" maxlength="3000" placeholder="e.g. The second truck adds two routes. I already have the contracts."></textarea></label>
+  <div class="row2"><label><span>Monthly payment you could handle <span class="hint">(optional)</span></span><input name="comfortable_payment" type="text" inputmode="numeric" placeholder="$"></label><label><span>Your own money going into this <span class="hint">(optional)</span></span><input name="own_money" type="text" inputmode="numeric" placeholder="$"></label></div>
+  <label><span>Collateral, and about what it is worth <span class="hint">(optional)</span></span><input name="collateral" type="text" maxlength="200" placeholder="e.g. paid-off truck, $25,000"></label>
+  <div class="sep"></div>
+  <h2 class="sec">Things a lender will find</h2>
+  <p class="hint" style="margin:0">A yes doesn't automatically rule you out. It helps us pick the right lender and explain it up front.</p>
+  <div class="row2"><label><span>Are all business and personal tax returns filed? <span class="req">*</span></span><select name="taxes_filed"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option><option>On extension</option></select></label><label><span>Any unpaid taxes or tax liens? <span class="req">*</span></span><select name="tax_debt"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label></div>
+  <label class="cond" data-when="tax_debt"><span>How much is owed, to whom, and is there a payment plan? <span class="req">*</span></span><textarea name="tax_debt_details" rows="3" maxlength="3000" placeholder=""></textarea></label>
+  <label><span>Any judgments, lawsuits or collections? <span class="req">*</span></span><select name="legal"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label>
+  <label class="cond" data-when="legal"><span>What happened, how much, and where does it stand? <span class="req">*</span></span><textarea name="legal_details" rows="3" maxlength="3000" placeholder=""></textarea></label>
+  <label><span>Past due or defaulted on an SBA, EIDL, student or other government loan? <span class="req">*</span></span><select name="gov_debt"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label>
+  <label class="cond" data-when="gov_debt"><span>Which loan, how much, and where does it stand? <span class="req">*</span></span><textarea name="gov_debt_details" rows="3" maxlength="3000" placeholder=""></textarea></label>
+  <label><span>Turned down for business financing in the last 6 months? <span class="req">*</span></span><select name="turned_down"><option value="" selected disabled>Choose one</option><option>Yes</option><option>No</option></select></label>
+  <label class="cond" data-when="turned_down"><span>Who turned you down, and what reason did they give? <span class="req">*</span></span><textarea name="turned_down_details" rows="3" maxlength="3000" placeholder=""></textarea></label>
+  <div class="sep"></div>
+  <h2 class="sec">Documents you have ready</h2>
+  <div class="q" role="group" aria-label="Check what you could send a lender this week"><span>Check what you could send a lender this week <span class="req">*</span> <span class="hint">Don&#x27;t send them here. The lender collects them through their own secure application.</span></span><div class="chips"><label class="chip"><input type="checkbox" name="documents" value="Business bank statements (last 6 months)"><span>Business bank statements (last 6 months)</span></label><label class="chip"><input type="checkbox" name="documents" value="Business tax returns (last 3 years)"><span>Business tax returns (last 3 years)</span></label><label class="chip"><input type="checkbox" name="documents" value="Personal tax returns (last 3 years)"><span>Personal tax returns (last 3 years)</span></label><label class="chip"><input type="checkbox" name="documents" value="Year-to-date profit and loss"><span>Year-to-date profit and loss</span></label><label class="chip"><input type="checkbox" name="documents" value="Balance sheet"><span>Balance sheet</span></label><label class="chip"><input type="checkbox" name="documents" value="List of business debts"><span>List of business debts</span></label><label class="chip"><input type="checkbox" name="documents" value="EIN letter"><span>EIN letter</span></label><label class="chip"><input type="checkbox" name="documents" value="Formation papers or operating agreement"><span>Formation papers or operating agreement</span></label><label class="chip"><input type="checkbox" name="documents" value="Business license"><span>Business license</span></label><label class="chip"><input type="checkbox" name="documents" value="Business plan or projections"><span>Business plan or projections</span></label><label class="chip"><input type="checkbox" name="documents" value="Quote, invoice or purchase agreement"><span>Quote, invoice or purchase agreement</span></label><label class="chip"><input type="checkbox" name="documents" value="None yet"><span>None yet</span></label></div></div>
+  <label><span>Anything else a lender should know? <span class="hint">(optional)</span></span><textarea name="notes" rows="3" maxlength="3000" placeholder=""></textarea></label>
 </fieldset>
         <fieldset class="grp" id="g-re"><legend>The deal</legend>
   <div class="row2"><label><span>Loan purpose <span class="req">*</span></span><select name="loan_purpose"><option value="" selected disabled>Choose one</option><option>Purchase</option><option>Refinance</option><option>Cash-out refinance</option></select></label><label><span>Strategy <span class="req">*</span></span><select name="strategy"><option value="" selected disabled>Choose one</option><option>Fix & flip</option><option>BRRRR</option><option>Rental (DSCR)</option><option>Bridge</option><option>New construction</option><option>Multifamily 5+ units</option><option>Commercial</option><option>Land</option></select></label></div>
@@ -178,16 +225,25 @@
       cat = d.category;
       document.getElementById('hello').textContent = 'Thanks, ' + d.first_name + '. Let\u2019s get the details.';
       var biz = cat === 'business';
+      if (biz) document.getElementById('howlong').textContent = 'About 15 minutes. Have your last tax return and a recent bank statement nearby.';
       document.getElementById('g-business').classList.toggle('on', biz);
       document.getElementById('g-re').classList.toggle('on', !biz);
       document.getElementById('g-gap').classList.toggle('on', cat === 'closing_costs');
       // disable inputs in the hidden group so they are not read
       [].slice.call(f.querySelectorAll('.grp:not(.on) input, .grp:not(.on) select, .grp:not(.on) textarea')).forEach(function (el) { el.disabled = true; });
-      st.style.display = 'none'; f.style.display = 'grid';
+      cond(); st.style.display = 'none'; f.style.display = 'grid';
     })
     .catch(function () { msg('We couldn\u2019t load your intake. Please refresh, or call or text 702-710-8030.'); });
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fail(m) { err.textContent = m; err.style.display = 'block'; }
+  function fail(m, el) { err.textContent = m; err.style.display = 'block'; var at = el && (el.closest('.row2') || el.closest('.q') || el.closest('label')); (at || btn).insertAdjacentElement('afterend', err); if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center' }); } }
+  // follow-up questions open only when the answer above them is Yes
+  function cond() {
+    [].slice.call(f.querySelectorAll('.cond')).forEach(function (l) {
+      var p = f.elements[l.getAttribute('data-when')], on = !!p && !p.disabled && p.value === 'Yes';
+      l.classList.toggle('on', on); l.querySelector('textarea').disabled = !on;
+    });
+  }
+  f.addEventListener('change', cond);
   f.addEventListener('submit', function (e) {
     e.preventDefault(); err.style.display = 'none';
     var data = { action: 'intake', t: t };
@@ -195,10 +251,19 @@
       if (!el.name) return;
       if (el.type === 'checkbox') { if (el.checked) (data[el.name] = data[el.name] || []).push(el.value); return; }
       var v = String(el.value || '').trim();
-      if (el.getAttribute('inputmode') === 'numeric') v = v.replace(/[$,\s]/g, '');
+      if (el.getAttribute('inputmode') === 'numeric') v = v.replace(/[$,%\s]/g, '');
       if (v) data[el.name] = v;
     });
-    if (cat === 'business' && !(data.use_of_funds || []).length) return fail('Please choose what the money will be used for.');
+    if (cat === 'business') {
+      var miss = [].slice.call(f.querySelectorAll('#g-business label:not(.chip), #g-business .q')).filter(function (l) {
+        if (!l.querySelector('.req') || (l.classList.contains('cond') && !l.classList.contains('on'))) return false;
+        var c = l.querySelector('input, select, textarea');
+        return c.type === 'checkbox' ? !l.querySelector('input:checked') : !String(c.value || '').trim();
+      })[0];
+      if (miss) return fail('Please answer: ' + miss.querySelector('span').firstChild.textContent.trim(), miss.querySelector('input, select, textarea'));
+      var bad = [].slice.call(f.querySelectorAll('#g-business input[inputmode=numeric]')).filter(function (i) { return i.value.trim() && !/^\d+(\.\d+)?$/.test(i.value.replace(/[$,%\s]/g, '')); })[0];
+      if (bad) return fail('Please enter a number only (no words): ' + bad.parentNode.querySelector('span').firstChild.textContent.trim(), bad);
+    }
     btn.disabled = true; btn.textContent = 'Sending...';
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.message || 'failed'); }); })

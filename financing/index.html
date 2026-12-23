@@ -424,6 +424,9 @@
     btn.disabled = blocked;
   }
   f.addEventListener('change', sync);
+  // /financing/?type=business#request opens with that choice already made
+  var pre = { business: 'business', 'real-estate': 'real_estate', 'closing-costs': 'closing_costs' }[new URLSearchParams(location.search).get('type')];
+  if (pre) { f.querySelector('input[name=category][value=' + pre + ']').checked = true; sync(); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     err.style.display = 'none';

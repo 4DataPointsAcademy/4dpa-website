@@ -19,7 +19,7 @@ h1{font-weight:700;letter-spacing:-.04em}
 .btn-gold{background:var(--gold);color:var(--ink)}
 .btn-gold:hover{background:var(--gold-lt)}
 .dark .btn-line,.dark2 .btn-line,.hero .btn-line,.sub-hero .btn-line{border-color:rgba(255,255,255,.38);border-width:1px}
-.eyebrow,.card .tag{color:#B8955A}
+.eyebrow,.card .tag{color:#7A5F2C}
 .dark .eyebrow,.dark2 .eyebrow,.hero .eyebrow,.sub-hero .eyebrow{color:var(--gold)}
 .light{background:var(--mist)}
 .card{border-radius:var(--r)}
@@ -32,4 +32,6 @@ h1{font-weight:700;letter-spacing:-.04em}
 #track h1,#track .re3d-h,#track .chapter h3,#track .chapter .key,#track .cta h3{font-family:var(--display)!important;letter-spacing:-.025em}
 #track .chapter .key{letter-spacing:.24em}
 #track .cta .btn{border-radius:999px!important;text-transform:none;letter-spacing:0;font:600 15px/1 var(--display);padding:16px 26px}
-.light .gold,.white .gold,.sub-hero.lite .gold{color:#B8955A}
+.light .gold,.white .gold,.sub-hero.lite .gold{color:#7A5F2C}
+
+.dark .card .go,.dark2 .card .go,.dark .card .tag,.dark2 .card .tag{color:var(--gold)}

@@ -415,3 +415,7 @@ img{height:auto}
 
 /* Dec 16 label cleanup */
 .ct .no{font:600 14px/1.3 var(--hf);letter-spacing:0}
+
+/* Fine print and links on black sections */
+.sec:not(.light) .fine{color:#A7A9AE}
+.sec:not(.light) .fine a,.sec:not(.light) p>a[href$="terms-of-service/"]{color:#C6A66B}

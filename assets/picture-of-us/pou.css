@@ -96,7 +96,7 @@ html:not(.fx) .pa,html:not(.fx) .pair .fog,html:not(.fx) .cap .c1{display:none}
 .vf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,100px);align-items:center;margin-top:clamp(32px,4vw,56px)}
 .vf dl{margin:0}.vf dl div{padding:22px 0;border-top:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
 .vf dt{font:700 1.25rem/1.25 var(--hf);letter-spacing:-.02em}.vf dd{margin:0;color:rgba(255,255,255,.82)}
-.vf .print{width:66%;transform:rotate(-4deg)}.vf .print+.print{margin:-9% 0 0 auto;transform:rotate(5deg)}.duo{max-width:440px;width:100%;justify-self:center}
+.vf .print{width:66%;transform:rotate(-4deg)}.vf .print+.print{margin:1% 0 0 auto;transform:rotate(5deg)}.duo{max-width:440px;width:100%;justify-self:center}
 
 /* 6. Dr. Alfred */
 .dra{background:var(--paper);color:var(--ink);overflow:hidden;position:relative}

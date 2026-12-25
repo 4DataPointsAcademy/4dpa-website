@@ -30,9 +30,9 @@
   function prgs(el){var r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
   function heroTick(){
     var W=stage.clientWidth,Hh=stage.clientHeight,m=small.matches,p=prgs(hero),t=E(clamp((p-.04)/.6));
-    var vh=m?Hh*.64:Hh,sq=!m&&W/Hh<1.4,S=m?Math.min(vh*.92,W*.92):Math.min(Hh*.86,W*(sq?.56:.5)),fx0=m?W*.5:W*(sq?.72:.66),fy0=m?vh*.5:vh*.5;
+    var vh=m?Hh*.64:Hh,sq=!m&&W/Hh<1.4,S=m?Math.min(vh*.92,W*.92):Math.min(Hh*.86,W*(sq?.66:.5)),fx0=m?W*.5:W*.66,fy0=m?vh*.5:S/2+Hh*.02;
     var x=L(0,fx0-S/2,t),y=L(0,fy0-S/2,t),w=L(W,S,t),h=L(vh,S,t);
-    var b=S*.055*t,bb=S*.2*t,scale=L(1,m?.74:.78,t),tx=m?W*.5:W*(sq?.7:.72),ty=m?Hh*.37:Hh*.5;
+    var b=S*.055*t,bb=S*.2*t,scale=L(1,m?.74:sq?.7:.78,t),tx=m?W*.5:W*(sq?.7:.72),ty=m?Hh*.37:Hh*.5;
     var cx=x+w/2,cy=y+h/2+(bb-b)/2;
     fv.style.clipPath='inset('+y.toFixed(1)+'px '+(W-x-w).toFixed(1)+'px '+(vh-y-h).toFixed(1)+'px '+x.toFixed(1)+'px)';
     card.style.opacity=t>0?1:0;card.style.left=(x-b)+'px';card.style.top=(y-b)+'px';card.style.width=(w+2*b)+'px';card.style.height=(h+b+bb)+'px';

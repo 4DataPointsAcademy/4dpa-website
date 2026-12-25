@@ -208,3 +208,16 @@ body.small{background:var(--paper);color:var(--ink)}
  .close .bgv{position:static;height:56vw;object-position:72% 50%}.close .wrap{padding-top:calc(56vw - 24px)}
  .close .wrap{display:block;min-height:0}.fcard{width:100%}
 }
+
+/* Wall texture and palm shadows */
+:root{--wl:url(/assets/picture-of-us/wall-light.webp) 0 0/520px;--wd:url(/assets/picture-of-us/wall-dark.webp) 0 0/520px}
+.light,.days,.dra,body.small{background:var(--paper) var(--wl)}
+.stage,.two-s,.villa,.price{background:var(--wine) var(--wd)}
+.what,.days,.qa,.price,.dra{position:relative;overflow:hidden;overflow:clip}
+.palm{position:absolute;z-index:0;pointer-events:none;width:min(1050px,84vw);aspect-ratio:1;background:url(/assets/picture-of-us/palm-shadow.webp) 0 0/100% 100% no-repeat}
+.palm.g{background-image:url(/assets/picture-of-us/palm-glow.webp)}
+.palm.tl{left:0;top:0}.palm.tr{right:0;top:0;scale:-1 1}.palm.bl{left:0;bottom:0;scale:1 -1}.palm.br{right:0;bottom:0;scale:-1 -1}
+.what .wrap,.days .wrap,.qa .wrap,.price .wrap,.two .wrap,.dra>.wrap,.dra .big{position:relative;z-index:1}
+.vcopy .wrap{position:relative;z-index:1}
+@media (max-width:760px){.palm{width:128vw}}
+.what .palm,.qa .palm,.dra .palm{height:100%;max-height:1050px;aspect-ratio:auto;background-size:100% auto;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}

@@ -77,12 +77,12 @@ function load(){if(loading)return;loading=true;cv=document.createElement('canvas
 if(document.readyState==='complete')setTimeout(load,600);else addEventListener('load',function(){setTimeout(load,900)});addEventListener('scroll',load,{passive:true,once:true});
 addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 var T16=Math.tan(16*Math.PI/180);
-function gear(i,asp,nar){var p=M.P[i],R=M.R[i];return nar?{x:p[0],y:p[1],d:(R+.35)/(T16*Math.min(.98,asp*1.02)),ox:0,oy:.4,tx:i%2?.26:-.26,ty:.1}:{x:p[0],y:p[1],d:(R+.5)/T16/.74,ox:.44,oy:0,tx:i%2?.34:-.3,ty:i%3?-.14:.16}}
+function gear(i,asp,nar){var p=M.P[i],R=M.R[i];return nar?{x:p[0],y:p[1],d:(R+.35)/(T16*Math.min(.98,asp*1.02)),ox:0,oy:.4,tx:i%2?.26:-.26,ty:.1}:{x:p[0],y:p[1],d:Math.min(15,(R+.5)/T16/.74/Math.min(1,asp/1.25)),ox:.44,oy:0,tx:i%2?.34:-.3,ty:i%3?-.14:.16}}
 function mix(a,b,t){var o={};for(var k in a)o[k]=a[k]+(b[k]-a[k])*t;return o}
-function target(mode,asp,now){var nar=innerWidth<901,o,run=nar?{x:-1.6,y:.2,d:17,ox:0,oy:.2,tx:-.24,ty:-.12}:{x:1.2,y:.2,d:Math.max(18.5,10.6/(T16*asp)),ox:.16,oy:0,tx:-.3,ty:-.15},jam={x:-2.35,y:-1.55,d:nar?8.2:6.4,ox:nar?0:.4,oy:nar?.36:0,tx:.24,ty:-.26};
- if(mode=='story'){var wide=nar?{x:.6,y:-.2,d:19,ox:0,oy:.42,tx:-.12,ty:-.1}:{x:0,y:.2,d:Math.max(20,11.4/(T16*asp)),ox:.2,oy:.12,tx:-.2,ty:-.12},g=sel>=0&&P0>1.15;
+function target(mode,asp,now){var nar=innerWidth<901,o,run=nar?{x:-1.6,y:.2,d:17,ox:0,oy:.2,tx:-.24,ty:-.12}:{x:1.2,y:.2,d:Math.min(23,Math.max(18.5,10.6/(T16*asp))),ox:.16,oy:0,tx:-.3,ty:-.15},jam={x:-2.35,y:-1.55,d:nar?8.2:6.4,ox:nar?0:.4,oy:nar?.36:0,tx:.24,ty:-.26};
+ if(mode=='story'){var wide=nar?{x:.6,y:-.2,d:19,ox:0,oy:.42,tx:-.12,ty:-.1}:{x:0,y:.2,d:Math.min(24,Math.max(20,11.4/(T16*asp))),ox:.2,oy:.12,tx:-.2,ty:-.12},g=sel>=0&&P0>1.15;
   o=g?gear(sel,asp,nar):mix(mix(run,jam,ss((P0-.4)/.4)),wide,ss((P0-1.12)/.35));if(g&&!nar)o.oy=.1;return[o,g?1:0,g?sel:fgi,P0<.6?1:0,P0<.55?0:1,1]}
- if(mode=='end')return[nar?{x:-1.5,y:-.6,d:15,ox:0,oy:.25,tx:.2,ty:-.2}:{x:.6,y:.4,d:Math.max(16.5,9.6/(T16*asp)),ox:0,oy:.12,tx:.26,ty:-.24},0,2,1,0,1];
+ if(mode=='end')return[nar?{x:-1.5,y:-.6,d:15,ox:0,oy:.25,tx:.2,ty:-.2}:{x:.6,y:.4,d:Math.min(22,Math.max(16.5,9.6/(T16*asp))),ox:0,oy:.12,tx:.26,ty:-.24},0,2,1,0,1];
  var fr2=freed?ss((now-freed)/2600):0;return[mix({x:-2.3,y:-1.7,d:nar?7:8,ox:.1,oy:nar?.1:.05,tx:-.3,ty:-.2},{x:-3.2,y:-.2,d:nar?11:13.5,ox:.1,oy:.05,tx:-.24,ty:-.14},fr2),0,2,freed?1.5:0,1,1]}
 var foc=0,bolt=0,fgi=2;
 function loop(now){requestAnimationFrame(loop);if(!M||document.hidden)return;var best=null,ba=0,h=innerHeight;hosts.forEach(function(x){var r=x.getBoundingClientRect(),a=Math.min(r.bottom,h)-Math.max(r.top,0);if(a>ba){ba=a;best=x}});if(!best||ba<8){last=now;return}

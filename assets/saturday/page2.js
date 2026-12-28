@@ -19,8 +19,8 @@ function step(k){$('#s1').hidden=k!=1;$('#s2').hidden=k!=2;$$('.prog i',f)[1].cl
 function one(){if(!v('first_name'))return bad('Please enter your first name.',E.first_name);if(!v('last_name'))return bad('Please enter your last name.',E.last_name);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))return bad('Please enter an email like name@company.com. That’s where your link goes.',E.email);if(v('phone').replace(/\D/g,'').length<10)return bad('Please enter your cell phone with area code.',E.phone);return true}
 var API='https://qqiqvxtbeswxnzqxcrye.supabase.co/functions/v1/saturday-register',hold='',resumed=false,u=new URLSearchParams(location.search),src=u.get('utm_source')||u.get('s')||'';
 function send(p,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||25000);return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:c.signal}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||!d.ok)throw new Error(d.message||'');return d})}).finally(function(){clearTimeout(t)})}
-function held(on){var h=$('#held');h.hidden=!on;if(on)h.textContent='Your seat is held for '+fmt(v('session'))+'.'}
-function two(on){held(on);step(2);$('#lg2').focus({preventScroll:true})}
+function seatMsg(on){var h=$('#held');h.hidden=!on;if(on)h.textContent='Your seat is held for '+fmt(v('session'))+'.'}
+function two(on){seatMsg(on);step(2);$('#lg2').focus({preventScroll:true})}
 /* the seat is held here; if saving fails, the questions still open and the last button sends everything */
 $('#nx').onclick=function(){if(!one())return;var b=this;if(b.disabled)return;b.disabled=true;b.textContent='Holding your seat...';
  send({step:'hold',hold:hold,session:v('session'),first_name:v('first_name'),last_name:v('last_name'),email:v('email'),phone:v('phone'),hp:v('hp'),page:location.pathname,source:src},9000).then(function(d){hold=d.hold||'';two(!!hold)}).catch(function(){two(false)}).finally(function(){b.disabled=false;b.textContent='Hold My Free Seat'})};

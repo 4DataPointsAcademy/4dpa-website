@@ -16,49 +16,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/mentorship/fonts/inter.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/mentorship/v3.css?v=20261224a">
 <meta name="theme-color" content="#101112">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mv')</script>
-<style>
-.sw-say{background:#101112;color:#fff;padding:clamp(90px,13vw,170px) 0}
-.say{margin:0;font:700 clamp(1.9rem,1rem + 3.1vw,3.6rem)/1.14 Manrope,sans-serif;letter-spacing:-.03em;max-width:22ch}
-.say em{font-style:normal;color:#C6A66B}.mv .say .w{opacity:.16;transition:opacity .3s}.mv .say .w.lit{opacity:1}
-.a8{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.a8 li{padding:24px 22px 26px;border:1px solid rgba(16,17,18,.12);border-radius:16px;background:#fff}
-.a8 b{display:block;font:600 24px/1 Manrope,sans-serif;color:#8A6A2C;margin-bottom:34px;font-variant-numeric:tabular-nums}
-.a8 h3{margin:0 0 8px;font:700 18px/1.25 Manrope,sans-serif}.a8 p{margin:0;font-size:15.5px;line-height:1.5;color:#4b4d50}
-.run{display:grid;grid-template-columns:6fr 2fr 1.35fr;gap:10px;margin:0;padding:0;list-style:none}
-.run li{border-top:4px solid #C6A66B;padding:20px 14px 0 0;min-width:0}
-.run b{display:block;font:700 clamp(1.7rem,3vw,2.6rem)/1 Manrope,sans-serif;letter-spacing:-.03em;color:#fff}
-.run h3{margin:14px 0 6px;font:600 18px/1.3 Manrope,sans-serif;color:#fff}.run p{margin:0;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.74);max-width:42ch}
-.reg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:start}
-.dates{list-style:none;margin:28px 0 0;padding:0}.dates li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid rgba(16,17,18,.14);font:600 17px/1.3 Manrope,sans-serif}.dates li:last-child{border-bottom:1px solid rgba(16,17,18,.14)}.dates span{font-weight:500;color:#5a5c60;font-size:15px;text-align:right}
-.sf{background:#fff;border:1px solid rgba(16,17,18,.12);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 70px -40px rgba(122,95,44,.5);scroll-margin-top:96px}
-.sf fieldset{border:0;margin:0;padding:0;display:grid;gap:18px;min-width:0}.sf .legend{font:700 22px/1.25 Manrope,sans-serif;margin:0}
-.sf label.f{display:grid;gap:6px;font:600 15px/1.35 Inter,sans-serif}
-.sf input:not([type=radio]):not([type=checkbox]),.sf select,.sf textarea{font:400 16px/1.4 Inter,sans-serif;padding:13px 14px;border:1px solid #b9b3a4;border-radius:10px;background:#fff;color:#101112;width:100%;min-height:50px}
-.sf .r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.sf .q{margin:0 0 10px;font:600 15.5px/1.4 Inter,sans-serif}.sf .chs{display:flex;flex-wrap:wrap;gap:8px}
-.sf .ch{position:relative;cursor:pointer}.sf .ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.sf .ch span{display:block;padding:11px 16px;border:1px solid #b9b3a4;border-radius:999px;font:500 15px/1.25 Inter,sans-serif;transition:background .18s,color .18s,border-color .18s}
-.sf .ch input:checked+span{background:#101112;border-color:#101112;color:#fff}.sf .ch input:focus-visible+span{outline:2px solid #8A6A2C;outline-offset:3px}
-.sf .cs{display:flex;gap:11px;align-items:flex-start;font:400 13px/1.5 Inter,sans-serif;color:#4b4d50}.sf .cs input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0}
-.sf .sm{margin:0;font-size:13px;line-height:1.5;color:#5a5c60}.sf .sm a{color:#7A5F2C}
-.sf .prog{display:flex;gap:8px;margin-bottom:22px}.sf .prog i{height:4px;border-radius:4px;flex:1;background:#e7e1d3}.sf .prog i.on{background:#C6A66B}
-.sf .go{display:flex;gap:12px;flex-wrap:wrap}.sf .btn{border:0;cursor:pointer;flex:1 1 auto}.sf .bk{flex:0 0 auto;background:none;border:1px solid #b9b3a4;color:#101112}
-.sf .err{display:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fbeeea;color:#8f2415;font-size:15px;line-height:1.45}
-.sf .hpf{position:absolute;left:-9999px}.sf .ok h3{font:700 26px/1.2 Manrope,sans-serif;margin:0 0 12px}.sf .ok p{margin:0 0 14px;line-height:1.6}.sf .ok .btns{margin-top:22px}
-.sf [hidden]{display:none!important}
-.mv .stack>*{position:sticky;top:var(--st,0)}.mv .stack>*:not(:first-child){border-radius:clamp(20px,2.4vw,36px) clamp(20px,2.4vw,36px) 0 0;margin-top:calc(clamp(20px,2.4vw,36px)*-1)}
-.mv .stack>*:after{content:"";position:absolute;inset:0;background:#050403;opacity:var(--dim,0);pointer-events:none;border-radius:inherit;z-index:30}
-.stack{position:relative;z-index:1}main>section{position:relative;z-index:2}.darkbg{background:#101112}
-@view-transition{navigation:auto}
-.vnav nav{margin-left:auto}.vf .who+p,.vf p+p{margin-top:18px}
-.vh h1{max-width:14ch}.vh-rail a{cursor:default}
-@media(max-width:760px){.dates{display:none}}
-@media(max-width:1000px){.a8{grid-template-columns:1fr 1fr}.reg{grid-template-columns:1fr}}
-@media(max-width:700px){.run{grid-template-columns:1fr;gap:28px}.a8 b{margin-bottom:18px}.a8 li{padding:20px 18px}}
-@media(max-width:560px){.a8{grid-template-columns:1fr}.sf .r2{grid-template-columns:1fr}.a8 li{display:flex;gap:16px}.a8 b{margin:0;min-width:34px}}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-</style>
+<script>(function(h){h.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('mv')})(document.documentElement)</script>
+<link rel="stylesheet" href="/assets/saturday/page.css?v=8b4bc7b5">
 <link rel="stylesheet" href="/assets/polish.css"><script src="/assets/polish.js" defer></script>
 <link rel="stylesheet" href="/assets/a11y.css?v=1"><script src="/assets/a11y.js?v=1" defer></script>
 <script src="/assets/track.js?v=2" async></script>
@@ -76,7 +35,7 @@
   <div class="navr"><a class="btn btn-ch btn-m" href="#register">Register</a><button class="vmenu" id="vmenu-btn" aria-expanded="false" aria-controls="vmenu">Menu</button></div>
 </div></header>
 <main id="main">
-<div class="stack">
+<div class="lead">
 <section class="vh" aria-label="Free Saturday Business Workshop">
   <picture><source media="(max-width:700px), (max-width:1024px) and (orientation:portrait)" srcset="/assets/business-mentorship/hero-mob.jpg?v=5"><img class="vh-poster" src="/assets/business-mentorship/hero-desk.jpg?v=5" alt="" width="1280" height="720" fetchpriority="high"></picture>
   <video id="vh-vid" muted loop playsinline preload="none" aria-hidden="true" data-desk="/assets/business-mentorship/hero-desk.mp4?v=5" data-mob="/assets/business-mentorship/hero-mob.mp4?v=5"></video>
@@ -91,44 +50,68 @@
     </div></div>
   </div>
 </section>
-<section class="sw-say" aria-label="Why come"><div class="wrap">
-  <p class="say" id="say">Sales are slow, or the money’s coming in and you can’t tell where it goes. Maybe you’re doing everything yourself. <em>One of these 8 areas is costing you the most.</em> Let’s find yours.</p>
-</div></section>
-<section class="sec light" aria-labelledby="ar-h"><div class="wrap">
-  <div class="sec-head"><span class="kick">What we cover</span><h2 class="h2" id="ar-h">The 8 areas every business owner must master.</h2></div>
-  <ol class="a8"><li><b>01</b><div><h3>Market Understanding</h3><p>Who your ideal customer is, and the urgent problem you solve for them.</p></div></li><li><b>02</b><div><h3>Offer Creation</h3><p>A clear offer people understand and want.</p></div></li><li><b>03</b><div><h3>Sales System</h3><p>A path from first contact to paid that you can repeat.</p></div></li><li><b>04</b><div><h3>Marketing Strategy</h3><p>Showing up where your customer already spends time.</p></div></li><li><b>05</b><div><h3>Operations and Systems</h3><p>What to systematize, hand off or automate.</p></div></li><li><b>06</b><div><h3>Financial Clarity</h3><p>Your targets, your numbers and what they tell you.</p></div></li><li><b>07</b><div><h3>Team and Leadership</h3><p>The first roles that free up your time.</p></div></li><li><b>08</b><div><h3>Mindset and Personal Growth</h3><p>The habits your business will grow with.</p></div></li></ol>
-</div></section>
-<section class="sec darkbg" aria-labelledby="run-h"><div class="wrap">
-  <div class="sec-head"><span class="kick">How the morning runs</span><h2 class="h2" id="run-h">90 minutes, and you’re working on your own business the whole time.</h2></div>
-  <ol class="run">
-    <li><b>60 min</b><h3>Score your business</h3><p>I walk through each area, tell you what I look for, and you score yourself as we go. I’ll send you the free Business Blueprint so you can follow along.</p></li>
-    <li><b>20 min</b><h3>Your questions</h3><p>Bring the thing you’re stuck on.</p></li>
-    <li><b>10 min</b><h3>Your next step</h3><p>What to work on first, and how we can help if you want it.</p></li>
-  </ol>
-</div></section>
+<section class="story" id="story" aria-labelledby="st-h">
+  <div class="pin">
+    <div class="host" data-mode="story"><img src="/assets/saturday/run.jpg?v=8b4bc7b5" alt="" width="1600" height="900" loading="lazy"></div><div class="scrim"></div>
+    <div class="wrap words">
+      <p class="say" id="say">Your business is a machine. Sales, money, people, marketing. When every part turns, it runs.</p>
+      <h2 class="jam" id="st-h">Then one part jams, and everything stops. <span>One of these 8 areas is costing you the most.</span></h2>
+      <ol class="gas"><li class="ga"><h3>Market Understanding</h3><p>Who your ideal customer is, and the urgent problem you solve for them.</p><p class="ask">Could you name your best customer and what they needed when they called?</p></li><li class="ga"><h3>Offer Creation</h3><p>A clear offer people understand and want.</p><p class="ask">Can a stranger tell what you sell, and what it costs, in ten seconds?</p></li><li class="ga"><h3>Sales System</h3><p>A path from first contact to paid that you can repeat.</p><p class="ask">If ten people asked for a price today, would all ten hear back from you?</p></li><li class="ga"><h3>Marketing Strategy</h3><p>Showing up where your customer already spends time.</p><p class="ask">Do you know where your last five customers came from?</p></li><li class="ga"><h3>Operations and Systems</h3><p>What to systematize, hand off or automate.</p><p class="ask">What still gets done at night, by you, because nobody else knows how?</p></li><li class="ga"><h3>Financial Clarity</h3><p>Your targets, your numbers and what they tell you.</p><p class="ask">Do you know what you kept last month, after everything got paid?</p></li><li class="ga"><h3>Team and Leadership</h3><p>The first roles that free up your time.</p><p class="ask">What’s the first thing you’d hand off if you had help on Monday?</p></li><li class="ga"><h3>Mindset and Personal Growth</h3><p>The habits your business will grow with.</p><p class="ask">What do you keep putting off, and what is it costing you?</p></li></ol>
+      <p class="fin">Which one is yours? <a class="btn btn-ch" href="#register">Come Find Out, Free</a></p>
+    </div>
+    <div class="teeth" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
 </div>
-<section class="sec light" id="mentor" aria-labelledby="m-h"><div class="wrap vf">
-  <figure class="vf-ph rv" style="margin:0"><img src="/assets/mentorship/odis-4x5.jpg" srcset="/assets/mentorship/odis-4x5-sm.jpg 480w, /assets/mentorship/odis-4x5.jpg 800w" sizes="(max-width:900px) 92vw, 440px" alt="Odis D. James III" width="800" height="1000" loading="lazy"></figure>
-  <div><h2 class="h2" id="m-h">Hi, I’m Odis.</h2>
-    <p class="who">Odis D. James III<span>Entrepreneur, investor and founder of 4 Data Points Academy</span></p>
+<section class="gauge" id="run" aria-labelledby="run-h"><div class="gpin"><div class="wrap gg">
+  <div class="dial"><svg viewBox="0 0 520 520" role="img" aria-label="A 90-minute gauge: 60 minutes scoring your business, 20 minutes of questions, 10 minutes on your next step">
+    <defs><radialGradient id="fc" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#34322f"/><stop offset=".55" stop-color="#1a1a1b"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient><linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DDA8"/><stop offset=".35" stop-color="#8F6A2C"/><stop offset=".6" stop-color="#E2C182"/><stop offset="1" stop-color="#5E431A"/></linearGradient></defs>
+    <circle cx="260" cy="260" r="256" fill="url(#bz)"/><circle cx="260" cy="260" r="241" fill="#0a0a0b"/><circle cx="260" cy="260" r="236" fill="url(#fc)"/>
+    <g fill="none" stroke-width="13" stroke="#4a4030"><path d="M56.3 368.9A231 231 0 0 1 402.6 78.3"/><path d="M414.2 88.0A231 231 0 0 1 490.9 265.9"/><path d="M490.0 280.9A231 231 0 0 1 463.7 368.9"/></g>
+    <g fill="none" stroke-width="13" stroke="#D8B06A" id="arcs"><path d="M56.3 368.9A231 231 0 0 1 402.6 78.3" pathLength="1" stroke-dasharray="1.02" stroke-dashoffset="1.02"/><path d="M414.2 88.0A231 231 0 0 1 490.9 265.9" pathLength="1" stroke-dasharray="1.02" stroke-dashoffset="1.02"/><path d="M490.0 280.9A231 231 0 0 1 463.7 368.9" pathLength="1" stroke-dasharray="1.02" stroke-dashoffset="1.02"/></g>
+    <g class="tk"><path d="M90.3 358.0L67.7 371.0" stroke="#F4EBD6" stroke-width="4" opacity="1"/><text x="114.5" y="352.0">0</text><path d="M62.7 319.1L47.3 323.7" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M54.3 272.0L38.4 272.9" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M67.0 226.0L41.4 221.5" stroke="#F4EBD6" stroke-width="4" opacity="1"/><text x="94.6" y="238.8">15</text><path d="M70.8 178.4L56.2 172.1" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M94.8 137.0L81.9 127.4" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M134.0 109.9L117.3 89.9" stroke="#F4EBD6" stroke-width="4" opacity="1"/><text x="152.0" y="139.3">30</text><path d="M167.5 75.9L160.4 61.6" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M212.5 59.6L208.8 44.0" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M260.0 64.0L260.0 38.0" stroke="#F4EBD6" stroke-width="4" opacity="1"/><text x="260.0" y="100.0">45</text><path d="M307.5 59.6L311.2 44.0" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M352.5 75.9L359.6 61.6" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M386.0 109.9L402.7 89.9" stroke="#F4EBD6" stroke-width="4" opacity="1"/><text x="368.0" y="139.3">60</text><path d="M425.2 137.0L438.1 127.4" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M449.2 178.4L463.8 172.1" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M453.0 226.0L478.6 221.5" stroke="#F4EBD6" stroke-width="4" opacity="1"/><text x="425.4" y="238.8">75</text><path d="M465.7 272.0L481.6 272.9" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M457.3 319.1L472.7 323.7" stroke="#F4EBD6" stroke-width="2" opacity="0.55"/><path d="M429.7 358.0L452.3 371.0" stroke="#F4EBD6" stroke-width="4" opacity="1"/><text x="405.5" y="352.0">90</text></g>
+    <g id="ndl" style="transform-origin:260px 260px;transform:rotate(-120deg)"><path d="M253.5 294L257.6 124Q260 116 262.4 124L266.5 294Z" fill="#E9C27B"/><path d="M260 294V120L262.4 124L266.5 294Z" fill="#A87C35"/></g>
+    <circle cx="260" cy="260" r="27" fill="url(#bz)"/><circle cx="260" cy="260" r="17" fill="#141415"/>
+    <text x="260" y="392" class="rd" id="rd">0</text><text x="260" y="420" class="ru">minutes</text>
+  </svg></div>
+  <div class="gt"><h2 class="h2" id="run-h">90 minutes, and you’re working on your own business the whole time.</h2>
+  <ol>
+    <li><b>60 minutes</b><h3>Score your business</h3><p>I walk through each area, tell you what I look for, and you score yourself as we go. I’ll send you the free Business Blueprint so you can follow along.</p></li>
+    <li><b>20 minutes</b><h3>Your questions</h3><p>Bring the thing you’re stuck on.</p></li>
+    <li><b>10 minutes</b><h3>Your next step</h3><p>What to work on first, and how we can help if you want it.</p></li>
+  </ol></div>
+</div></div></section>
+<section class="proof" aria-labelledby="pf-h">
+  <div class="bp" aria-hidden="true"></div>
+  <div class="wrap"><h2 class="h2" id="pf-h">I’ve been teaching rooms like this for years.</h2></div>
+  <div class="door"><div class="dv"><video id="mont" muted loop playsinline preload="none" poster="/assets/events/v31/4DPA_Events_Website_Desktop_V3_poster.jpg" data-src="/assets/events/v31/4DPA_Events_Website_Desktop_V3.mp4" aria-label="Photos and video from past 4 Data Points Academy workshops and retreats"></video><button type="button" class="pp" aria-label="Pause video">Pause</button></div><p>Workshops and retreats in Atlanta, Charlotte and Medellín</p></div>
+  <div class="wrap qs">
+    <figure class="qv"><video src="/ventureu/willard-marie-medellin.mp4" poster="/ventureu/t-willard-marie-medellin.jpg" controls playsinline preload="none" aria-label="Willard and Maria testimonial video, captioned"></video></figure>
+    <figure class="qb"><blockquote>“I no longer see the tunnel. I just see the light.”</blockquote><figcaption>Willard &amp; Maria<span>Business owners, VentureU Medellín</span></figcaption></figure>
+    <figure class="qs1"><img src="/ventureu/t-alvin-jackson-medellin.jpg" alt="Alvin Jackson" loading="lazy"><div><blockquote>“On the promise, way over delivered.”</blockquote><figcaption>Alvin Jackson<span>VentureU Medellín</span></figcaption></div></figure>
+    <figure class="qs1"><img src="/ventureu/t-sharon-mcgahn-medellin.jpg" alt="Sharon McGahn" loading="lazy"><div><blockquote>“I have a lot of questions answered, and I’m confident.”</blockquote><figcaption>Sharon McGahn<span>VentureU Medellín</span></figcaption></div></figure>
+    <p class="fine2">VentureU retreat attendees, not Saturday workshop attendees. Individual experiences, shared with permission. Results are not typical and are not a guarantee of results.</p>
+  </div>
+</section>
+<section class="odis" aria-labelledby="m-h"><div class="big" aria-hidden="true">ODIS</div>
+  <img class="man" src="/assets/saturday/odis.webp?v=8b4bc7b5" srcset="/assets/saturday/odis-sm.webp?v=8b4bc7b5 520w, /assets/saturday/odis.webp?v=8b4bc7b5 832w" sizes="(max-width:760px) 92vw, 660px" alt="Odis D. James III" width="832" height="1216" loading="lazy">
+  <div class="wrap"><div class="tx"><h2 class="h2" id="m-h">Hi, I’m Odis.</h2>
     <p>I’ve spent more than 25 years building businesses in real estate, lending and education, and I’ve written seven books. My team at Empire builds the websites, CRMs and follow-up systems behind other people’s businesses.</p>
     <p>When an owner asks me what’s wrong with their business, these are the 8 areas I check.</p>
-  </div>
-</div></section>
-<section class="sec light ivory2" id="register" aria-labelledby="rg-h"><div class="wrap reg">
-  <div><span class="kick">Register</span><h2 class="h2" id="rg-h">Pick your Saturday.</h2>
-    <p class="lede">Every other Saturday, 10:00 to 11:30 AM Pacific. It’s the same workshop each time, so come to the one that works for you.</p>
-    <ul class="dates" id="dates"></ul>
-    <p style="margin-top:20px;font-size:15px;line-height:1.55;color:#4b4d50">Questions? Call or text <a href="tel:+17027108030" style="white-space:nowrap">702-710-8030</a>.</p>
-  </div>
+    <p class="nm">Odis D. James III<span>Entrepreneur, investor and founder of 4 Data Points Academy</span></p></div></div>
+</section>
+<section class="reg" id="register" aria-labelledby="rg-h">
+  <div class="wrap rh"><div><h2 class="h2" id="rg-h">Pick your Saturday.</h2><p class="lede">10:00 to 11:30 AM Pacific. It’s the same workshop each time, so come to the one that works for you.</p></div></div>
+  <div class="tix" id="tix" role="radiogroup" aria-label="Which Saturday?"></div>
+  <div class="rb"><div class="host" data-mode="form"><img src="/assets/saturday/stuck.jpg?v=8b4bc7b5" alt="" width="1600" height="900" loading="lazy"><p class="cap" id="cap">Still stuck. Let’s get it moving.</p></div>
   <form class="sf" id="sf" novalidate>
-    <div class="prog" aria-hidden="true"><i class="on"></i><i></i></div>
-    <fieldset id="s1"><p class="legend">Save my free seat</p>
-      <label class="f">Which Saturday?<select name="session" required></select></label>
+    <div class="prog"><span id="pt">Step 1 of 2</span><i class="on"></i><i></i></div>
+    <fieldset id="s1"><p class="legend">Save my free seat</p><p class="pick">You picked <b id="pk"></b></p>
       <div class="r2"><label class="f">First name<input name="first_name" autocomplete="given-name" required></label><label class="f">Last name<input name="last_name" autocomplete="family-name" required></label></div>
       <label class="f">Email<input type="email" name="email" autocomplete="email" required></label>
       <label class="f">Cell phone<input type="tel" name="phone" autocomplete="tel" required></label>
-      <div class="go"><button type="button" class="btn btn-ink" id="nx">Next: About My Business</button></div>
+      <div class="go"><button type="button" class="btn btn-ch" id="nx">Next: About My Business</button></div>
+      <p class="sm">Questions? Call or text <a href="tel:+17027108030" style="white-space:nowrap">702-710-8030</a>.</p>
     </fieldset>
     <fieldset id="s2" hidden><p class="legend" tabindex="-1">Tell me about your business</p>
       <p class="sm">I read these before the workshop so I can teach to the people in the room.</p>
@@ -142,22 +125,24 @@
       <label class="cs"><input type="checkbox" name="sms_customer_care"><span>I agree to receive customer care text messages from 4 Data Points Academy, Inc. about my inquiry, appointments, purchases and account. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.</span></label>
       <label class="cs"><input type="checkbox" name="sms_marketing"><span>I agree to receive marketing text messages from 4 Data Points Academy, Inc. about programs, events and offers. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase.</span></label>
       <p class="sm">Texting is optional. Check the first box if you want your workshop reminder by text. See our <a href="/sms-terms/">Text Messaging Terms</a> and <a href="/privacy-policy/">Privacy Policy</a>.</p>
-      <div class="go"><button type="button" class="btn bk" id="bk">Back</button><button type="submit" class="btn btn-ink" id="sb">Save My Seat</button></div>
+      <div class="go"><button type="button" class="btn bk" id="bk">Back</button><button type="submit" class="btn btn-ch" id="sb">Save My Seat</button></div>
     </fieldset>
     <p class="err" role="alert"></p>
-    <div class="ok" role="status" hidden><h3>You’re in.</h3><p>I’ll see you <b id="okd"></b>, 10:00 AM Pacific, 1:00 PM Eastern. Your link and the Business Blueprint are on the way to your email. Check spam if you don’t see it in a few minutes.</p><div class="btns"><a class="btn btn-ink" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a></div></div>
-  </form>
-</div></section>
-<section class="sec darkbg" aria-labelledby="faq-h"><div class="wrap">
-  <div class="sec-head"><h2 class="h2" id="faq-h">Before you register</h2></div>
-  <div class="faq"><div>
+    <div class="ok" role="status" hidden><h3>You’re in.</h3><p>I’ll see you <b id="okd"></b>, 10:00 AM Pacific, 1:00 PM Eastern. Your link and the Business Blueprint are on the way to your email. Check spam if you don’t see it in a few minutes.</p><div class="btns"><a class="btn btn-ch" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a></div></div>
+  </form></div>
+</section>
+<section class="ask8" aria-labelledby="faq-h"><div class="bp b2" aria-hidden="true"></div><div class="wrap fq">
+  <h2 class="h2" id="faq-h">Before you register</h2>
+  <div class="fl">
     <details><summary>Is it really free?</summary><p>Yes. You don’t need a card to register. In the last 10 minutes I’ll tell you how we work with business owners, in case you want more help.</p></details>
     <details><summary>Do I need a business already?</summary><p>No. If you’re still at the idea stage, you’ll see what to figure out before you spend money.</p></details>
-  </div><div>
     <details><summary>What do I need?</summary><p>A phone or computer with Google Meet, something to write with, and an honest answer to where your business is today.</p></details>
     <details><summary>Can I come more than once?</summary><p>Yes. It’s the same workshop each time, so come back in a few months and score yourself again.</p></details>
-  </div></div>
+  </div>
 </div></section>
+<section class="end" aria-labelledby="en-h"><div class="host" data-mode="end"><img src="/assets/saturday/run.jpg?v=8b4bc7b5" alt="" width="1600" height="900" loading="lazy"></div><div class="scrim"></div>
+  <div class="wrap"><h2 id="en-h">Let’s get it running again.</h2><p>Next one is <span data-next>Saturday, January 16</span>, 10 AM Pacific.</p><a class="btn btn-ch" href="#register">Save My Free Seat</a></div>
+</section>
 </main>
 <footer class="vfoot"><div class="wrap">
   <div class="top"><a href="/" aria-label="4 Data Points Academy home"><img src="/assets/img/logo.png" alt="4 Data Points Academy" width="83" height="54"></a>
@@ -166,50 +151,7 @@
   <div class="leg"><span>© 2026 4 Data Points Academy, Inc. · 3225 McLeod Drive, Suite 100, Las Vegas, NV 89121</span><span><a href="/privacy-policy/">Privacy</a><a href="/terms-of-service/">Terms</a><a href="/sms-terms/">Text Messaging Terms</a><a href="/refund-policy/">Refund Policy</a></span></div>
 </div></footer>
 <script src="/assets/mentorship/v3.js?v=20261127d" defer></script>
-<script>
-(function(){
-var D=['2027-01-16','2027-01-30','2027-02-13','2027-02-27','2027-03-13','2027-03-27','2027-04-24'];
-function st(d){return new Date(d+'T'+(d>='2027-03-14'?'17':'18')+':00:00Z')}
-var UP=D.filter(function(d){return st(d).getTime()+30*6e4>Date.now()}),fmt=function(d,o){return st(d).toLocaleDateString('en-US',Object.assign({timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric'},o||{}))};
-var tz=Intl.DateTimeFormat().resolvedOptions().timeZone,f=document.getElementById('sf'),E=f.elements,err=f.querySelector('.err');
-var n=document.querySelector('[data-next]');if(UP[0])n.textContent=fmt(UP[0]);
-UP.forEach(function(d){var o=document.createElement('option');o.value=d;o.textContent=fmt(d);E.session.appendChild(o);
- var li=document.createElement('li'),s=document.createElement('span');li.textContent=fmt(d,{weekday:undefined});s.textContent=/Los_Angeles/.test(tz)?'10:00 AM Pacific':st(d).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZoneName:'short'})+' for you';li.appendChild(s);document.getElementById('dates').appendChild(li)});
-function v(k){var x=E[k];return String((x&&x.value)||'').trim()}
-function bad(m,el){err.textContent=m;err.style.display='block';if(el&&el.focus)el.focus();return false}
-function step(k){document.getElementById('s1').hidden=k!=1;document.getElementById('s2').hidden=k!=2;f.querySelectorAll('.prog i')[1].classList.toggle('on',k==2);err.style.display='none';f.scrollIntoView({block:'start',behavior:document.documentElement.classList.contains('mv')?'smooth':'auto'})}
-function one(){if(!v('first_name'))return bad('Please enter your first name.',E.first_name);if(!v('last_name'))return bad('Please enter your last name.',E.last_name);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))return bad('Please enter a valid email. That\u2019s where your link goes.',E.email);if(v('phone').replace(/\D/g,'').length<10)return bad('Please enter your cell phone with area code.',E.phone);return true}
-document.getElementById('nx').onclick=function(){if(one()){step(2);f.querySelector('#s2 .legend').focus({preventScroll:true})}};
-document.getElementById('bk').onclick=function(){step(1)};
-f.addEventListener('submit',function(e){e.preventDefault();err.style.display='none';
- if(document.getElementById('s2').hidden){document.getElementById('nx').click();return}
- if(!one()){step(1);one();return}
- if(v('business').length<2)return bad('Tell me what your business or idea is.',E.business);
- var need=[['stage','Pick where you are today.'],['revenue','Pick what it brings in a month.']];
- for(var i=0;i<2;i++)if(!v(need[i][0]))return bad(need[i][1],E[need[i][0]][0]);
- if(v('bottleneck').length<3)return bad('Tell me what\u2019s holding it back.',E.bottleneck);
- if(!v('timeline'))return bad('Pick how soon you want it fixed.',E.timeline[0]);
- if(!v('budget'))return bad('Pick what you could put into the business.',E.budget[0]);
- var b=document.getElementById('sb');b.disabled=true;b.textContent='Saving...';
- var p={page:location.pathname,hp:v('hp'),sms_customer_care:E.sms_customer_care.checked,sms_marketing:E.sms_marketing.checked,source:new URLSearchParams(location.search).get('utm_source')||new URLSearchParams(location.search).get('s')||''};
- ['session','first_name','last_name','email','phone','business','stage','revenue','bottleneck','timeline','budget'].forEach(function(k){p[k]=v(k)});
- fetch('https://qqiqvxtbeswxnzqxcrye.supabase.co/functions/v1/saturday-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})
- .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||!d.ok)throw new Error(d.message||'')})})
- .then(function(){document.getElementById('s2').hidden=true;f.querySelector('.prog').hidden=true;f.querySelector('.ok').hidden=false;document.getElementById('okd').textContent=fmt(p.session);
-  var a=st(p.session),z=new Date(a.getTime()+90*6e4),x=function(t){return t.toISOString().replace(/[-:]|\.\d+/g,'')};
-  document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Free Business Workshop with Odis')+'&dates='+x(a)+'/'+x(z)+'&details='+encodeURIComponent('Your Google Meet link is in your confirmation email from 4 Data Points Academy.');
-  if(window.dpaLead)window.dpaLead('Saturday Business Workshop');f.scrollIntoView({block:'start'})})
- .catch(function(x){b.disabled=false;b.textContent='Save My Seat';bad((x.message?x.message+' ':'')+'If it still won\u2019t go through, text 702-710-8030.')})});
-// motion
-if(!document.documentElement.classList.contains('mv'))return;
-var say=document.getElementById('say'),W=[];(function w(nd){[].slice.call(nd.childNodes).forEach(function(c){if(c.nodeType==3){var fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(t));return}var s=document.createElement('span');s.className='w';s.textContent=t;fr.appendChild(s);W.push(s)});nd.replaceChild(fr,c)}else if(c.nodeType==1)w(c)})})(say);
-var S=[].slice.call(document.querySelectorAll('.stack>*')),tk;
-function size(){S.forEach(function(e){e.style.setProperty('--st',Math.min(0,innerHeight-e.offsetHeight)+'px')})}
-function on(){tk=0;var h=innerHeight;S.forEach(function(e,i){var x=S[i+1];if(!x)return;var p=Math.max(0,Math.min(1,1-x.getBoundingClientRect().top/h));e.style.setProperty('--dim',(Math.max(0,p-.3)/.7*.6).toFixed(3))});
- var r=say.getBoundingClientRect(),k=Math.round(Math.max(0,Math.min(1,(h*.85-r.top)/(r.height+h*.25)))*W.length);W.forEach(function(s,i){s.classList.toggle('lit',i<k)})}
-addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(on)},{passive:true});addEventListener('resize',function(){size();on()});if(window.ResizeObserver){var ro=new ResizeObserver(function(){size();on()});S.forEach(function(e){ro.observe(e)})}size();on();
-})();
-</script>
+<script src="/assets/saturday/page.js?v=8b4bc7b5" defer></script>
 
 </body>
 </html>

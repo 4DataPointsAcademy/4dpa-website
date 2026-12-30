@@ -7,11 +7,9 @@ function cnt(x){return Q.filter(function(q){return A[q[0]]===x}).length}
 // place the photo so the building is always whole: right side on a computer, across the top on a phone
 function fit(quick){var hd=document.getElementById('hn');root.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');
   var m=innerWidth<=860,vw=root.clientWidth,bw=B[2]-B[0],bh=B[3]-B[1],w,x,y,mode=root.dataset.m;
-  // B = roof line to the bottom of the last row of windows, as fractions of the picture
-  if(m){var ph=Math.round(mode==='done'?Math.min(vw*1.02,innerHeight*.62):innerHeight*(mode==='form'?.22:mode==='open'?.4:.37));
-    w=Math.min(vw*1.06,(ph+(mode==='form'?60:4))/bh*AR);x=vw/2-(B[0]+bw/2)*w;y=(mode==='form'?-50:8)-B[1]*w/AR;root.style.setProperty('--ph',ph+'px')}
-  else{var h=stage.clientHeight,ih=h*(mode==='done'?1.42:mode==='mid'?1.2:mode==='form'?1.2:1.13);w=ih*AR;if(mode!=='done'&&w>vw*.54){w=vw*.54;ih=w/AR}
-    x=(mode==='done'?vw*.5:Math.min(vw*.75,vw/2+400))-w/2;y=mode==='done'?-(B[1]-.03)*ih:Math.min(-(B[1]-.045)*ih,h-ih);if(ih<h)y=h-ih}
+  // the photo is wide: building on the right, skyline on the left. B[0] is the building's left edge.
+  if(m){var ph=Math.round(innerHeight*(mode==='form'?.24:mode==='done'?.42:mode==='open'?.4:.38)),ih=mode==='form'?ph*1.35:ph*1.06;w=Math.max(ih*AR,vw/bw*.72);ih=w/AR;x=vw-w;y=mode==='form'?-ih*.08:Math.min(0,ph*1.02-ih);root.style.setProperty('--ph',ph+'px')}
+  else{var h=stage.clientHeight;w=Math.max(vw,h*AR)*(mode==='mid'?1.04:1);x=vw-w;y=Math.max(h-w/AR,-B[1]*.5*w/AR)}
   if(quick)pic.classList.add('now');pic.style.width=w+'px';pic.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';if(quick){pic.offsetWidth;pic.classList.remove('now')}}
 function mode(m){root.dataset.m=m;fit()}
 function wet(){pic.style.setProperty('--wet',((cnt('yes')+cnt('sort')*.35)/12).toFixed(3))}
@@ -19,7 +17,7 @@ function paint(now,flick){W.forEach(function(w,i){var x=A[Q[i][0]];if(x)w.setAtt
 function show(n){['open','q','mid'].forEach(function(k){$(k).hidden=k!==n});f.hidden=n!=='form'}
 // opening: the lights are on, then the building goes dark
 function opening(){if(RM||sessionStorage.getItem('as-open'))return;try{sessionStorage.setItem('as-open',1)}catch(e){}
-  W.forEach(function(w){w.setAttribute('data-a','yes')});pic.style.setProperty('--wet',1);var o=[5,0,10,3,7,1,8,4,11,2,9,6];
+  W.forEach(function(w){w.setAttribute('data-a','yes')});pic.style.setProperty('--wet',1);var o=[10,5,3,8,0,11,6,1,9,4,2,7];
   o.forEach(function(i,k){setTimeout(function(){if(root.dataset.m!=='open')return;W[i].removeAttribute('data-a');pic.style.setProperty('--wet',(11-k)/12)},700+k*105)})}
 var opts=[].slice.call($('ans').children);
 function ask(i,focus){at=i;$('qn').textContent='Question '+(i+1)+' of 12';$('qt').textContent=Q[i][1];$('qh').textContent=Q[i][2];opts.forEach(function(b){b.setAttribute('aria-pressed',A[Q[i][0]]===b.dataset.v)});paint(i);if(focus)$('qt').focus({preventScroll:true})}
@@ -29,7 +27,7 @@ $('ans').addEventListener('click',function(e){var b=e.target.closest('button');i
   setTimeout(function(){busy=false;if(at<11)ask(at+1,true);else middle()},RM?120:v==='yes'?620:380)});
 $('back').addEventListener('click',function(){if(at>0)ask(at-1,true);else{show('open');mode('open');paint(-1);$('go').focus()}});
 function head(){var n=cnt('no'),s=cnt('sort');return n?'You said no to '+n+' of 12.':s?'You said sort of to '+s+' of 12.':'Every light is on.'}
-function middle(){show('mid');mode('mid');paint(-1);$('mt').textContent=head();$('mp').textContent=cnt('no')?'Those are the dark windows. Tell me a little about the business so I know which ones to turn on first.':cnt('sort')?'Those are the dim ones. Tell me a little about the business so I know where to start.':'I don\u2019t see that often. Tell me about the business and what\u2019s still slowing you down.';$('mt').focus({preventScroll:true});if(innerWidth<=860)scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+function middle(){show('mid');mode('mid');paint(-1);$('mt').textContent=head();$('mp').textContent=cnt('no')?'That\u2019s what\u2019s dark. Tell me a little about the business so I know which lights to turn on first.':cnt('sort')?'Those are the dim lights. Tell me a little about the business so I know where to start.':'I don\u2019t see that often. Tell me about the business and what\u2019s still slowing you down.';$('mt').focus({preventScroll:true});if(innerWidth<=860)scrollTo({top:0,behavior:RM?'auto':'smooth'})}
 $('redo').addEventListener('click',begin);
 $('cont').addEventListener('click',function(){show('form');mode('form');go(0)});
 var S=[].slice.call(f.querySelectorAll('.st'));
@@ -45,7 +43,7 @@ function ok(i){
 function el(t,x,p){var n=document.createElement(t);if(x!=null)n.textContent=x;if(p)p.appendChild(n);return n}
 function done(){var n=cnt('no'),s=cnt('sort'),idea=/^Idea/.test(v('stage'));
   $('rh').textContent=n||s?head()+' That\u2019s what I build.':'Every light is on. Nice work.';
-  $('rp').textContent=!n&&!s?'I\u2019ll start with what you told me is slowing you down, '+v('first_name')+'.':idea?'You haven\u2019t opened yet, '+v('first_name')+', so nobody expects all of this. I\u2019ll tell you which lights to turn on first.':'You may not need every one, '+v('first_name')+'. Here\u2019s what would go behind each dark window.';
+  $('rp').textContent=!n&&!s?'I\u2019ll start with what you told me is slowing you down, '+v('first_name')+'.':idea?'You haven\u2019t opened yet, '+v('first_name')+', so nobody expects all of this. I\u2019ll tell you which lights to turn on first.':'You may not need every one, '+v('first_name')+'. Here\u2019s what I\u2019d put behind the dark glass.';
   var l=$('rl');l.textContent='';['no','sort'].forEach(function(k){Q.forEach(function(q){if(A[q[0]]!==k)return;var li=el('li',null,l),b=el('b',q[3],li);if(k==='sort')el('small',' (you said sort of)',b);el('span',q[4],li)})});
   $('ro').textContent='I\u2019ll go through your answers'+(v('website')?' and your website':'')+' myself. Then I\u2019ll reach out and tell you what I\u2019d fix first. A confirmation is on its way to '+v('email')+'.';
   if(C.preview)root.querySelector('.rv').textContent='(Preview: nothing was sent and no email went out.)';

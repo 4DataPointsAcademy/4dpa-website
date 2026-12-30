@@ -142,6 +142,7 @@
             <label><span>Have you paid for something that didn't work?</span><input name="tried" placeholder="e.g. a website that never brought anybody in"></label>
             <label><span>Who is your ideal customer?</span><input name="ideal_customer" placeholder="e.g. busy moms in Atlanta who want their homes cleaned weekly"></label>
             <label><span>What's your #1 goal for the next 12 months?</span><input name="goal" placeholder="e.g. replace my 9-to-5 income, hire my first employee"></label>
+            <label><span>What could you put toward this right now?</span><select name="budget"><option value="" selected>Choose one</option><option>Nothing right now</option><option>Under $500</option><option>$500 to $1,500</option><option>$1,500 to $3,500</option><option>$3,500 or more</option><option>I'd need to split it into payments</option></select></label>
             <div class="row2"><label><span>How soon do you want this handled?</span><select name="timing"><option value="" selected>Choose one</option><option>As soon as possible</option><option>In the next 3 months</option><option>Later this year</option><option>Just looking for now</option></select></label><label><span>How did you hear about me?</span><select name="heard"><option value="" selected>Choose one</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option><option>YouTube</option><option>Google</option><option>An email or text from Odis</option><option>A friend or referral</option><option>A workshop or event</option><option>Somewhere else</option></select></label></div>
           </fieldset><div class="sep"></div>
           <fieldset><legend>Where I should reach you</legend>
@@ -222,7 +223,7 @@
     if(PREVIEW)return done();
     btn.disabled=true;btn.textContent='Sending...';
     var body={checks:a,lead_sources:[].slice.call(f.querySelectorAll('input[name=lead_sources]:checked')).map(function(i){return i.value}),sms_customer_care:E.sms_customer_care.checked,sms_marketing:E.sms_marketing.checked,page:location.pathname,hp:v('hp')};
-    'first_name last_name email phone business_name stage industry website google_profile socials revenue hours bottleneck handoff tried ideal_customer goal timing heard'.split(' ').forEach(function(k){body[k]=v(k)});
+    'first_name last_name email phone business_name stage industry website google_profile socials revenue hours bottleneck handoff tried ideal_customer goal timing budget heard'.split(' ').forEach(function(k){body[k]=v(k)});
     fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||!d.ok)throw new Error(d.message||'failed')})})
       .then(function(){if(window.dpaLead)window.dpaLead('Empire free assessment');done()})

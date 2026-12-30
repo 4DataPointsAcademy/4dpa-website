@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAV = json.load(open(os.path.join(ROOT, 'assets/hq/nav.json')))
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
 H = lambda it: it.get('preview_href', it['href']) if MODE == 'preview' else it['href']
-V = '20261208b'
+V = '20261224a'
 E = lambda s: html.escape(s, quote=True)
 CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 

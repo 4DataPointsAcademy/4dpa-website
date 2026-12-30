@@ -23,11 +23,6 @@
      "mob": "Investing Mentorship"
     },
     {
-     "label": "Jumpstart Business Premier",
-     "sub": "Mentorship plus Empire business strategy and systems",
-     "href": "/mentorship/#tier-jumpstart"
-    },
-    {
      "label": "Multifamily Workshop On Demand",
      "sub": "Apartment buildings with 5+ units, at your own pace",
      "href": "/multifamily/"
@@ -86,11 +81,6 @@
      "sub": "Business foundations, step by step",
      "href": "/entrepreneurship/#foundations",
      "mob": "Entrepreneur Foundations"
-    },
-    {
-     "label": "Jumpstart Business Premier",
-     "sub": "Real estate mentorship plus Empire",
-     "href": "/mentorship/#tier-jumpstart"
     },
     {
      "label": "VentureU Business Retreat",
@@ -214,10 +204,6 @@
     [
      "Investing Mentorship",
      "/mentorship/"
-    ],
-    [
-     "Jumpstart Business Premier",
-     "/mentorship/#tier-jumpstart"
     ],
     [
      "Multifamily Workshop",

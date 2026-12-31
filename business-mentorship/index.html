@@ -31,6 +31,8 @@
 .bm-cur b{font:600 26px/1 Manrope,sans-serif;color:#9a7b3f;min-width:40px}
 .bm-cur h3{margin:0 0 6px;font:700 17px/1.3 Manrope,sans-serif}
 .bm-cur p{margin:0;font-size:15px;line-height:1.5;opacity:.8}
+.tiers.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin-inline:auto}
+@media (max-width:1060px){.tiers.two{grid-template-columns:1fr;max-width:720px}}
 .tier a[aria-disabled]{opacity:.55;pointer-events:none}
 .bm-say{background:#101112;color:#fff;padding:clamp(96px,14vw,190px) 0}
 .say{margin:0;font:700 clamp(1.9rem,1rem + 3.1vw,3.7rem)/1.14 Manrope,sans-serif;letter-spacing:-.03em;max-width:24ch}
@@ -163,7 +165,7 @@
     <div><h2 class="h2" id="pg-h">Pick your program and enroll today.</h2></div>
     <p class="lede">No application and no waiting list. Every program includes the full curriculum and the weekly live class. Tuition is a one-time payment. <b>Enroll by December 31, 2026 and the classes and library stay open at no charge after your 12 months.</b> Starting January 1, 2027, the Annual Membership keeps them going after 12 months for $297/year.</p>
   </div>
-  <div class="tiers">
+  <div class="tiers two">
   <article class="tier" id="tier-group"><span class="lv">Level 01 · Learn</span><h3>Group</h3><p class="vp">The plan, the class and the community.</p>
     <div class="pr"><b>$4,997</b><span>One-time tuition</span></div>
     <p class="fee"><b>No monthly fees.</b> 12 months of mentorship, then the classes and library stay open.</p>
@@ -176,14 +178,8 @@
     <ul class="k"><li>Everything in Group</li><li>Personal intake and a custom plan for your business</li><li>Feedback on your plan, offer, pricing and launch as you build</li><li>Priority, direct access to Odis by text for 12 months</li></ul>
     <div class="go"><a class="btn btn-ch" href="https://link.4datapoints.com/payment-link/6b25e44ca17ab0498e057770" target="_blank" rel="noopener" data-enroll="One-on-One" data-price="9997">Enroll in One-on-One · $9,997</a></div>
   </article>
-  <article class="tier" id="tier-jumpstart"><span class="lv">Level 03 · Build</span><h3>Jumpstart Business Premier</h3><p class="vp">We build the business systems with you.</p>
-    <div class="pr"><b>$15,999</b><span>One-time tuition</span></div>
-    <p class="fee"><b>Plus $97/month, billed separately:</b> the Empire Cornerstone service fee starts only once your business build is live.</p>
-    <ul class="k"><li>Everything in One-on-One</li><li>Empire Cornerstone done-for-you business setup ($1,497 value)</li><li>Ongoing one-on-one business consulting with Odis</li><li>Full business intake and a 90-day plan</li><li>Also includes our Real Estate Investing Mentorship</li></ul>
-    <div class="go"><a class="btn btn-ink" href="https://link.4datapoints.com/payment-link/69811fc36503cad9dc7f896c" target="_blank" rel="noopener" data-enroll="Jumpstart" data-price="15999">Enroll in Jumpstart · $15,999</a></div>
-  </article>
   </div>
-  <p class="fine">Tuition is a one-time payment. All sales are final; see our <a href="/refund-policy/">Refund Policy</a>. Start with Group and upgrade later by paying the difference.</p>
+  <p class="fine">Tuition is a one-time payment. All sales are final; see our <a href="/refund-policy/">Refund Policy</a>. Start with Group and upgrade to One-on-One later by paying the difference.</p>
 </div></section>
 <section class="sec" aria-labelledby="faq-h"><div class="wrap">
   <div class="sec-head"><h2 class="h2" id="faq-h">Before you enroll</h2></div>
@@ -191,11 +187,11 @@
     <div>
     <details><summary>Do I need a business already?</summary><p>No. Many students start with an idea. The curriculum starts at the plan and walks you through every step to launch. If you already run a business, the same lessons help you fix the gaps and grow.</p></details>
     <details><summary>When are the classes?</summary><p>Mondays, 4:30 to 6:00 PM Pacific (7:30 to 9:00 PM Eastern), starting January 25, 2027. Every class is recorded.</p></details>
-    <details><summary>How long does the program last?</summary><p>Mentorship runs for 12 months from the day you enroll. With Jumpstart Business Premier, your business consulting with Odis continues after that. If you enroll by December 31, 2026, after that you keep access to the weekly live classes, recordings, lesson library, workbooks and The Build Room with no end date, so you can always come back for help. Starting January 1, 2027, the Annual Membership keeps that access going after your first 12 months for $297/year, and you can cancel anytime before it renews.</p></details>
-    <details><summary>Is this the same as the real estate mentorship?</summary><p>No. Business Mentorship is for building a business of any kind. Our Real Estate Investing Mentorship is a separate program. Jumpstart Business Premier includes both.</p></details>
+    <details><summary>How long does the program last?</summary><p>Mentorship runs for 12 months from the day you enroll. If you enroll by December 31, 2026, after that you keep access to the weekly live classes, recordings, lesson library, workbooks and The Build Room with no end date, so you can always come back for help. Starting January 1, 2027, the Annual Membership keeps that access going after your first 12 months for $297/year, and you can cancel anytime before it renews.</p></details>
+    <details><summary>Is this the same as the real estate mentorship?</summary><p>No. Business Mentorship is for building a business of any kind. Our Real Estate Investing Mentorship is a separate program.</p></details>
     </div><div>
-    <details><summary>What’s the difference between the levels?</summary><p>Group gives you the curriculum, the weekly class and the group check-in. One-on-One adds a personal plan and direct access to Odis. Jumpstart adds a done-for-you business setup from our Empire team and ongoing one-on-one business consulting with Odis.</p></details>
-    <details><summary>Is there a monthly fee?</summary><p>Not for tuition. The only recurring charge is the Empire Cornerstone service in Jumpstart Business Premier: $97/month, billed separately once your business build is live.</p></details>
+    <details><summary>What’s the difference between Group and One-on-One?</summary><p>Group gives you the curriculum, the weekly class and the group check-in. One-on-One adds a personal plan and direct access to Odis.</p></details>
+    <details><summary>Is there a monthly fee?</summary><p>No. Tuition is a one-time payment.</p></details>
     <details><summary>Do you guarantee results?</summary><p>No. This is an educational program. Your results depend on your business, your market and the work you put in.</p></details>
     <details><summary>Do you offer refunds?</summary><p>All sales are final, so please ask any questions before you enroll. Call 702-710-8030 or email info@4datapoints.com.</p></details>
     </div>

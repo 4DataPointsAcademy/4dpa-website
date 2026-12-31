@@ -16,7 +16,7 @@ def between(s, marker, new, tag='section'):
     i = s.index(marker); a = s.rindex('<' + tag, 0, i); b = s.index('</%s>' % tag, i) + len(tag) + 3
     return s[:a] + new + s[b:]
 
-CALLS = 'Free program calls, paid consultations'
+CALLS = 'Mentorship calls, paid consultations'
 HOME_CSS = '''
 /* ---------- Refresh, Dec 16 2026 ---------- */
 .pwb{padding-bottom:0}

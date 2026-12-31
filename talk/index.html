@@ -258,9 +258,13 @@
   .tk .nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
   .tk .btn-ghost { background: transparent; color: var(--c); border: 1px solid rgba(247,242,228,.4); }
   .tk .q-err { display: none; margin-top: 14px; color: #F2A493; font-weight: 600; }
-  .routed { margin-top: 16px; padding: 18px 20px; border-radius: 12px; border: 1px solid rgba(201,168,76,.5); background: rgba(22,20,15,.8); color: var(--c); max-width: 760px; line-height: 1.55; }
-  .routed b { color: var(--g); }
-  .routed a { color: var(--g); font-weight: 600; }
+  .start-free { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; max-width: 860px; }
+  .sf { display: flex; flex-direction: column; align-items: flex-start; padding: 22px; border-radius: 14px; border: 1px solid rgba(201,168,76,.5); background: rgba(22,20,15,.85); color: var(--c); }
+  .sf b { color: var(--g); font-size: 1.15rem; line-height: 1.3; }
+  .sf p { margin: 8px 0 18px; line-height: 1.55; }
+  .sf .btn { margin-top: auto; white-space: nowrap; justify-content: center; text-align: center; }
+  .sf-end { grid-column: 1 / -1; margin: 4px 0 0; color: var(--c); }
+  @media (max-width: 700px) { .start-free { grid-template-columns: 1fr; } .sf .btn { width: 100%; text-align: center; } }
 </style>
 <script src="/assets/track.js?v=2" async></script>
 
@@ -350,11 +354,15 @@
   </div></section>
 
   <section class="tk-step" id="book" data-scene="3"><div class="wrap">
-    <div class="num">Pick a time</div>
+    <div class="num" id="book-num">Pick a time</div>
     <h2 id="book-title">Pick a time.</h2>
     <p class="lede" id="book-sub" style="margin:0"></p>
-    <div class="routed" id="routed" style="display:none"></div>
-    <div class="cal"><iframe id="cal" title="Booking calendar" loading="lazy" scrolling="yes"></iframe></div>
+    <div class="start-free" id="start-free" style="display:none">
+      <div class="sf"><b>1. Get the 4 Data Points guide.</b><p>Use it to run the numbers on a real property today.</p><a class="btn btn-gold" href="/guides/4-data-points-guide.pdf" target="_blank" rel="noopener">Open the Free Guide</a></div>
+      <div class="sf"><b>2. Join my free Saturday workshop.</b><p>If you want to build a business too, come spend 90 minutes with me live.</p><a class="btn btn-ghost" href="/saturday/?utm_source=talk-form">Save My Free Seat</a></div>
+      <p class="sf-end">When you’re ready for mentorship, come back and we’ll talk.</p>
+    </div>
+    <div class="cal" id="cal-box"><iframe id="cal" title="Booking calendar" loading="lazy" scrolling="yes"></iframe></div>
     <p class="alt" id="book-alt"></p>
   </div></section>
 </main>
@@ -521,9 +529,12 @@
         btn.disabled = false; btn.textContent = 'Continue to Scheduling';
         if (!res.ok || !d.ok || !d.cal) return fail(d.message || 'Something went wrong. Please try again, or call or text 702-710-8030.');
         var q = new URLSearchParams({ first_name: payload.first_name, last_name: payload.last_name, email: payload.email, phone: payload.phone });
-        document.getElementById('cal').src = 'https://link.4datapoints.com/widget/booking/' + d.cal + '?' + q.toString();
-        var routed = document.getElementById('routed'), title = document.getElementById('book-title'), sub = document.getElementById('book-sub');
-        routed.style.display = 'none';
+        var startFree = d.route !== 'free' && !PAID[p]; // not ready yet: free resources, no calendar
+        if (!startFree) document.getElementById('cal').src = 'https://link.4datapoints.com/widget/booking/' + d.cal + '?' + q.toString();
+        var title = document.getElementById('book-title'), sub = document.getElementById('book-sub');
+        document.getElementById('book-num').textContent = startFree ? 'Start here' : 'Pick a time';
+        document.getElementById('start-free').style.display = startFree ? '' : 'none';
+        document.getElementById('cal-box').style.display = startFree ? 'none' : '';
         if (d.route === 'free') {
           title.textContent = 'Pick a time for your free call.';
           sub.textContent = "Thank you for your honest answers. I'll read them before we talk, so we can spend our 30 minutes on your plan.";
@@ -531,11 +542,8 @@
           title.textContent = 'Pick a time for your consultation.';
           sub.textContent = 'Choose a time below. Payment is collected securely when you book.';
         } else {
-          title.textContent = 'Your best next step.';
-          sub.textContent = '';
-          routed.style.display = 'block';
-          routed.innerHTML = 'Thank you for being honest. The free mentorship call is for people who are ready to get started now, so that isn’t the right next step yet.<br><br>' +
-            'If you want my direct advice on your situation today, book a <b>60-minute strategy session ($500)</b> below. When you’re ready, you can also learn more about <a href="' + PROG[p].page + '">' + esc(PROG[p].name) + '</a> and come back anytime.';
+          title.textContent = 'Let’s start with something free.';
+          sub.textContent = 'Thank you for being honest. You don’t have to be ready to invest in mentorship to start learning.';
         }
         document.getElementById('book-alt').innerHTML = 'Questions? Call or text <span style="white-space:nowrap">702-710-8030</span>.';
         show(document.getElementById('book'));

@@ -290,7 +290,7 @@ body{overflow-x:clip}
     var h=innerHeight;
     S.forEach(function(e,i){var n=S[i+1];if(!n)return;var p=cl(1-n.getBoundingClientRect().top/h);e.style.setProperty('--dim',(Math.max(0,p-.3)/.7*.6).toFixed(3))});
     scene(h);
-    var sh=scrollY>h&&scn.getBoundingClientRect().bottom<h*.9&&!(price.getBoundingClientRect().top<h*.8&&faq.getBoundingClientRect().top>h*.4)&&foot.getBoundingClientRect().top>h-10; bar.classList.toggle('show',sh);
+    var sh=scrollY>h&&S[2].getBoundingClientRect().top<h*.5&&!(price.getBoundingClientRect().top<h*.8&&faq.getBoundingClientRect().top>h*.4)&&foot.getBoundingClientRect().top>h-10; bar.classList.toggle('show',sh);
     H.style.setProperty('--hy',(-Math.min(1,scrollY/h)*70).toFixed(1)+'px');
     ims.forEach(function(e){var b=e.getBoundingClientRect();if(b.bottom<-h||b.top>h*1.2)return;e.style.setProperty('--o',ez(cl((h*.98-b.top)/(h*.55))).toFixed(3));e.style.setProperty('--y',((b.top+b.height/2-h/2)/h*-4).toFixed(2)+'%')});
     var b=bio.getBoundingClientRect(); if(b.bottom>0&&b.top<h)bio.style.setProperty('--y',(-cl((h-b.top)/(h+b.height))*(innerWidth>800?10:7)).toFixed(2)+'%');

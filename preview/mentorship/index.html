@@ -140,10 +140,15 @@
 .mt .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
 .mt .say2{margin:18px 0 0;font-size:1.06rem;line-height:1.65;max-width:44ch}
 .mt ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
-.mt li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.mt li{min-height:104px;align-items:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 .mt li b{font-weight:600;font-size:1.06rem;line-height:1.4;color:#fff}
 .mt li span{font-size:1rem;line-height:1.55;color:#C9C6BF}
 .mt .sig{margin:20px 0 0;color:#C6A46A;font-weight:600}
+@media(min-width:981px){.vnav nav{margin-left:auto}.navr{display:none}}
+@view-transition{navigation:auto}.vnav{view-transition-name:nav}
+.mt.live li{opacity:.3;transition:opacity .5s ease,border-color .5s ease}.mt.live li.on{opacity:1;border-color:rgba(198,166,107,.6)}.mt.live li b{transition:color .5s ease}.mt.live li.on b{color:#E2CB9B}
+.mt.live{position:relative;z-index:1;border-radius:clamp(20px,2.4vw,36px) clamp(20px,2.4vw,36px) 0 0;margin-top:-28px;background:#101112}
+@media(min-width:901px){.mt .in>div{position:sticky;top:130px}}
 @media(max-width:900px){.mt .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.mt li{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -153,6 +158,8 @@
     <p class="sig">Odis D. James III</p></div>
   <ul><li><b>You see the price first.</b><span>It’s on this page, before you talk to anybody.</span></li><li><b>You can reach us outside of class.</b><span>Text us, email us or message us through the student portal.</span></li><li><b>One-on-One students can reach me.</b><span>Text for a call back, or schedule a phone call with me.</span></li><li><b>You work on your own deal.</b><span>Bring the property you’re looking at, not a made-up example.</span></li><li><b>You never have to invest in our projects.</b><span>Being a student doesn’t depend on it.</span></li><li><b>We don’t promise results.</b><span>What you get out of it depends on your work, your market and your decisions.</span></li></ul>
 </div></section>
+<script>(function(){var s=document.getElementById('why');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var l=[].slice.call(s.querySelectorAll('li')),q=0;s.classList.add('live');
+function t(){q=0;l.forEach(function(e){e.classList.toggle('on',e.getBoundingClientRect().top<innerHeight*.74)})}addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(t)},{passive:true});t()})()</script>
 <section class="sec light ivory2" id="curriculum" aria-labelledby="cur-h"><div class="wrap">
   <div class="sec-head split">
     <div><span class="kick">Inside the Academy</span><h2 class="h2" id="cur-h">Live, instructor-led training in residential and commercial real estate.</h2></div>

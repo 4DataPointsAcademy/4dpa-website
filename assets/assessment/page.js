@@ -45,7 +45,8 @@ function done(){var n=cnt('no'),s=cnt('sort'),idea=/^Idea/.test(v('stage'));
   $('rh').textContent=n||s?head()+' That\u2019s what I build.':'Every light is on. Nice work.';
   $('rp').textContent=!n&&!s?'I\u2019ll start with what you told me is slowing you down, '+v('first_name')+'.':idea?'You haven\u2019t opened yet, '+v('first_name')+', so nobody expects all of this. I\u2019ll tell you which lights to turn on first.':'You may not need every one, '+v('first_name')+'. Here\u2019s what I\u2019d put behind the dark glass.';
   var l=$('rl');l.textContent='';['no','sort'].forEach(function(k){Q.forEach(function(q){if(A[q[0]]!==k)return;var li=el('li',null,l),b=el('b',q[3],li);if(k==='sort')el('small',' (you said sort of)',b);el('span',q[4],li)})});
-  $('ro').textContent='I\u2019ll go through your answers'+(v('website')?' and your website':'')+' myself. Then I\u2019ll reach out and tell you what I\u2019d fix first. A confirmation is on its way to '+v('email')+'.';
+  var hr=12;try{hr=Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',hourCycle:'h23'}).format(new Date()))}catch(e){}
+  $('ro').textContent=(hr>=8&&hr<20?'Give us about an hour to go through your answers'+(v('website')?' and your website':'')+' and brainstorm.':'We\u2019ll start on it in the morning. Give us about an hour then to go through your answers'+(v('website')?' and your website':'')+' and brainstorm.')+' I look over every recommendation myself. Then I\u2019ll reach out and tell you what I\u2019d fix first. A confirmation is on its way to '+v('email')+'.';
   if(C.preview)root.querySelector('.rv').textContent='(Preview: nothing was sent and no email went out.)';
   show('');$('res').hidden=false;mode('done');paint(-1);scrollTo({top:0,behavior:'auto'});$('rh').focus({preventScroll:true})}
 f.addEventListener('submit',function(e){e.preventDefault();if(!ok(step))return;if(step<4)return go(step+1);if(C.preview)return done();
